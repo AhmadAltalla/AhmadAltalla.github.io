@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark" data-accent="orange">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algorithms & Study Labs | ALTALLA SE</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%23181A1F%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%23D4AF37%22%20stroke-opacity%3D%220.35%22%20stroke-width%3D%221.5%22%2F%3E%3Cg%20transform%3D%22translate%282%2C10.5%29%20scale%280.5%29%22%3E%3Cpath%20d%3D%22M31%2027%20L14%2042%20L31%2057%20L31%2049.5%20L22.5%2042%20L31%2034.5%20Z%22%20fill%3D%22%23D4AF37%22%2F%3E%3Cpath%20d%3D%22M89%2027%20L106%2042%20L89%2057%20L89%2049.5%20L97.5%2042%20L89%2034.5%20Z%22%20fill%3D%22%23D4AF37%22%2F%3E%3Cpath%20d%3D%22M60%2011%20L35%2071%20L43%2071%20L83%2035.5%20L83%2028%20L47%2059.5%20L60%2027.5%20L67%2044%20L73%2039%20Z%22%20fill%3D%22%239E1938%22%2F%3E%3Cpath%20d%3D%22M65%2055%20L70.5%2064%20C73.5%2069.5%2078%2071%2084.5%2071%20L88%2071%20L76.5%2045%20L71%2049.5%20L78.5%2064.5%20C76%2064.5%2074.5%2063.2%2073%2060.5%20L69.5%2052%20Z%22%20fill%3D%22%239E1938%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('altalla_theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        var a = localStorage.getItem('altalla_accent');
+        if (a === 'orange' || a === 'classic' || a === 'emerald') document.documentElement.setAttribute('data-accent', a);
+      } catch(e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-left: #181A1F; --bg-right: #242426; --panel: rgba(255,255,255,0.038);
+      --border: rgba(245,241,242,0.12); --ink: #F5F1F2; --muted: #9BA0AA;
+      --accent: #F15A24; --accent-soft: rgba(241,90,36,0.14);
+    }
+    html[data-accent="classic"] { --accent: #D4AF37; --accent-soft: rgba(212,175,55,0.14); }
+    html[data-theme="light"] {
+      --bg-left: #F4F3EE; --bg-right: #E8E6DF; --panel: rgba(255,255,255,0.86);
+      --border: rgba(20,22,27,0.13); --ink: #14161B; --muted: #555A66;
+      --accent: #E24E19; --accent-soft: rgba(226,78,25,0.12);
+    }
+    html[data-theme="light"][data-accent="classic"] { --accent: #800020; --accent-soft: rgba(128,0,32,0.1); }
+    html[data-accent="emerald"] { --bg-left: #0B1210; --bg-right: #121E1A; --accent: #10B981; --accent-soft: rgba(16,185,129,0.14); }
+    html[data-theme="light"][data-accent="emerald"] { --bg-left: #EFF5F2; --bg-right: #E1ECE7; --accent: #014628; --accent-soft: rgba(1,70,40,0.1); }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink);
+      font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(90deg, var(--bg-left) 0%, var(--bg-left) 50%, var(--bg-right) 50%, var(--bg-right) 100%);
+      line-height: 1.75;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 64px; }
+    .top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 36px;
+    }
+    .brand { font-family: 'Fira Code', monospace; font-weight: 700; font-size: 14px; direction: ltr; text-decoration: none; color: var(--ink); }
+    .brand span { color: var(--accent); }
+    .back-btn {
+      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--ink); text-decoration: none; font-size: 12.5px; font-weight: 700;
+    }
+    .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .eyebrow {
+      display: inline-block; font-family: 'Fira Code', monospace; font-size: 11px; letter-spacing: 0.14em;
+      color: var(--accent); text-transform: uppercase; margin-bottom: 10px; direction: ltr;
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(26px, 4.2vw, 44px); line-height: 1.2; }
+    .sub { margin: 0 0 24px; color: var(--muted); font-size: 15.5px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .tag {
+      padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--panel); font-family: 'Fira Code', monospace; font-size: 11.5px; direction: ltr;
+    }
+    .card {
+      padding: 26px 24px; border-radius: 18px; border: 1px solid var(--border);
+      background: var(--panel); backdrop-filter: blur(8px); margin-bottom: 20px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 18px; color: var(--accent); }
+    .card ul { margin: 0; padding-inline-start: 20px; }
+    .card li { margin-bottom: 8px; }
+    .note-box {
+      padding: 16px 20px; border-radius: 14px; border: 1px dashed var(--accent);
+      background: var(--accent-soft); font-size: 13px; color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="../index.html" class="brand">&lt;/ALTALLA<span>.</span></a>
+      <a href="../index.html#projects" class="back-btn">العودة للبورتفوليو →</a>
+    </header>
+    <span class="eyebrow">APP ROUTE // /ALGORITHMS/</span>
+    <h1>مختبر الخوارزميات وهياكل البيانات الأوفلاين</h1>
+    <p class="sub">الرابط المباشر المخصص لتطبيق محاكاة الخوارزميات وهياكل البيانات (Offline PWA).</p>
+    <div class="tags"><span class="tag">C# Algorithms</span><span class="tag">8-Queens</span><span class="tag">Knight Tour</span><span class="tag">Stack & Queue</span><span class="tag">Sorting & Searching</span><span class="tag">Offline PWA</span></div>
+    <section class="card">
+      <h2>نظرة عامة</h2>
+      <p style="margin:0;">هذه الصفحة مجهزة كـ Placeholder متناسق مع هوية البورتفوليو — استبدل هذا الملف مباشرة بملف تطبيق الخوارزميات الموحّد الخاص بك وسيعمل تلقائياً من زر «فتح المشروع» وزر «معاينة مباشرة» داخل البورتفوليو.</p>
+    </section>
+    <section class="card">
+      <h2>أبرز المزايا والبنية التقنية</h2>
+      <ul><li>الرابط المباشر بعد النشر: ahmadaltalla.github.io/algorithms/</li><li>متصل تلقائياً بالبطاقة 03 في البورتفوليو (داخل data/projects.js).</li><li>يدعم الفتح بنافذة جديدة أو المعاينة الحية داخل البورتفوليو مباشرة.</li></ul>
+    </section>
+    <div class="note-box">خطوة سريعة: انسخ ملف تطبيق الخوارزميات النهائي هنا باسم algorithms/index.html ليظهر فوراً.</div>
+  </div>
+</body>
+</html>

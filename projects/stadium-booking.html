@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-kashida="justify">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090B" />
+  <meta name="description" content="Stadium Pro — Full-Stack PHP & MySQL Stadium Booking System Portfolio Case Study by Eng. Ahmad Altalla (</ALTALLA SE>)" />
+  <title>Stadium Pro | &lt;/ALTALLA SE&gt; Portfolio Case Study</title>
+
+  <!-- Progressive Fonts (Offline-Safe with Local Fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Default ALTALLA SE Bento Palette (Editable Live via Studio Drawer) */
+      --bg-canvas: #09090B;
+      --bg-card: #131317;
+      --bg-card-elevated: #1A1A20;
+      --accent-primary: #9F1239;
+      --accent-secondary: #D4AF37;
+      --text-main: #F4F4F5;
+      --text-muted: #A1A1AA;
+      --text-dim: #71717A;
+      --border-subtle: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --logo-plate: #1E1E22;
+
+      --radius-bento: 20px;
+      --radius-pill: 999px;
+      --shadow-island: 0 18px 42px rgba(0, 0, 0, 0.52);
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.28);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --font-ar: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-en: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--font-ar);
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+
+    html[dir="ltr"] body {
+      font-family: var(--font-en);
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.65;
+      background-image:
+        radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--accent-primary) 18%, transparent) 0%, transparent 44%),
+        radial-gradient(circle at 88% 8%, color-mix(in srgb, var(--accent-secondary) 12%, transparent) 0%, transparent 42%);
+      background-attachment: fixed;
+    }
+
+    body.drawer-locked {
+      overflow: hidden !important;
+      touch-action: none;
+    }
+
+    /* ============================================================
+       ARABIC KASHIDA, LIGATURE & TYPOGRAPHY ENGINE
+       ============================================================ */
+    html[dir="rtl"] body,
+    html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] h4,
+    html[dir="rtl"] p, html[dir="rtl"] span, html[dir="rtl"] button,
+    html[dir="rtl"] a, html[dir="rtl"] label, html[dir="rtl"] .dhikr-verse {
+      letter-spacing: 0 !important;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+      font-variant-ligatures: normal;
+      text-rendering: optimizeLegibility;
+      hyphens: none;
+    }
+
+    h1, h2, h3, h4 {
+      text-wrap: balance;
+      line-height: 1.3;
+    }
+
+    .prose-ar {
+      overflow-wrap: break-word;
+      text-wrap: pretty;
+      text-align: start;
+      word-spacing: normal;
+    }
+
+    @media (min-width: 640px) {
+      html[dir="rtl"][data-kashida="justify"] .prose-ar {
+        text-align: justify;
+        text-justify: kashida;
+        text-align-last: start;
+      }
+      html[dir="ltr"][data-kashida="justify"] .prose-ar {
+        text-align: justify;
+        text-justify: inter-word;
+        text-align-last: start;
+      }
+    }
+
+    .no-justify, .filter-pill, .btn-action, .kpi-value, .tile-kicker, .badge-chip, .island-brand-title {
+      text-align: start;
+    }
+
+    .ltr-token {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline;
+      font-family: var(--font-en);
+    }
+
+    .font-mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .ltr-caps {
+      direction: ltr;
+      unicode-bidi: isolate;
+      letter-spacing: 0.06em;
+    }
+
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; user-select: none; touch-action: manipulation; }
+    .hidden { display: none !important; }
+
+    /* Top Dhikr Banner */
+    .dhikr-banner {
+      width: 100%;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--accent-primary) 28%, var(--bg-canvas)), var(--bg-card) 50%, color-mix(in srgb, var(--accent-primary) 28%, var(--bg-canvas)));
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 7px 14px;
+      text-align: center;
+      position: relative;
+      z-index: 40;
+    }
+    .dhikr-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dhikr-ornament { color: var(--accent-secondary); font-size: 12px; opacity: 0.9; }
+    .dhikr-verse {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* Official ALTALLA SE Logo Plate */
+    .altalla-logo-box {
+      width: 44px;
+      height: 31px;
+      border-radius: 9px;
+      background-color: var(--logo-plate);
+      border: 1px solid color-mix(in srgb, var(--accent-secondary) 42%, transparent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .altalla-logo-box svg { width: 100%; height: 100%; display: block; }
+
+    /* Floating Island Header (No Sidebar Architecture) */
+    .island-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 60;
+      padding: 16px 16px 0;
+      width: 100%;
+    }
+    .floating-island {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: color-mix(in srgb, var(--bg-card) 82%, transparent);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-island);
+    }
+    .island-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+    .island-brand-title {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      direction: ltr;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .filter-pill {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .filter-pill:hover { color: var(--text-main); background: rgba(255, 255, 255, 0.06); }
+    .filter-pill.active {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      border-color: color-mix(in srgb, var(--accent-secondary) 38%, transparent);
+    }
+
+    .island-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .island-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s var(--ease-out);
+    }
+    .island-btn:hover {
+      border-color: var(--accent-secondary);
+      background: rgba(255, 255, 255, 0.10);
+      transform: translateY(-1px);
+    }
+    .island-btn.accent-dot::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    @media (max-width: 860px) {
+      .floating-island {
+        border-radius: 22px;
+        flex-wrap: wrap;
+        padding: 10px 12px;
+      }
+      .filter-bar { order: 3; width: 100%; border-top: 1px solid var(--border-subtle); padding-top: 8px; }
+    }
+
+    /* Main Container & 12-Column Dense Bento Grid */
+    .stage {
+      flex: 1;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-rows: minmax(140px, auto);
+      grid-auto-flow: dense;
+      gap: 16px;
+    }
+
+    .bento-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-bento);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: transform 0.24s var(--ease-out), border-color 0.22s ease, background-color 0.22s ease;
+    }
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      pointer-events: none;
+    }
+    .bento-card.interactive { cursor: pointer; }
+    .bento-card.interactive:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--accent-secondary) 48%, var(--border-strong));
+      background: var(--bg-card-elevated);
+    }
+    .bento-card.is-hero {
+      background:
+        radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--accent-primary) 36%, transparent) 0%, transparent 56%),
+        radial-gradient(circle at 12% 95%, color-mix(in srgb, var(--accent-secondary) 16%, transparent) 0%, transparent 50%),
+        var(--bg-card);
+      border-color: color-mix(in srgb, var(--accent-primary) 42%, var(--border-subtle));
+    }
+    .bento-card.is-accent {
+      background: linear-gradient(145deg, color-mix(in srgb, var(--accent-primary) 88%, #000) 0%, var(--bg-card) 100%);
+      border-color: color-mix(in srgb, var(--accent-secondary) 36%, transparent);
+    }
+
+    /* Span Classes */
+    .span-12 { grid-column: span 12; }
+    .span-8 { grid-column: span 8; }
+    .span-7 { grid-column: span 7; }
+    .span-6 { grid-column: span 6; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .span-3 { grid-column: span 3; }
+    .row-2 { grid-row: span 2; }
+
+    @media (max-width: 1023px) {
+      .bento-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .span-8, .span-7, .span-6, .span-5, .span-4 { grid-column: span 6; }
+      .span-3 { grid-column: span 3; }
+      .row-2 { grid-row: span 1; }
+    }
+    @media (max-width: 639px) {
+      .bento-grid { grid-template-columns: 1fr; }
+      .span-12, .span-8, .span-7, .span-6, .span-5, .span-4, .span-3 { grid-column: span 1; }
+      .bento-card { padding: 18px; }
+    }
+
+    .tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tile-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-secondary);
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: color-mix(in srgb, var(--accent-secondary) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent-secondary) 30%, transparent);
+    }
+    .tile-index {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      direction: ltr;
+    }
+    .hero-title {
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .tile-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .tile-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.72;
+    }
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.1;
+      direction: ltr;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+    .badge-chip.gold {
+      color: var(--accent-secondary);
+      border-color: color-mix(in srgb, var(--accent-secondary) 38%, transparent);
+      background: color-mix(in srgb, var(--accent-secondary) 10%, transparent);
+    }
+    .btn-open-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-secondary);
+      margin-top: 2px;
+    }
+    .btn-primary {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      border: 1px solid color-mix(in srgb, var(--accent-secondary) 40%, transparent);
+      border-radius: var(--radius-pill);
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s var(--ease-out), filter 0.2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-ghost:hover { border-color: var(--accent-secondary); }
+
+    /* RBAC & Schema Mini-Blocks */
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 540px) {
+      .role-grid { grid-template-columns: 1fr; }
+    }
+    .role-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .role-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .role-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .schema-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .schema-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 9px 12px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      font-size: 12px;
+    }
+    .schema-name {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-secondary);
+      direction: ltr;
+    }
+    .schema-cols {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      direction: ltr;
+    }
+
+    /* Interactive Live Booking Simulator inside Bento Card */
+    .sim-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sim-stadiums {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 640px) {
+      .sim-stadiums { grid-template-columns: 1fr; }
+    }
+    .sim-pitch {
+      text-align: start;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .sim-pitch:hover:not(:disabled) { border-color: var(--accent-secondary); }
+    .sim-pitch.active {
+      border-color: var(--accent-secondary);
+      background: color-mix(in srgb, var(--accent-primary) 24%, var(--bg-card));
+    }
+    .sim-pitch:disabled { opacity: 0.45; cursor: not-allowed; }
+    .sim-pitch-name { font-size: 12.5px; font-weight: 700; display: block; }
+    .sim-pitch-meta { font-size: 11px; color: var(--text-muted); display: flex; justify-content: space-between; margin-top: 4px; }
+
+    .sim-slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sim-slot {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+    }
+    .sim-slot.booked {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      text-decoration: line-through;
+    }
+    .sim-slot.selected {
+      background: var(--accent-primary);
+      border-color: var(--accent-secondary);
+      color: #fff;
+    }
+
+    /* File Architecture Chips */
+    .file-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+    .file-tile {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .file-name { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--accent-secondary); direction: ltr; }
+    .file-role { font-size: 11.5px; color: var(--text-muted); }
+
+    /* Focus Drawer & Studio Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .side-drawer {
+      position: fixed;
+      top: 12px;
+      bottom: 12px;
+      inset-inline-end: 12px;
+      width: min(470px, calc(100vw - 24px));
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 24px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow-y: auto;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.68);
+      transform: translateX(-115%);
+      transition: transform 0.32s var(--ease-out);
+    }
+    html[dir="ltr"] .side-drawer { transform: translateX(115%); }
+    .side-drawer.open { transform: translateX(0) !important; }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .btn-close-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-close-circle:hover { border-color: var(--accent-secondary); }
+
+    .code-snippet {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-main);
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.55;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+    }
+    .control-label { font-size: 13px; font-weight: 600; color: var(--text-main); }
+    .control-hex { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); direction: ltr; }
+    .color-input {
+      width: 40px;
+      height: 32px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: transparent;
+      padding: 2px;
+      cursor: pointer;
+    }
+    .segmented-ctrl {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+    }
+    .seg-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .seg-btn.active { background: var(--accent-primary); color: #FFFFFF; }
+
+    /* Master Footer */
+    .altalla-footer {
+      width: 100%;
+      max-width: 1280px;
+      margin: auto auto 20px;
+      padding: 0 16px;
+    }
+    .footer-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-bento);
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .footer-divider {
+      width: 2px;
+      height: 32px;
+      border-radius: 99px;
+      background: linear-gradient(to bottom, var(--accent-secondary), var(--accent-primary));
+    }
+    .sig-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-canvas);
+      border: 1px solid color-mix(in srgb, var(--accent-secondary) 45%, transparent);
+      color: var(--accent-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .social-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .social-link {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.18s var(--ease-out), border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .social-link.icon-only { width: 36px; padding: 0; }
+    .social-link.cta {
+      background: var(--accent-primary);
+      border-color: color-mix(in srgb, var(--accent-secondary) 45%, transparent);
+      color: #FFFFFF;
+    }
+    .social-link:hover { transform: translateY(-2px); border-color: var(--accent-secondary); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translate(-50%, 18px);
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--accent-secondary);
+      color: var(--text-main);
+      padding: 9px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.24s var(--ease-out);
+      z-index: 150;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+
+  <!-- Pre-Paint Saved Palette & Kashida Loader -->
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem('altalla_bento_palette') || 'null');
+        if (saved) {
+          var r = document.documentElement.style;
+          ['--bg-canvas', '--bg-card', '--bg-card-elevated', '--accent-primary', '--accent-secondary', '--text-main'].forEach(function (k) {
+            if (saved[k]) r.setProperty(k, saved[k]);
+          });
+        }
+        var kMode = localStorage.getItem('altalla_bento_kashida');
+        if (kMode === 'start' || kMode === 'justify') {
+          document.documentElement.setAttribute('data-kashida', kMode);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Top Dhikr Banner -->
+  <div class="dhikr-banner" role="region" aria-label="ذكر وتسبيح">
+    <div class="dhikr-inner">
+      <span class="dhikr-ornament">۞</span>
+      <span class="dhikr-verse">لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ</span>
+      <span class="dhikr-ornament">۞</span>
+    </div>
+  </div>
+
+  <!-- Floating Top Island (No Sidebar) -->
+  <div class="island-wrap">
+    <header class="floating-island">
+      <a href="https://ahmadaltalla.github.io/" target="_blank" rel="noopener noreferrer" class="island-brand">
+        <span class="altalla-logo-box">
+          <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ALTALLA SE Logo">
+            <rect width="120" height="84" rx="14" fill="var(--logo-plate)"/>
+            <path d="M31 27 L14 42 L31 57 L31 49.5 L22.5 42 L31 34.5 Z" fill="var(--accent-secondary)"/>
+            <path d="M89 27 L106 42 L89 57 L89 49.5 L97.5 42 L89 34.5 Z" fill="var(--accent-secondary)"/>
+            <path d="M60 11 L35 71 L43 71 L83 35.5 L83 28 L47 59.5 L60 27.5 L67 44 L73 39 Z" fill="var(--accent-primary)"/>
+            <path d="M65 55 L70.5 64 C73.5 69.5 78 71 84.5 71 L88 71 L76.5 45 L71 49.5 L78.5 64.5 C76 64.5 74.5 63.2 73 60.5 L69.5 52 Z" fill="var(--accent-primary)"/>
+          </svg>
+        </span>
+        <span class="island-brand-title" dir="ltr">&lt;/ALTALLA SE&gt;</span>
+      </a>
+
+      <nav class="filter-bar" aria-label="تصنيف أقسام المشروع">
+        <button type="button" class="filter-pill active" data-filter="all" data-i18n="fltAll">الكل</button>
+        <button type="button" class="filter-pill" data-filter="architecture" data-i18n="fltArch">المعمارية</button>
+        <button type="button" class="filter-pill" data-filter="security" data-i18n="fltSec">الأمان</button>
+        <button type="button" class="filter-pill" data-filter="database" data-i18n="fltDb">قاعدة البيانات</button>
+        <button type="button" class="filter-pill" data-filter="demo" data-i18n="fltDemo">المعاينة الحية</button>
+      </nav>
+
+      <div class="island-actions">
+        <button id="btn-open-studio" type="button" class="island-btn accent-dot" data-i18n="btnStudio">الألوان والكشيدة</button>
+        <button id="btn-lang-toggle" type="button" class="island-btn font-mono">EN</button>
+      </div>
+    </header>
+  </div>
+
+  <!-- Main Dense 12-Column Bento Grid -->
+  <main class="stage">
+    <section id="bento-grid" class="bento-grid" aria-label="دراسة حالة مشروع نظام حجز الملاعب">
+
+      <!-- 01. Hero Case Study Card (8x2) -->
+      <article class="bento-card span-8 row-2 is-hero interactive" data-category="architecture" data-drawer="hero">
+        <div class="tile-top">
+          <span class="tile-kicker" data-i18n="heroKicker">دراسة حالة • Full-Stack Web App</span>
+          <span class="tile-index">01 / STADIUM PRO</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <h1 class="hero-title" data-i18n="heroTitle">نظام حجز الملاعب الاحترافي (Stadium Pro)</h1>
+          <p class="tile-desc prose-ar" data-i18n="heroDesc">
+            منصة ويب متكاملة لإدارة وحجز الملاعب الرياضية مبنية بلغة PHP 8 وقاعدة بيانات MySQL عبر PDO. يجمع المشروع بين أقصى معايير الأمان البرمجي (منع حقن SQL، حماية CSRF، تشفير كلمات المرور، وقفل تعارض الأوقات على مستوى قاعدة البيانات) وبين واجهة مستخدم فاخرة بتصميم ليلي متجاوب وتهيئة تلقائية فورية للخادم.
+          </p>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-primary" onclick="event.stopPropagation(); document.getElementById('live-sim-card').scrollIntoView({behavior:'smooth', block:'center'});" data-i18n="ctaDemo">جرّب المحاكاة الحية</button>
+            <button type="button" class="btn-ghost" onclick="event.stopPropagation(); openFocus('hero');" data-i18n="ctaInspect">تفاصيل الهندسة</button>
+          </div>
+          <div class="badge-row">
+            <span class="badge-chip font-mono" dir="ltr">PHP 8+</span>
+            <span class="badge-chip font-mono" dir="ltr">MySQL PDO</span>
+            <span class="badge-chip font-mono" dir="ltr">CSRF + CSP</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02. Security KPI Tile (4x1) -->
+      <article class="bento-card span-4 interactive" data-category="security" data-drawer="security">
+        <div class="tile-top">
+          <span class="tile-kicker" data-i18n="secKicker">معايير الحماية</span>
+          <span class="tile-index">02</span>
+        </div>
+        <div>
+          <div class="kpi-value" dir="ltr">7 / 7 Layers</div>
+          <p class="tile-desc prose-ar" style="margin-top:6px;" data-i18n="secDesc">حماية شاملة تشمل PDO المحضّر، تشفير كلمات المرور، CSRF، تحصين الجلسات، ومنع XSS.</p>
+        </div>
+        <span class="btn-open-hint" data-i18n="clickDetails">اضغط لاستعراض التفاصيل ←</span>
+      </article>
+
+      <!-- 03. Concurrency Lock KPI Tile (4x1) -->
+      <article class="bento-card span-4 is-accent interactive" data-category="database" data-drawer="concurrency">
+        <div class="tile-top">
+          <span class="tile-kicker" data-i18n="lockKicker">منع تعارض الحجوزات</span>
+          <span class="tile-index">03</span>
+        </div>
+        <div>
+          <div class="kpi-value" dir="ltr">UNIQUE Lock</div>
+          <p class="tile-desc prose-ar" style="margin-top:6px; color:rgba(255,255,255,0.85);" data-i18n="lockDesc">قيد مركّب على مستوى قاعدة البيانات يمنع حجز نفس الملعب والوقت في نفس اللحظة.</p>
+        </div>
+      </article>
+
+      <!-- 04. Analytical Study & RBAC (6x1) -->
+      <article class="bento-card span-6 interactive" data-category="architecture" data-drawer="rbac">
+        <div class="tile-top">
+          <span class="tile-kicker" data-i18n="rbacKicker">الدراسة التحليلية • RBAC</span>
+          <span class="tile-index">04</span>
+        </div>
+        <h2 class="tile-title" data-i18n="rbacTitle">فصل الصلاحيات والتوجيه التلقائي</h2>
+        <div class="role-grid">
+          <div class="role-box">
+            <div class="role-head">
+              <span data-i18n="roleAdmin">المدير</span>
+              <span class="badge-chip gold font-mono" dir="ltr">admin</span>
+            </div>
+            <ul class="role-list">
+              <li data-i18n="admP1">• إضافة وتعديل وحذف الملاعب</li>
+              <li data-i18n="admP2">• متابعة وإلغاء جميع الحجوزات</li>
+              <li data-i18n="admP3">• مؤشرات الإيرادات والإحصائيات</li>
+            </ul>
+          </div>
+          <div class="role-box">
+            <div class="role-head">
+              <span data-i18n="roleUser">اللاعب</span>
+              <span class="badge-chip font-mono" dir="ltr">user</span>
+            </div>
+            <ul class="role-list">
+              <li data-i18n="usrP1">• استعراض الملاعب المتاحة فقط</li>
+              <li data-i18n="usrP2">• حجز ملعب بتاريخ وفترة زمنية</li>
+              <li data-i18n="usrP3">• إلغاء حجوزاته الخاصة فقط</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05. Database Schema Card (6x1) -->
+      <article class="bento-card span-6 interactive" data-category="database" data-drawer="database">
+        <div class="tile-top">
+          <span class="tile-kicker" data-i18n="dbKicker">تصميم قاعدة البيانات</span>
+          <span class="tile-index">05</span>
+        </div>
+        <h2 class="tile-title" data-i18n="dbTitle">مخطط علائقي مترابط (InnoDB)</h2>
+        <div class="schema-list">
+          <div class="schema-row">
+            <span class="schema-name">Users</span>
+            <span class="schema-cols">Id (PK), User (UQ), Pass (Hash), Type</span>
+          </div>
+          <div class="schema-row">
+            <span class="schema-name">Stadiums</span>
+            <span class="schema-cols">Id (PK), Name, Location, Price_Per_Hour, Status</span>
+          </div>
+          <div class="schema-row">
+            <span class="schema-name">Bookings</span>
+            <span class="schema-cols">Id (PK), User_Id (FK), Stadium_Id (FK), Date, Time_Slot</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 06. Interactive Live Booking Simulator (7x1) -->
+      <article id="live-sim-card" class="bento-card span-7" data-category="demo">
+        <div class="tile-top">
+          <span class="tile-kicker" data-i18n="simKicker">معاينة تفاعلية حية</span>
+          <span class="tile-index">06 / LIVE DEMO</span>
+        </div>
+        <div>
+          <h2 class="tile-title" data-i18n="simTitle">جرّب محاكاة حجز الملعب ومنع التعارض</h2>
+          <p class="tile-desc" style="margin-top:4px;" data-i18n="simSub">اختر ملعباً متاحاً وفترة زمنية لتجربة منطق الحجز وقفل الأوقات المحجوزة مباشرة داخل البورتفوليو.</p>
+        </div>
+
+        <div class="sim-box">
+          <div id="sim-stadiums" class="sim-stadiums"></div>
+          <div id="sim-slots" class="sim-slots"></div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-top:4px;">
+            <span id="sim-status" class="tile-desc" style="font-size:12px;"></span>
+            <button id="btn-sim-book" type="button" class="btn-primary" style="padding:8px 16px; font-size:12.5px;" data-i18n="simBookBtn">تأكيد الحجز التجريبي</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 07. Security Stack Checklist (5x1) -->
+      <article class="bento-card span-5 interactive" data-category="security" data-drawer="security">
+        <div class="tile-top">
+          <span class="tile-kicker" data-i18n="hardKicker">التحصين البرمجي</span>
+          <span class="tile-index">07</span>
+        </div>
+        <h2 class="tile-title" data-i18n="hardTitle">معايير إنتاجية جاهزة للنشر</h2>
+        <p class="tile-desc prose-ar" data-i18n="hardDesc">
+          تم التخلص من جميع عمليات الحذف عبر روابط GET واستبدالها بنماذج POST محمية برمز CSRF، مع تطبيق نمط PRG لمنع تكرار الإرسال وترويسات أمان صارمة لحماية المتصفح.
+        </p>
+        <div class="badge-row">
+          <span class="badge-chip font-mono" dir="ltr">ATTR_EMULATE_PREPARES=false</span>
+          <span class="badge-chip font-mono" dir="ltr">hash_equals()</span>
+          <span class="badge-chip font-mono" dir="ltr">SameSite=Strict</span>
+          <span class="badge-chip font-mono" dir="ltr">CSP Header</span>
+        </div>
+      </article>
+
+      <!-- 08. File Structure & Auto-Provisioning (12x1) -->
+      <article class="bento-card span-12 interactive" data-category="architecture" data-drawer="files">
+        <div class="tile-top">
+          <span class="tile-kicker" data-i18n="filesKicker">هيكلة المشروع والتشغيل الفوري</span>
+          <span class="tile-index">08 / ZERO-FRICTION</span>
+        </div>
+        <h2 class="tile-title" data-i18n="filesTitle">بنية معيارية نظيفة مع تهيئة تلقائية لقاعدة البيانات</h2>
+        <div class="file-grid">
+          <div class="file-tile"><span class="file-name">core.php</span><span class="file-role" data-i18n="fCore">اتصال PDO، الأمان، والإنشاء التلقائي للجداول</span></div>
+          <div class="file-tile"><span class="file-name">login.php</span><span class="file-role" data-i18n="fLogin">تسجيل الدخول وتجديد الجلسة والتوجيه</span></div>
+          <div class="file-tile"><span class="file-name">register.php</span><span class="file-role" data-i18n="fReg">إنشاء حساب لاعب وتشفير كلمة المرور</span></div>
+          <div class="file-tile"><span class="file-name">admin_dashboard.php</span><span class="file-role" data-i18n="fAdmin">لوحة المدير: CRUD كامل + إحصائيات</span></div>
+          <div class="file-tile"><span class="file-name">user_dashboard.php</span><span class="file-role" data-i18n="fUser">بوابة اللاعب: الحجز وإدارة حجوزاته</span></div>
+          <div class="file-tile"><span class="file-name">style.css &amp; app.js</span><span class="file-role" data-i18n="fUi">الواجهة الليلية الفاخرة والتفاعل الآمن</span></div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- Master Footer -->
+  <footer class="altalla-footer">
+    <div class="footer-card">
+      <div class="footer-brand">
+        <span class="altalla-logo-box" style="width:48px; height:34px;">
+          <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="84" rx="14" fill="var(--logo-plate)"/>
+            <path d="M31 27 L14 42 L31 57 L31 49.5 L22.5 42 L31 34.5 Z" fill="var(--accent-secondary)"/>
+            <path d="M89 27 L106 42 L89 57 L89 49.5 L97.5 42 L89 34.5 Z" fill="var(--accent-secondary)"/>
+            <path d="M60 11 L35 71 L43 71 L83 35.5 L83 28 L47 59.5 L60 27.5 L67 44 L73 39 Z" fill="var(--accent-primary)"/>
+            <path d="M65 55 L70.5 64 C73.5 69.5 78 71 84.5 71 L88 71 L76.5 45 L71 49.5 L78.5 64.5 C76 64.5 74.5 63.2 73 60.5 L69.5 52 Z" fill="var(--accent-primary)"/>
+          </svg>
+        </span>
+        <div>
+          <div style="font-size:14px; font-weight:700; color:var(--text-main);">أحمد التلا</div>
+          <div style="font-size:11px; color:var(--text-muted);">هندسة البرمجيات</div>
+        </div>
+        <div class="footer-divider"></div>
+        <div dir="ltr">
+          <div class="ltr-caps" style="font-size:13px; font-weight:700; color:var(--text-main);">AHMAD ALTALLA</div>
+          <div class="ltr-caps" style="font-size:9.5px; color:var(--text-muted);">SOFTWARE ENGINEER</div>
+        </div>
+      </div>
+
+      <div style="text-align:center;">
+        <span class="sig-badge font-mono" dir="ltr">&lt;/ALTALLA SE&gt;</span>
+        <div id="footer-credit" style="font-size:11.5px; color:var(--text-muted); margin-top:4px;">تم التصميم والتطوير بواسطة المهندس أحمد التلا</div>
+      </div>
+
+      <div id="footer-social-links" class="social-row"></div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+
+  <!-- Focus Detail Drawer -->
+  <aside id="focus-drawer" class="side-drawer" aria-label="تفاصيل القسم">
+    <div class="drawer-head">
+      <div>
+        <span id="focus-kicker" class="tile-kicker">Details</span>
+        <h2 id="focus-title" class="tile-title" style="margin-top:8px;">—</h2>
+      </div>
+      <button id="btn-close-focus" type="button" class="btn-close-circle" aria-label="إغلاق">✕</button>
+    </div>
+    <p id="focus-body" class="tile-desc prose-ar"></p>
+    <div id="focus-code" class="code-snippet hidden"></div>
+    <div id="focus-tags" class="badge-row"></div>
+  </aside>
+
+  <!-- Live Color & Kashida Studio Drawer -->
+  <aside id="studio-drawer" class="side-drawer" aria-label="متحكم الألوان والكشيدة">
+    <div class="drawer-head">
+      <div>
+        <span class="tile-kicker" data-i18n="studioBadge">تحكم مباشر</span>
+        <h2 class="tile-title" style="margin-top:8px;" data-i18n="studioTitle">متحكم الألوان وكشيدة النص</h2>
+      </div>
+      <button id="btn-close-studio" type="button" class="btn-close-circle" aria-label="إغلاق">✕</button>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div class="control-row">
+        <div><div class="control-label" data-i18n="cCanvas">خلفية الصفحة</div><div class="control-hex" id="hex-bg-canvas">#09090B</div></div>
+        <input class="color-input" type="color" data-var="--bg-canvas" value="#09090B" />
+      </div>
+      <div class="control-row">
+        <div><div class="control-label" data-i18n="cCard">سطح البطاقة</div><div class="control-hex" id="hex-bg-card">#131317</div></div>
+        <input class="color-input" type="color" data-var="--bg-card" value="#131317" />
+      </div>
+      <div class="control-row">
+        <div><div class="control-label" data-i18n="cPrimary">التمييز الأساسي</div><div class="control-hex" id="hex-accent-primary">#9F1239</div></div>
+        <input class="color-input" type="color" data-var="--accent-primary" value="#9F1239" />
+      </div>
+      <div class="control-row">
+        <div><div class="control-label" data-i18n="cSecondary">التمييز الثانوي</div><div class="control-hex" id="hex-accent-secondary">#D4AF37</div></div>
+        <input class="color-input" type="color" data-var="--accent-secondary" value="#D4AF37" />
+      </div>
+      <div class="control-row">
+        <div><div class="control-label" data-i18n="cText">لون النص الأساسي</div><div class="control-hex" id="hex-text-main">#F4F4F5</div></div>
+        <input class="color-input" type="color" data-var="--text-main" value="#F4F4F5" />
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <div class="control-label" data-i18n="kashModeLbl">نمط كشيدة النص العربية</div>
+      <div class="segmented-ctrl">
+        <button type="button" class="seg-btn active" data-kmode="justify" data-i18n="kashJustify">كشيدة متزنة (الفقرات)</button>
+        <button type="button" class="seg-btn" data-kmode="start" data-i18n="kashStart">محاذاة طبيعية</button>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:auto;">
+      <button id="btn-copy-vars" type="button" class="btn-primary" style="flex:1; justify-content:center;" data-i18n="btnCopyCss">نسخ أكواد :root</button>
+      <button id="btn-reset-vars" type="button" class="btn-ghost" data-i18n="btnReset">إعادة الافتراضي</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DEFAULT_VARS = {
+      '--bg-canvas': '#09090B',
+      '--bg-card': '#131317',
+      '--bg-card-elevated': '#1A1A20',
+      '--accent-primary': '#9F1239',
+      '--accent-secondary': '#D4AF37',
+      '--text-main': '#F4F4F5'
+    };
+
+    const SOCIAL_LINKS = [
+      { labelAr: 'البورتفوليو', labelEn: 'Portfolio', title: 'Portfolio', url: 'https://ahmadaltalla.github.io/', cta: true, icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>` },
+      { title: 'GitHub', url: 'https://github.com/AhmadAlTalla', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 015.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>` },
+      { title: 'LinkedIn', url: 'https://www.linkedin.com/in/ahmadaltalla', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>` },
+      { title: 'WhatsApp', url: 'https://wa.me/963950089574', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.126.556 4.124 1.529 5.855l-1.529 5.582 5.714-1.499c1.693.922 3.633 1.448 5.698 1.448 6.627 0 12-5.373 12-12s-5.373-12-12.412-11.386z"/></svg>` },
+      { title: 'Instagram', url: 'https://instagram.com/1a.talla', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>` },
+      { title: 'Gmail', url: 'mailto:ahtalahlo7@gmail.com', icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>` }
+    ];
+
+    const DRAWER_DATA = {
+      hero: {
+        ar: {
+          kicker: 'نظرة هندسية شاملة',
+          title: 'Stadium Pro — نظام حجز الملاعب',
+          body: 'صُمم هذا المشروع ليحقق المتطلبات الأكاديمية الأربعة (الدراسة التحليلية، قاعدة البيانات، الواجهات، والربط البرمجي) بمستوى إنتاجي احترافي. يعتمد على ملف core.php مركزي يتولى الاتصال الآمن عبر PDO وتهيئة قاعدة البيانات والجداول والبيانات الافتراضية تلقائياً عند أول تشغيل دون الحاجة لأي استيراد يدوي.',
+          code: 'Default Demo Accounts (Auto-Seeded & Hashed):\nAdmin  -> admin   / Admin@123\nPlayer -> player1 / Player@123',
+          tags: ['PHP 8+', 'PDO', 'InnoDB', 'PRG Pattern', 'Zero-Friction Setup']
+        },
+        en: {
+          kicker: 'Engineering Overview',
+          title: 'Stadium Pro — Booking System',
+          body: 'Engineered to fulfill all four core full-stack pillars (Analytical Study, Relational Schema, Luxury UI, and PHP Integration) at production quality. A centralized core.php handles hardened PDO connections and auto-provisions the database, tables, and hashed seed accounts on first visit.',
+          code: 'Default Demo Accounts (Auto-Seeded & Hashed):\nAdmin  -> admin   / Admin@123\nPlayer -> player1 / Player@123',
+          tags: ['PHP 8+', 'PDO', 'InnoDB', 'PRG Pattern', 'Zero-Friction Setup']
+        }
+      },
+      security: {
+        ar: {
+          kicker: 'طبقات الأمان السبعة',
+          title: 'تحصين شامل ضد ثغرات الويب',
+          body: '1) استعلامات PDO محضّرة حقيقية لمنع SQL Injection. 2) تشفير كلمات المرور عبر password_hash() والتحقق بـ password_verify(). 3) رمز CSRF عشوائي لكل نموذج POST يتم فحصه بـ hash_equals(). 4) منع أي حذف أو تسجيل خروج عبر GET. 5) تحصين الجلسات بـ HttpOnly و SameSite=Strict وتجديد المعرف عند الدخول. 6) تنقية جميع المخرجات ضد XSS. 7) ترويسات X-Frame-Options و CSP الصارمة.',
+          code: 'header("X-Frame-Options: DENY");\nheader("X-Content-Type-Options: nosniff");\nif (!hash_equals($_SESSION["csrf_token"], $token)) {\n    http_response_code(403); exit();\n}',
+          tags: ['SQLi-Safe', 'CSRF', 'XSS-Safe', 'Argon2/Bcrypt', 'CSP']
+        },
+        en: {
+          kicker: '7-Layer Defense',
+          title: 'Production Web Security Hardening',
+          body: '1) Real PDO prepared statements (emulation disabled). 2) Salted password_hash() & password_verify(). 3) Per-session CSRF tokens verified via hash_equals() on all POST forms. 4) Zero GET-based deletions or logouts. 5) HttpOnly + SameSite=Strict cookies with session_regenerate_id(true). 6) Strict output escaping via e(). 7) X-Frame-Options & Content-Security-Policy headers.',
+          code: 'header("X-Frame-Options: DENY");\nheader("X-Content-Type-Options: nosniff");\nif (!hash_equals($_SESSION["csrf_token"], $token)) {\n    http_response_code(403); exit();\n}',
+          tags: ['SQLi-Safe', 'CSRF', 'XSS-Safe', 'Argon2/Bcrypt', 'CSP']
+        }
+      },
+      concurrency: {
+        ar: {
+          kicker: 'سلامة البيانات',
+          title: 'منع الحجز المزدوج (Race Condition Lock)',
+          body: 'بدلاً من الاعتماد فقط على فحص SELECT قبل الإدخال (الذي قد يفشل عند ضغط لاعبين في نفس الجزء من الثانية)، يفرض الجدول Bookings قيداً فريداً مركباً على الثلاثية (Stadium_Id, Booking_Date, Time_Slot) مما يجعل قاعدة البيانات ترفض أي تعارض لحظياً وتُظهر رسالة واضحة للمستخدم.',
+          code: 'UNIQUE KEY unique_slot_lock (\n  Stadium_Id,\n  Booking_Date,\n  Time_Slot\n)',
+          tags: ['MySQL UNIQUE', 'Race-Condition Safe', 'ACID']
+        },
+        en: {
+          kicker: 'Data Integrity',
+          title: 'Database-Level Concurrency Lock',
+          body: 'Rather than relying solely on a pre-check SELECT query (vulnerable to millisecond race conditions), the Bookings table enforces a composite UNIQUE index on (Stadium_Id, Booking_Date, Time_Slot), guaranteeing atomic conflict rejection caught cleanly via PDOException.',
+          code: 'UNIQUE KEY unique_slot_lock (\n  Stadium_Id,\n  Booking_Date,\n  Time_Slot\n)',
+          tags: ['MySQL UNIQUE', 'Race-Condition Safe', 'ACID']
+        }
+      },
+      rbac: {
+        ar: {
+          kicker: 'إدارة الصلاحيات',
+          title: 'التحقق من الأدوار وملكية السجلات',
+          body: 'تتحقق دالة require_role() في أعلى كل لوحة تحكم من جلسة المستخدم ونوع حسابه (admin أو user) وتعيد توجيه أي وصول غير مصرح به فوراً. كما تفرض عملية إلغاء الحجز في بوابة اللاعب شرطاً صارماً (WHERE Id = ? AND User_Id = ?) لمنع أي مستخدم من إلغاء حجز لاعب آخر.',
+          code: 'require_role("user");\n$stmt = $pdo->prepare(\n  "DELETE FROM Bookings WHERE Id = ? AND User_Id = ?"\n);',
+          tags: ['RBAC', 'IDOR Prevention', 'Session Guard']
+        },
+        en: {
+          kicker: 'Access Control',
+          title: 'Strict Role & Ownership Enforcement',
+          body: 'Every dashboard invokes require_role() before rendering to enforce strict admin vs. user boundaries. In the player portal, booking cancellations bind both Booking Id and session User_Id in the WHERE clause to prevent IDOR attacks.',
+          code: 'require_role("user");\n$stmt = $pdo->prepare(\n  "DELETE FROM Bookings WHERE Id = ? AND User_Id = ?"\n);',
+          tags: ['RBAC', 'IDOR Prevention', 'Session Guard']
+        }
+      },
+      database: {
+        ar: {
+          kicker: 'مخطط MySQL',
+          title: 'الجداول والعلاقات المرجعية',
+          body: 'يضم النظام ثلاثة جداول رئيسية بمحرك InnoDB: جدول Users بالحقول القياسية (Id, User, Pass, Type)، جدول Stadiums لتخزين الملاعب وأسعارها وحالتها (available / maintenance)، وجدول Bookings الذي يربط اللاعب بالملعب عبر مفاتيح أجنبية مع حذف متسلسل ON DELETE CASCADE.',
+          code: 'Users (Id, User, Pass, Type)\n  └──< Bookings (User_Id, Stadium_Id, Date, Time_Slot)\nStadiums (Id, Name, Location, Price, Status) ──┘',
+          tags: ['MySQL', 'InnoDB', 'Foreign Keys', 'UTF8MB4']
+        },
+        en: {
+          kicker: 'MySQL Schema',
+          title: 'Normalized Relational Tables',
+          body: 'Built on InnoDB with UTF8MB4: Users (Id, User, Pass, Type), Stadiums (Name, Location, Price_Per_Hour, Status), and Bookings linking both via FOREIGN KEY constraints with ON DELETE CASCADE.',
+          code: 'Users (Id, User, Pass, Type)\n  └──< Bookings (User_Id, Stadium_Id, Date, Time_Slot)\nStadiums (Id, Name, Location, Price, Status) ──┘',
+          tags: ['MySQL', 'InnoDB', 'Foreign Keys', 'UTF8MB4']
+        }
+      },
+      files: {
+        ar: {
+          kicker: 'هيكلة الملفات',
+          title: 'تشغيل فوري على XAMPP',
+          body: 'يتكون المشروع من 7 ملفات منظمة تفصل بين المنطق الأمني (core.php)، المصادقة (login.php, register.php, logout.php)، لوحات التحكم (admin_dashboard.php, user_dashboard.php)، والتصميم الخارجي (style.css, app.js) المتوافق مع سياسة CSP.',
+          code: 'C:\\xampp\\htdocs\\stadium_pro\\\n ├── core.php\n ├── login.php & register.php & logout.php\n ├── admin_dashboard.php & user_dashboard.php\n └── style.css & app.js',
+          tags: ['Clean Structure', 'XAMPP Ready', 'External JS']
+        },
+        en: {
+          kicker: 'File Structure',
+          title: 'Clean Modular XAMPP Deployment',
+          body: 'Organized into 7 focused files separating core security/bootstrapping (core.php), auth flows, role dashboards, and CSP-compliant external assets (style.css & app.js).',
+          code: 'C:\\xampp\\htdocs\\stadium_pro\\\n ├── core.php\n ├── login.php & register.php & logout.php\n ├── admin_dashboard.php & user_dashboard.php\n └── style.css & app.js',
+          tags: ['Clean Structure', 'XAMPP Ready', 'External JS']
+        }
+      }
+    };
+
+    const I18N = {
+      ar: {
+        dir: 'rtl', langBtn: 'EN',
+        fltAll: 'الكل', fltArch: 'المعمارية', fltSec: 'الأمان', fltDb: 'قاعدة البيانات', fltDemo: 'المعاينة الحية',
+        btnStudio: 'الألوان والكشيدة',
+        heroKicker: 'دراسة حالة • Full-Stack Web App',
+        heroTitle: 'نظام حجز الملاعب الاحترافي (Stadium Pro)',
+        heroDesc: 'منصة ويب متكاملة لإدارة وحجز الملاعب الرياضية مبنية بلغة PHP 8 وقاعدة بيانات MySQL عبر PDO. يجمع المشروع بين أقصى معايير الأمان البرمجي (منع حقن SQL، حماية CSRF، تشفير كلمات المرور، وقفل تعارض الأوقات على مستوى قاعدة البيانات) وبين واجهة مستخدم فاخرة بتصميم ليلي متجاوب وتهيئة تلقائية فورية للخادم.',
+        ctaDemo: 'جرّب المحاكاة الحية', ctaInspect: 'تفاصيل الهندسة',
+        secKicker: 'معايير الحماية', secDesc: 'حماية شاملة تشمل PDO المحضّر، تشفير كلمات المرور، CSRF، تحصين الجلسات، ومنع XSS.',
+        clickDetails: 'اضغط لاستعراض التفاصيل ←',
+        lockKicker: 'منع تعارض الحجوزات', lockDesc: 'قيد مركّب على مستوى قاعدة البيانات يمنع حجز نفس الملعب والوقت في نفس اللحظة.',
+        rbacKicker: 'الدراسة التحليلية • RBAC', rbacTitle: 'فصل الصلاحيات والتوجيه التلقائي',
+        roleAdmin: 'المدير', admP1: '• إضافة وتعديل وحذف الملاعب', admP2: '• متابعة وإلغاء جميع الحجوزات', admP3: '• مؤشرات الإيرادات والإحصائيات',
+        roleUser: 'اللاعب', usrP1: '• استعراض الملاعب المتاحة فقط', usrP2: '• حجز ملعب بتاريخ وفترة زمنية', usrP3: '• إلغاء حجوزاته الخاصة فقط',
+        dbKicker: 'تصميم قاعدة البيانات', dbTitle: 'مخطط علائقي مترابط (InnoDB)',
+        simKicker: 'معاينة تفاعلية حية', simTitle: 'جرّب محاكاة حجز الملعب ومنع التعارض',
+        simSub: 'اختر ملعباً متاحاً وفترة زمنية لتجربة منطق الحجز وقفل الأوقات المحجوزة مباشرة داخل البورتفوليو.',
+        simBookBtn: 'تأكيد الحجز التجريبي',
+        hardKicker: 'التحصين البرمجي', hardTitle: 'معايير إنتاجية جاهزة للنشر',
+        hardDesc: 'تم التخلص من جميع عمليات الحذف عبر روابط GET واستبدالها بنماذج POST محمية برمز CSRF، مع تطبيق نمط PRG لمنع تكرار الإرسال وترويسات أمان صارمة لحماية المتصفح.',
+        filesKicker: 'هيكلة المشروع والتشغيل الفوري', filesTitle: 'بنية معيارية نظيفة مع تهيئة تلقائية لقاعدة البيانات',
+        fCore: 'اتصال PDO، الأمان، والإنشاء التلقائي للجداول', fLogin: 'تسجيل الدخول وتجديد الجلسة والتوجيه',
+        fReg: 'إنشاء حساب لاعب وتشفير كلمة المرور', fAdmin: 'لوحة المدير: CRUD كامل + إحصائيات',
+        fUser: 'بوابة اللاعب: الحجز وإدارة حجوزاته', fUi: 'الواجهة الليلية الفاخرة والتفاعل الآمن',
+        studioBadge: 'تحكم مباشر', studioTitle: 'متحكم الألوان وكشيدة النص',
+        cCanvas: 'خلفية الصفحة', cCard: 'سطح البطاقة', cPrimary: 'التمييز الأساسي', cSecondary: 'التمييز الثانوي', cText: 'لون النص الأساسي',
+        kashModeLbl: 'نمط كشيدة النص العربية', kashJustify: 'كشيدة متزنة (الفقرات)', kashStart: 'محاذاة طبيعية',
+        btnCopyCss: 'نسخ أكواد :root', btnReset: 'إعادة الافتراضي',
+        footerCredit: 'تم التصميم والتطوير بواسطة المهندس أحمد التلا'
+      },
+      en: {
+        dir: 'ltr', langBtn: 'AR',
+        fltAll: 'All', fltArch: 'Architecture', fltSec: 'Security', fltDb: 'Database', fltDemo: 'Live Demo',
+        btnStudio: 'Colors & Kashida',
+        heroKicker: 'Case Study • Full-Stack Web App',
+        heroTitle: 'Stadium Pro — Booking & Management System',
+        heroDesc: 'A production-grade stadium reservation platform engineered with PHP 8 and MySQL PDO. It pairs 7-layer web security (real prepared statements, CSRF tokens, salted password hashing, and database-level concurrency locks) with a luxury dark-mode interface and zero-friction auto-provisioning.',
+        ctaDemo: 'Try Live Simulator', ctaInspect: 'Architecture Details',
+        secKicker: 'Security Posture', secDesc: 'Hardened with real PDO prepared statements, salted hashes, CSRF, strict sessions, and XSS escaping.',
+        clickDetails: 'Click to inspect details →',
+        lockKicker: 'Concurrency Lock', lockDesc: 'Composite UNIQUE database index guarantees zero double-bookings under millisecond race conditions.',
+        rbacKicker: 'Analytical Study • RBAC', rbacTitle: 'Role Separation & Smart Routing',
+        roleAdmin: 'Admin', admP1: '• Full CRUD on stadium listings', admP2: '• Monitor & cancel all bookings', admP3: '• Live revenue & booking KPIs',
+        roleUser: 'Player', usrP1: '• Browse available pitches only', usrP2: '• Reserve date & time slots', usrP3: '• Cancel own bookings strictly',
+        dbKicker: 'Database Design', dbTitle: 'Normalized Relational Schema (InnoDB)',
+        simKicker: 'Interactive Preview', simTitle: 'Test Live Booking & Conflict Lock',
+        simSub: 'Pick an available stadium and time slot to experience the reservation flow and slot-lock validation right inside the portfolio.',
+        simBookBtn: 'Confirm Demo Booking',
+        hardKicker: 'Server Hardening', hardTitle: 'Production-Ready Security Practices',
+        hardDesc: 'Eliminates all GET-based state mutations in favor of CSRF-protected POST forms, enforces the Post-Redirect-Get pattern, and ships strict browser security headers.',
+        filesKicker: 'Project Structure & Auto-Setup', filesTitle: 'Clean Modular Architecture with Zero-Friction Bootstrapping',
+        fCore: 'PDO engine, security helpers & auto-setup', fLogin: 'Auth verification, session regen & routing',
+        fReg: 'Player registration with salted hashing', fAdmin: 'Admin portal: Full CRUD + revenue KPIs',
+        fUser: 'Player portal: Booking & personal history', fUi: 'Luxury Obsidian UI & CSP-safe interactivity',
+        studioBadge: 'Live Control', studioTitle: 'Color & Kashida Studio',
+        cCanvas: 'Canvas Background', cCard: 'Card Surface', cPrimary: 'Primary Accent', cSecondary: 'Secondary Accent', cText: 'Main Text Color',
+        kashModeLbl: 'Paragraph Justification Mode', kashJustify: 'Balanced Kashida', kashStart: 'Natural Align',
+        btnCopyCss: 'Copy :root CSS', btnReset: 'Reset Defaults',
+        footerCredit: 'Designed & Developed by Eng. Ahmad Altalla'
+      }
+    };
+
+    const SIM_STADIUMS = [
+      { id: 1, nameAr: 'ملعب الأبطال الخماسي', nameEn: 'Champions 5v5 Pitch', price: '$25', status: 'available' },
+      { id: 2, nameAr: 'ملعب النجوم السداسي', nameEn: 'All-Stars 6v6 Arena', price: '$35', status: 'available' },
+      { id: 3, nameAr: 'ملعب القمة العشبي', nameEn: 'Summit Turf Field', price: '$40', status: 'maintenance' }
+    ];
+    const SIM_SLOTS = ['05:00 PM', '06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM'];
+    const simState = {
+      stadiumId: 1,
+      slot: '06:00 PM',
+      booked: new Set(['1|05:00 PM', '2|07:00 PM'])
+    };
+
+    const state = { lang: 'ar' };
+    let toastTimer;
+
+    function esc(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function renderSim() {
+      const isAr = state.lang === 'ar';
+      const stWrap = document.getElementById('sim-stadiums');
+      stWrap.innerHTML = SIM_STADIUMS.map(s => {
+        const disabled = s.status !== 'available';
+        const active = simState.stadiumId === s.id;
+        return `<button type="button" class="sim-pitch ${active ? 'active' : ''}" data-sid="${s.id}" ${disabled ? 'disabled' : ''}>
+          <span class="sim-pitch-name">${esc(isAr ? s.nameAr : s.nameEn)}</span>
+          <span class="sim-pitch-meta">
+            <span class="font-mono" dir="ltr">${esc(s.price)}/hr</span>
+            <span>${disabled ? (isAr ? 'صيانة' : 'Maintenance') : (isAr ? 'متاح' : 'Available')}</span>
+          </span>
+        </button>`;
+      }).join('');
+
+      const slWrap = document.getElementById('sim-slots');
+      slWrap.innerHTML = SIM_SLOTS.map(sl => {
+        const key = `${simState.stadiumId}|${sl}`;
+        const isBooked = simState.booked.has(key);
+        const isSel = simState.slot === sl && !isBooked;
+        return `<button type="button" class="sim-slot font-mono ${isBooked ? 'booked' : ''} ${isSel ? 'selected' : ''}" data-slot="${esc(sl)}">${esc(sl)}</button>`;
+      }).join('');
+
+      const curSt = SIM_STADIUMS.find(x => x.id === simState.stadiumId);
+      const statusEl = document.getElementById('sim-status');
+      statusEl.textContent = simState.slot
+        ? (isAr ? `المحدد: ${curSt.nameAr} • ${simState.slot}` : `Selected: ${curSt.nameEn} • ${simState.slot}`)
+        : (isAr ? 'اختر فترة زمنية متاحة للحجز' : 'Select an available time slot');
+
+      stWrap.querySelectorAll('.sim-pitch:not(:disabled)').forEach(btn => {
+        btn.addEventListener('click', () => {
+          simState.stadiumId = Number(btn.dataset.sid);
+          const firstFree = SIM_SLOTS.find(s => !simState.booked.has(`${simState.stadiumId}|${s}`)) || '';
+          simState.slot = firstFree;
+          renderSim();
+        });
+      });
+
+      slWrap.querySelectorAll('.sim-slot').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sl = btn.dataset.slot;
+          const key = `${simState.stadiumId}|${sl}`;
+          if (simState.booked.has(key)) {
+            showToast(isAr ? 'رفض الحجز: الوقت مقفل مسبقاً (UNIQUE Lock)' : 'Conflict blocked: Slot already locked (UNIQUE)');
+            return;
+          }
+          simState.slot = sl;
+          renderSim();
+        });
+      });
+    }
+
+    function renderSocial() {
+      const isAr = state.lang === 'ar';
+      document.getElementById('footer-social-links').innerHTML = SOCIAL_LINKS.map(s =>
+        `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" title="${esc(s.title)}" class="social-link ${s.cta ? 'cta' : 'icon-only'}">${s.icon}${s.cta ? `<span>${esc(isAr ? s.labelAr : s.labelEn)}</span>` : ''}</a>`
+      ).join('');
+    }
+
+    function closeDrawers() {
+      document.getElementById('focus-drawer').classList.remove('open');
+      document.getElementById('studio-drawer').classList.remove('open');
+      document.getElementById('drawer-backdrop').classList.remove('open');
+      document.body.classList.remove('drawer-locked');
+    }
+
+    function openFocus(id) {
+      const entry = DRAWER_DATA[id];
+      if (!entry) return;
+      const d = entry[state.lang];
+      closeDrawers();
+      document.getElementById('focus-kicker').textContent = d.kicker;
+      document.getElementById('focus-title').textContent = d.title;
+      document.getElementById('focus-body').textContent = d.body;
+      const codeEl = document.getElementById('focus-code');
+      if (d.code) {
+        codeEl.textContent = d.code;
+        codeEl.classList.remove('hidden');
+      } else {
+        codeEl.classList.add('hidden');
+      }
+      document.getElementById('focus-tags').innerHTML = d.tags.map(t => `<span class="badge-chip font-mono" dir="ltr">${esc(t)}</span>`).join('');
+      document.getElementById('drawer-backdrop').classList.add('open');
+      document.getElementById('focus-drawer').classList.add('open');
+      document.body.classList.add('drawer-locked');
+    }
+
+    function openStudio() {
+      closeDrawers();
+      document.getElementById('drawer-backdrop').classList.add('open');
+      document.getElementById('studio-drawer').classList.add('open');
+      document.body.classList.add('drawer-locked');
+    }
+
+    function syncStudioInputs() {
+      const cs = getComputedStyle(document.documentElement);
+      document.querySelectorAll('.color-input[data-var]').forEach(inp => {
+        const key = inp.dataset.var;
+        const val = (cs.getPropertyValue(key) || DEFAULT_VARS[key]).trim().toUpperCase();
+        if (/^#[0-9A-F]{6}$/.test(val)) inp.value = val;
+        const lbl = document.getElementById('hex-' + key.slice(2));
+        if (lbl) lbl.textContent = inp.value.toUpperCase();
+      });
+      const kMode = document.documentElement.getAttribute('data-kashida') || 'justify';
+      document.querySelectorAll('.seg-btn[data-kmode]').forEach(b => b.classList.toggle('active', b.dataset.kmode === kMode));
+    }
+
+    function savePalette() {
+      const out = {};
+      document.querySelectorAll('.color-input[data-var]').forEach(inp => { out[inp.dataset.var] = inp.value.toUpperCase(); });
+      try { localStorage.setItem('altalla_bento_palette', JSON.stringify(out)); } catch (e) {}
+    }
+
+    function applyLang() {
+      const t = I18N[state.lang];
+      document.documentElement.dir = t.dir;
+      document.documentElement.lang = state.lang;
+      document.getElementById('btn-lang-toggle').textContent = t.langBtn;
+      document.getElementById('footer-credit').textContent = t.footerCredit;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        if (t[el.dataset.i18n]) el.textContent = t[el.dataset.i18n];
+      });
+      renderSocial();
+      renderSim();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.filter-pill[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const flt = btn.dataset.filter;
+          document.querySelectorAll('.filter-pill').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.bento-card[data-category]').forEach(card => {
+            card.classList.toggle('hidden', flt !== 'all' && card.dataset.category !== flt);
+          });
+        });
+      });
+
+      document.querySelectorAll('.bento-card[data-drawer]').forEach(card => {
+        card.addEventListener('click', () => openFocus(card.dataset.drawer));
+      });
+
+      document.getElementById('btn-sim-book').addEventListener('click', () => {
+        const isAr = state.lang === 'ar';
+        if (!simState.slot) {
+          showToast(isAr ? 'يرجى اختيار وقت متاح أولاً' : 'Please select an available slot');
+          return;
+        }
+        const key = `${simState.stadiumId}|${simState.slot}`;
+        simState.booked.add(key);
+        showToast(isAr ? `تم تأكيد الحجز وقفل الفترة (${simState.slot}) بنجاح!` : `Booking confirmed & slot (${simState.slot}) locked!`);
+        simState.slot = SIM_SLOTS.find(s => !simState.booked.has(`${simState.stadiumId}|${s}`)) || '';
+        renderSim();
+      });
+
+      document.getElementById('btn-open-studio').addEventListener('click', () => { syncStudioInputs(); openStudio(); });
+      document.getElementById('btn-close-focus').addEventListener('click', closeDrawers);
+      document.getElementById('btn-close-studio').addEventListener('click', closeDrawers);
+      document.getElementById('drawer-backdrop').addEventListener('click', closeDrawers);
+      document.getElementById('btn-lang-toggle').addEventListener('click', () => {
+        state.lang = state.lang === 'ar' ? 'en' : 'ar';
+        applyLang();
+      });
+
+      document.querySelectorAll('.color-input[data-var]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const key = inp.dataset.var;
+          const val = inp.value.toUpperCase();
+          document.documentElement.style.setProperty(key, val);
+          const lbl = document.getElementById('hex-' + key.slice(2));
+          if (lbl) lbl.textContent = val;
+          if (key === '--bg-canvas') {
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', val);
+          }
+          savePalette();
+        });
+      });
+
+      document.querySelectorAll('.seg-btn[data-kmode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = btn.dataset.kmode;
+          document.documentElement.setAttribute('data-kashida', m);
+          document.querySelectorAll('.seg-btn[data-kmode]').forEach(b => b.classList.toggle('active', b === btn));
+          try { localStorage.setItem('altalla_bento_kashida', m); } catch (e) {}
+          showToast(state.lang === 'ar' ? (m === 'justify' ? 'تم تفعيل كشيدة الفقرات المتزنة' : 'تم تفعيل المحاذاة الطبيعية') : (m === 'justify' ? 'Kashida justify enabled' : 'Natural alignment enabled'));
+        });
+      });
+
+      document.getElementById('btn-copy-vars').addEventListener('click', () => {
+        const lines = [':root {'];
+        document.querySelectorAll('.color-input[data-var]').forEach(inp => lines.push(`  ${inp.dataset.var}: ${inp.value.toUpperCase()};`));
+        lines.push('}');
+        const txt = lines.join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast(state.lang === 'ar' ? 'تم نسخ أكواد :root' : ':root CSS copied'));
+        } else {
+          showToast(state.lang === 'ar' ? 'تم تجهيز الأكواد للنسخ' : 'Ready to copy');
+        }
+      });
+
+      document.getElementById('btn-reset-vars').addEventListener('click', () => {
+        Object.keys(DEFAULT_VARS).forEach(k => document.documentElement.style.setProperty(k, DEFAULT_VARS[k]));
+        document.documentElement.setAttribute('data-kashida', 'justify');
+        try { localStorage.removeItem('altalla_bento_palette'); localStorage.removeItem('altalla_bento_kashida'); } catch (e) {}
+        syncStudioInputs();
+        showToast(state.lang === 'ar' ? 'تمت إعادة الألوان الافتراضية' : 'Defaults restored');
+      });
+
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawers(); });
+      applyLang();
+      syncStudioInputs();
+    });
+  </script>
+</body>
+</html>

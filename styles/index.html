@@ -1,0 +1,2915 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-kashida="justify" data-perf="full" data-view="gallery">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALTALLA SE | معرض جميع الستايلات</title>
+
+  <!-- Progressive Google Fonts (graceful offline fallback to local system fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@500;600;700&family=Fira+Code:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ============================================================
+       1. DESIGN TOKENS & DYNAMIC VARIABLES
+       ============================================================ */
+    :root {
+      --bg-canvas: #09090B;
+      --bg-card: #131317;
+      --bg-card-hover: #1F1F26;
+      --accent-primary: #9F1239;
+      --accent-secondary: #D4AF37;
+      --text-main: #F4F4F5;
+
+      /* Derived neutrals & structural tokens */
+      --logo-plate: #18181E;
+      --bg-card-rgb: 19, 19, 23;
+      --text-muted: color-mix(in srgb, var(--text-main) 68%, transparent);
+      --text-dim: color-mix(in srgb, var(--text-main) 46%, transparent);
+      --border-subtle: color-mix(in srgb, var(--text-main) 11%, transparent);
+      --border-strong: color-mix(in srgb, var(--text-main) 20%, transparent);
+
+      /* Motion, Glass & Radius overrides */
+      --glass-blur: 18px;
+      --glass-alpha: 0.62;
+      --radius-override: 18px;
+      --motion-speed: 1.0;
+
+      /* Fonts */
+      --font-ar: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      --font-en: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-serif-ar: 'Amiri', Georgia, serif;
+      --font-serif-en: 'Cormorant Garamond', Georgia, serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.38, 0.62, 1);
+      --ease-swiss: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html[data-perf="lite"] {
+      --glass-blur: 4px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--font-ar);
+      line-height: 1.65;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 240ms ease, color 240ms ease;
+    }
+
+    html[dir="ltr"] body {
+      font-family: var(--font-en);
+    }
+
+    /* ============================================================
+       2. STRICT ARABIC KASHIDA & LIGATURE HYGIENE
+       ============================================================ */
+    html[dir="rtl"] body,
+    html[dir="rtl"] h1,
+    html[dir="rtl"] h2,
+    html[dir="rtl"] h3,
+    html[dir="rtl"] h4,
+    html[dir="rtl"] p,
+    html[dir="rtl"] span,
+    html[dir="rtl"] a,
+    html[dir="rtl"] button,
+    html[dir="rtl"] label,
+    html[dir="rtl"] input,
+    html[dir="rtl"] select,
+    html[dir="rtl"] li,
+    html[dir="rtl"] blockquote,
+    html[dir="rtl"] .dhikr-verse {
+      letter-spacing: 0 !important;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+      font-variant-ligatures: normal;
+      text-rendering: optimizeLegibility;
+      hyphens: none;
+    }
+
+    .ltr-iso {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prose-ar {
+      text-align: start;
+      overflow-wrap: break-word;
+      line-height: 1.95;
+    }
+
+    @media (min-width: 640px) {
+      html[dir="rtl"][data-kashida="justify"] .prose-ar {
+        text-align: justify;
+        text-justify: kashida;
+        text-align-last: start;
+      }
+      html[dir="rtl"][data-kashida="start"] .prose-ar {
+        text-align: start;
+      }
+    }
+
+    /* ============================================================
+       3. UNIVERSAL TOP DHIKR BANNER & MASTER SWITCHER SHELL
+       (Neutral dark chrome ensures readability over light & dark views)
+       ============================================================ */
+    .dhikr-banner {
+      background-color: #070709;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .dhikr-mark {
+      color: #D4AF37;
+      font-size: 0.85rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .dhikr-verse {
+      color: #E8DEC8;
+      font-size: clamp(0.8rem, 1.25vw, 0.92rem);
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .master-bar {
+      position: sticky;
+      top: 0;
+      z-index: 70;
+      background-color: rgba(11, 11, 14, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: #F4F4F5;
+    }
+
+    .master-bar-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 0 14px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .master-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      color: #F4F4F5;
+      font-family: inherit;
+    }
+
+    .master-active-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.72rem;
+      color: #E5C158;
+      white-space: nowrap;
+    }
+
+    .master-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+      min-width: 0;
+      padding: 4px 2px;
+    }
+
+    .master-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .m-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(244, 244, 245, 0.72);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .m-pill:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .m-pill.active {
+      background: #F4F4F5;
+      color: #09090B;
+      font-weight: 700;
+    }
+
+    .m-pill-custom {
+      border-color: rgba(212, 175, 55, 0.4);
+      color: #FDE68A;
+    }
+
+    .m-pill-custom.active {
+      background: linear-gradient(135deg, #9F1239, #D4AF37);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .master-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .m-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #F4F4F5;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .m-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: #D4AF37;
+    }
+
+    .m-btn-icon {
+      width: 32px;
+      padding: 0;
+      font-family: var(--font-mono);
+    }
+
+    .m-btn-studio {
+      background: rgba(159, 18, 57, 0.85);
+      border-color: rgba(212, 175, 55, 0.5);
+    }
+
+    @media (max-width: 900px) {
+      .master-active-pill,
+      .hide-md {
+        display: none;
+      }
+    }
+
+    /* ============================================================
+       4. VIEW HOST & TRANSITION
+       ============================================================ */
+    .views-host {
+      min-height: calc(100vh - 96px);
+      position: relative;
+    }
+
+    .view-panel {
+      display: none;
+      min-height: calc(100vh - 96px);
+    }
+
+    .view-panel.active {
+      display: block;
+      animation: viewFade calc(360ms / var(--motion-speed)) var(--ease-out) both;
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+    }
+
+    /* Common dynamic buttons */
+    .dyn-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: var(--radius-override);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 200ms var(--ease-spring);
+    }
+
+    .dyn-btn:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--accent-secondary);
+      transform: translateY(-2px);
+    }
+
+    .dyn-btn-primary {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #FFFFFF;
+    }
+
+    .dyn-btn-primary:hover {
+      background-color: color-mix(in srgb, var(--accent-primary) 85%, #000);
+      border-color: var(--accent-secondary);
+    }
+
+    /* ============================================================
+       5. VIEW 0: GALLERY HUB
+       ============================================================ */
+    .gallery-hero {
+      padding: 36px 24px 32px;
+      border-radius: var(--radius-override);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-hero-glow {
+      position: absolute;
+      width: 480px;
+      height: 300px;
+      top: -120px;
+      inset-inline-end: -60px;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent-primary) 26%, transparent), transparent 70%);
+      filter: blur(55px);
+      pointer-events: none;
+    }
+
+    .gallery-hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--accent-secondary) 40%, transparent);
+      background: color-mix(in srgb, var(--accent-secondary) 10%, transparent);
+      color: var(--accent-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero-h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.24;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .hero-lead {
+      font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+      color: var(--text-muted);
+      max-width: 72ch;
+      margin-bottom: 20px;
+    }
+
+    .quick-palette-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .q-pal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      cursor: pointer;
+      direction: ltr;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .q-pal-btn:hover,
+    .q-pal-btn.active {
+      border-color: var(--accent-secondary);
+      color: var(--text-main);
+    }
+
+    .q-pal-dots {
+      display: inline-flex;
+      gap: 2px;
+    }
+
+    .q-pal-dots i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .gallery-kpis {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .gk-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 1080px) {
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+
+    .g-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-override);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 200ms ease, transform 220ms var(--ease-out), background-color 200ms ease;
+    }
+
+    .g-card:hover {
+      border-color: var(--accent-secondary);
+      background-color: var(--bg-card-hover);
+      transform: translateY(-3px);
+    }
+
+    .g-card-featured {
+      border-color: color-mix(in srgb, var(--accent-secondary) 55%, transparent);
+    }
+
+    .wireframe-box {
+      height: 152px;
+      padding: 12px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+      direction: ltr;
+    }
+
+    .g-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .g-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .g-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .g-sub {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--text-dim);
+      direction: ltr;
+      display: block;
+    }
+
+    .g-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-secondary);
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      direction: ltr;
+    }
+
+    .g-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .g-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .swatch-row {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .swatch-row i {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: inline-block;
+    }
+
+    .font-tag {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-dim);
+      direction: ltr;
+    }
+
+    .g-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    /* ============================================================
+       6. VIEW 1: BENTO GRID (No Sidebar, Floating Island, Dense 12-Col)
+       ============================================================ */
+    .bento-island {
+      max-width: 920px;
+      margin: 0 auto 24px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(var(--bg-card-rgb), 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bento-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .bento-filter {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .bento-filter.active {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-flow: dense;
+      gap: 16px;
+    }
+
+    .bento-tile {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-override);
+      padding: 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 180ms ease, transform 220ms var(--ease-out), background-color 180ms ease;
+    }
+
+    .bento-tile:hover {
+      border-color: var(--accent-secondary);
+      background-color: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .bento-tile.is-hidden { display: none; }
+    .b-span-8 { grid-column: span 8; }
+    .b-span-6 { grid-column: span 6; }
+    .b-span-4 { grid-column: span 4; }
+    .b-span-12 { grid-column: span 12; }
+    .b-row-2 { grid-row: span 2; }
+
+    @media (max-width: 960px) {
+      .b-span-8, .b-span-6 { grid-column: span 12; }
+      .b-span-4 { grid-column: span 6; }
+      .b-row-2 { grid-row: span 1; }
+    }
+
+    @media (max-width: 600px) {
+      .b-span-4 { grid-column: span 12; }
+    }
+
+    .spark-bars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      height: 86px;
+      align-items: end;
+      margin-top: 14px;
+      direction: ltr;
+    }
+
+    .spark-bars i {
+      display: block;
+      border-radius: 5px 5px 2px 2px;
+      background: color-mix(in srgb, var(--accent-primary) 75%, var(--bg-card));
+      transition: transform 240ms var(--ease-spring);
+    }
+
+    .bento-tile:hover .spark-bars i {
+      transform: scaleY(1.06);
+      transform-origin: bottom;
+    }
+
+    /* Bento Focus Drawer */
+    .focus-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(0, 0, 0, 0.56);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease;
+    }
+
+    .focus-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .focus-drawer {
+      position: fixed;
+      top: 0;
+      inset-inline-end: 0;
+      height: 100vh;
+      width: min(400px, 94vw);
+      z-index: 95;
+      background: var(--bg-card);
+      border-inline-start: 1px solid var(--border-strong);
+      padding: 22px;
+      overflow-y: auto;
+      transform: translateX(-100%);
+      transition: transform calc(280ms / var(--motion-speed)) var(--ease-out);
+    }
+
+    html[dir="ltr"] .focus-drawer { transform: translateX(100%); }
+    .focus-drawer.open { transform: translateX(0); }
+
+    /* ============================================================
+       7. VIEW 2: SPATIAL GLASS (65/35 Split + Ambient Orbs + Bottom Dock)
+       ============================================================ */
+    .spatial-wrap {
+      position: relative;
+      overflow: hidden;
+      min-height: calc(100vh - 96px);
+      padding-bottom: 92px;
+    }
+
+    .spatial-ambient {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sp-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(78px);
+      opacity: 0.42;
+      animation: spDrift calc(16s / var(--motion-speed)) ease-in-out infinite alternate;
+    }
+
+    .sp-orb-1 { width: 420px; height: 420px; top: -60px; inset-inline-start: -60px; background: radial-gradient(circle, var(--accent-primary), transparent 72%); }
+    .sp-orb-2 { width: 380px; height: 380px; bottom: 0; inset-inline-end: -40px; background: radial-gradient(circle, var(--accent-secondary), transparent 72%); opacity: 0.3; animation-duration: calc(20s / var(--motion-speed)); }
+    .sp-orb-3 { width: 300px; height: 300px; top: 38%; inset-inline-start: 42%; background: radial-gradient(circle, var(--accent-primary), var(--accent-secondary), transparent 80%); opacity: 0.2; animation-duration: calc(14s / var(--motion-speed)); }
+
+    html[data-perf="lite"] .sp-orb {
+      animation: none !important;
+      filter: blur(48px);
+      opacity: 0.24;
+    }
+
+    @keyframes spDrift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(42px, 34px, 0) scale(1.1); }
+    }
+
+    .sp-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--text-main) 4%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--text-main) 4%, transparent) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    .spatial-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    .spatial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .spatial-split { grid-template-columns: 1fr; }
+    }
+
+    .glass-surface {
+      background: rgba(var(--bg-card-rgb), var(--glass-alpha));
+      backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+      border: 1px solid color-mix(in srgb, var(--accent-secondary) 24%, var(--border-subtle));
+      border-radius: calc(var(--radius-override) + 6px);
+      padding: 24px;
+      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--accent-secondary) 28%, transparent);
+    }
+
+    .sp-inner-tile {
+      padding: 16px;
+      border-radius: var(--radius-override);
+      background: color-mix(in srgb, var(--text-main) 5%, transparent);
+      border: 1px solid var(--border-subtle);
+      transition: transform calc(300ms / var(--motion-speed)) var(--ease-spring), border-color 180ms ease;
+    }
+
+    .sp-inner-tile:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-secondary);
+    }
+
+    .sp-dock-wrap {
+      position: sticky;
+      bottom: 18px;
+      display: flex;
+      justify-content: center;
+      margin-top: 26px;
+      z-index: 20;
+    }
+
+    .sp-dock {
+      display: inline-flex;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(var(--bg-card-rgb), 0.78);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid color-mix(in srgb, var(--accent-secondary) 32%, var(--border-subtle));
+    }
+
+    .sp-dock-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform calc(260ms / var(--motion-speed)) var(--ease-spring), background-color 180ms ease, color 180ms ease;
+    }
+
+    .sp-dock-btn:hover {
+      transform: translateY(-5px);
+      color: var(--text-main);
+    }
+
+    .sp-dock-btn.active {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+    }
+
+    /* ============================================================
+       8. VIEW 3: DARK MINIMAL UI (Underline Tabs + SVG Charts)
+       ============================================================ */
+    .min-topbar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 20px;
+    }
+
+    .min-topbar-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+      gap: 14px;
+    }
+
+    .min-tabs {
+      display: flex;
+      height: 100%;
+      gap: 8px;
+    }
+
+    .min-tab {
+      position: relative;
+      height: 100%;
+      padding: 0 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .min-tab.active { color: var(--text-main); font-weight: 600; }
+
+    .min-tab::after {
+      content: "";
+      position: absolute;
+      inset-inline: 8px;
+      bottom: 0;
+      height: 2px;
+      background: var(--accent-primary);
+      transform: scaleX(0);
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .min-tab.active::after { transform: scaleX(1); }
+
+    .min-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-override);
+      padding: 20px;
+    }
+
+    .min-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 820px) { .min-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .min-charts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 960px) { .min-charts-grid { grid-template-columns: 1fr; } }
+
+    .svg-line-anim {
+      fill: none;
+      stroke: var(--accent-primary);
+      stroke-width: 2.2;
+      stroke-dasharray: 540;
+      stroke-dashoffset: 540;
+      animation: drawStroke calc(1100ms / var(--motion-speed)) var(--ease-out) forwards;
+    }
+
+    @keyframes drawStroke { to { stroke-dashoffset: 0; } }
+
+    .chart-tooltip {
+      position: absolute;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -115%);
+      transition: opacity 140ms ease;
+      z-index: 5;
+    }
+
+    .chart-tooltip.show { opacity: 1; }
+
+    /* ============================================================
+       9. VIEW 4: DARK EDITORIAL (40/60 Magazine Split)
+       ============================================================ */
+    .ed-progress {
+      height: 2px;
+      width: 100%;
+      background: var(--border-subtle);
+    }
+
+    .ed-progress i {
+      display: block;
+      height: 100%;
+      width: 62%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    }
+
+    .ed-split {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 40% 60%;
+      border-inline: 1px solid var(--border-subtle);
+    }
+
+    @media (max-width: 959px) {
+      .ed-split { grid-template-columns: 1fr; border-inline: none; }
+    }
+
+    .ed-rail {
+      position: sticky;
+      top: 58px;
+      height: calc(100vh - 60px);
+      padding: 36px 30px;
+      border-inline-end: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 959px) {
+      .ed-rail { position: static; height: auto; border-inline-end: none; border-bottom: 1px solid var(--border-subtle); }
+    }
+
+    .ed-serif {
+      font-family: var(--font-serif-ar);
+      line-height: 1.3;
+    }
+
+    html[dir="ltr"] .ed-serif { font-family: var(--font-serif-en); }
+
+    .ed-chapter-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 0;
+      padding-inline-start: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      border-inline-start: 2px solid transparent;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .ed-chapter-link.active {
+      color: var(--text-main);
+      border-inline-start-color: var(--accent-primary);
+    }
+
+    .ed-sec {
+      padding: 44px 36px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* ============================================================
+       10. VIEW 5: SWISS GRID (0px radius, Exposed 12-Col, Vertical Spine)
+       ============================================================ */
+    .swiss-scope, .swiss-scope * {
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    .swiss-scope {
+      position: relative;
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      min-height: calc(100vh - 96px);
+    }
+
+    .swiss-guide {
+      position: absolute;
+      inset: 0;
+      padding-inline-start: 64px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 180ms ease;
+    }
+
+    .swiss-guide.off { opacity: 0; }
+    .swiss-guide i { border-inline-end: 1px solid color-mix(in srgb, var(--text-main) 9%, transparent); }
+
+    .swiss-spine {
+      border-inline-end: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+    }
+
+    .swiss-sec {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      padding: 36px 28px;
+      border-bottom: 1px solid var(--border-strong);
+      row-gap: 16px;
+    }
+
+    .sw-meta { grid-column: 1 / 4; padding-inline-end: 16px; }
+    .sw-content { grid-column: 4 / -1; }
+
+    @media (max-width: 820px) {
+      .swiss-scope { grid-template-columns: 1fr; }
+      .swiss-spine { display: none; }
+      .swiss-guide { padding-inline-start: 0; }
+      .sw-meta, .sw-content { grid-column: 1 / -1; }
+    }
+
+    .sw-rule {
+      height: 3px;
+      background: var(--accent-primary);
+      transform-origin: right center;
+      animation: swScale calc(780ms / var(--motion-speed)) var(--ease-swiss) both;
+    }
+
+    html[dir="ltr"] .sw-rule { transform-origin: left center; }
+    @keyframes swScale { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    /* ============================================================
+       11. SIDEBAR WORKSPACES (Views 6, 7, 8)
+       ============================================================ */
+    .ws-shell {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      min-height: calc(100vh - 96px);
+      transition: grid-template-columns 240ms var(--ease-out);
+    }
+
+    .ws-shell.collapsed {
+      grid-template-columns: 68px minmax(0, 1fr);
+    }
+
+    @media (max-width: 860px) {
+      .ws-shell, .ws-shell.collapsed {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ws-sidebar {
+      position: relative;
+      background: var(--bg-card);
+      border-inline-end: 1px solid var(--border-subtle);
+      padding: 18px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ws-shell.collapsed .ws-label {
+      display: none;
+    }
+
+    .ws-collapse-btn {
+      position: absolute;
+      top: 18px;
+      inset-inline-end: -13px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 860px) {
+      .ws-collapse-btn { display: none; }
+    }
+
+    .ws-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: start;
+      width: 100%;
+    }
+
+    .ws-nav-item.active {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .ws-search {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .ws-main {
+      padding: 24px;
+      min-width: 0;
+    }
+
+    /* Accordion inside Classic SE */
+    .acc-body {
+      display: none;
+      padding-inline-start: 18px;
+      margin-top: 4px;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .acc-body.open { display: flex; }
+
+    /* ============================================================
+       12. VIEW 9: CUSTOM CLIENT STYLE BUILDER
+       ============================================================ */
+    .builder-layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 1020px) {
+      .builder-layout { grid-template-columns: 1fr; }
+    }
+
+    .builder-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-override);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .preview-stage {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-override);
+      padding: 20px;
+      min-height: 520px;
+      transition: all 220ms ease;
+    }
+
+    .preview-stage[data-elev="brutalist"] .pv-box {
+      border: 2px solid #000000 !important;
+      box-shadow: 4px 4px 0 0 #000000 !important;
+    }
+
+    .preview-stage[data-elev="glass"] .pv-box {
+      background: rgba(var(--bg-card-rgb), var(--glass-alpha)) !important;
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+    }
+
+    .preview-stage[data-elev="elevated"] .pv-box {
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.32) !important;
+    }
+
+    .pv-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-override);
+      padding: 16px;
+    }
+
+    /* ============================================================
+       13. GLOBAL STUDIO DRAWER (16 Palettes + Harmony + WCAG)
+       ============================================================ */
+    .studio-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease;
+    }
+
+    .studio-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .studio-drawer {
+      position: fixed;
+      top: 0;
+      inset-inline-end: 0;
+      height: 100vh;
+      width: min(430px, 95vw);
+      z-index: 100;
+      background: #101014;
+      color: #F4F4F5;
+      border-inline-start: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform calc(280ms / var(--motion-speed)) var(--ease-out);
+      overflow-y: auto;
+    }
+
+    html[dir="ltr"] .studio-drawer { transform: translateX(100%); }
+    .studio-drawer.open { transform: translateX(0); }
+
+    .studio-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #101014;
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .studio-body {
+      padding: 16px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .cat-chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(244, 244, 245, 0.72);
+      font-family: inherit;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .cat-chip.active {
+      background: #D4AF37;
+      color: #09090B;
+      border-color: #D4AF37;
+      font-weight: 700;
+    }
+
+    .pal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      max-height: 250px;
+      overflow-y: auto;
+      padding-inline-end: 2px;
+    }
+
+    .pal-item {
+      padding: 8px 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      color: #F4F4F5;
+      text-align: start;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .pal-item:hover,
+    .pal-item.active {
+      border-color: #D4AF37;
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .pal-item-name {
+      font-size: 0.71rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pal-dots {
+      display: flex;
+      gap: 3px;
+    }
+
+    .pal-dots i {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: inline-block;
+    }
+
+    .wcag-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      direction: ltr;
+    }
+
+    .wcag-pass { color: #86EFAC; font-weight: 700; }
+    .wcag-warn { color: #FDE68A; font-weight: 700; }
+
+    .st-picker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      direction: ltr;
+    }
+
+    .st-picker-row input[type="color"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 5px;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .st-picker-row input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    .st-picker-row input[type="color"]::-webkit-color-swatch { border: none; border-radius: 4px; }
+
+    .st-slider {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.74rem;
+    }
+
+    .st-slider-head {
+      display: flex;
+      justify-content: space-between;
+      color: rgba(244, 244, 245, 0.76);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #D4AF37;
+      cursor: pointer;
+    }
+
+    .st-code {
+      padding: 10px;
+      border-radius: 10px;
+      background: #070709;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #E4E4E7;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      line-height: 1.55;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .st-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* ============================================================
+       14. MASTER FOOTER & TOAST
+       ============================================================ */
+    .master-footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      padding: 28px 20px 36px;
+    }
+
+    .master-footer-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mf-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .mf-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--accent-secondary) 45%, transparent);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-secondary);
+      direction: ltr;
+    }
+
+    .mf-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .contact-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      cursor: pointer;
+      direction: ltr;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .contact-chip:hover {
+      border-color: var(--accent-secondary);
+      color: var(--text-main);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 140;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid #D4AF37;
+      background: #141418;
+      color: #F4F4F5;
+      font-size: 0.8rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 200ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. Always-visible Hairline Dhikr Banner -->
+  <div class="dhikr-banner" role="banner">
+    <span class="dhikr-mark" aria-hidden="true">۞</span>
+    <span class="dhikr-verse">لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ</span>
+    <span class="dhikr-mark" aria-hidden="true">۞</span>
+  </div>
+
+  <!-- 2. Persistent Master Switcher Bar -->
+  <header class="master-bar">
+    <div class="master-bar-inner">
+      <button type="button" class="master-brand" id="brandHomeBtn" aria-label="ALTALLA SE Home">
+        <!-- Official geometric </ALTALLA SE> SVG emblem -->
+        <svg width="36" height="25" viewBox="0 0 120 84" fill="none" aria-hidden="true">
+          <rect width="120" height="84" rx="14" fill="var(--logo-plate)" />
+          <path d="M31 27 L14 42 L31 57 L31 49.5 L22.5 42 L31 34.5 Z" fill="var(--accent-secondary)" />
+          <path d="M89 27 L106 42 L89 57 L89 49.5 L97.5 42 L89 34.5 Z" fill="var(--accent-secondary)" />
+          <path d="M60 11 L35 71 L43 71 L83 35.5 L83 28 L47 59.5 L60 27.5 L67 44 L73 39 Z" fill="var(--accent-primary)" />
+          <path d="M65 55 L70.5 64 C73.5 69.5 78 71 84.5 71 L88 71 L76.5 45 L71 49.5 L78.5 64.5 C76 64.5 74.5 63.2 73 60.5 L69.5 52 Z" fill="var(--accent-primary)" />
+        </svg>
+        <span class="master-active-pill" id="activeStyleBadge">المعرض</span>
+      </button>
+
+      <nav class="master-pills" id="masterPills" aria-label="Style Switcher"></nav>
+
+      <div class="master-actions">
+        <button type="button" class="m-btn m-btn-icon hide-md" id="prevStyleBtn" title="Previous (←)">‹</button>
+        <button type="button" class="m-btn m-btn-icon hide-md" id="nextStyleBtn" title="Next (→)">›</button>
+        <button type="button" class="m-btn m-btn-studio" id="openStudioBtn" data-i18n="btnStudio">استوديو الألوان (16)</button>
+        <button type="button" class="m-btn mono" id="langToggleBtn">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Main Multi-Architecture View Host -->
+  <main class="views-host">
+    <!-- VIEW 0: Gallery Hub -->
+    <section id="view-gallery" class="view-panel active">
+      <div class="container">
+        <div class="gallery-hero">
+          <div class="gallery-hero-glow" aria-hidden="true"></div>
+          <div class="gallery-hero-inner">
+            <span class="eyebrow-chip">&lt;/ALTALLA SE&gt; • MULTI-ARCHITECTURE STUDIO</span>
+            <h1 class="hero-h1" data-i18n="heroTitle">معرض جميع الستايلات — 8 معماريات حقيقية + مصمم مخصص</h1>
+            <p class="hero-lead prose-ar" data-i18n="heroLead">
+              هذا المعرض التفاعلي يجمع جميع أنماط المواقع المبنية ضمن هوية <span class="ltr-iso">&lt;/ALTALLA SE&gt;</span> بجودتها الكاملة وتقسيمات الشاشة الفريدة لكل ستايل. يمكنك التبديل بينها فوراً عبر الشريط العلوي أو الأسهم، واختيار أي لوحة من اللوحات الـ 16 أو توليد تناغم لوني جديد مع فحص تباين <span class="ltr-iso">WCAG</span> وضبط الكشيدة العربية.
+            </p>
+            <div class="gallery-kpis">
+              <span class="gk-pill" data-i18n="kpiArch">8 معماريات جاهزة</span>
+              <span class="gk-pill" data-i18n="kpiPal">16 لوحة ألوان</span>
+              <span class="gk-pill" data-i18n="kpiOffline">100% أوفلاين</span>
+            </div>
+            <div class="quick-palette-strip" id="quickPaletteStrip"></div>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: Bento Grid -->
+    <section id="view-bento" class="view-panel">
+      <div class="container">
+        <div class="bento-island">
+          <span class="mono" style="font-size:0.78rem; color:var(--accent-secondary);">&lt;/BENTO_12&gt;</span>
+          <div class="bento-filters">
+            <button type="button" class="bento-filter active" data-bfilter="all" data-i18n="bfAll">الكل</button>
+            <button type="button" class="bento-filter" data-bfilter="core" data-i18n="bfCore">الأساس</button>
+            <button type="button" class="bento-filter" data-bfilter="design" data-i18n="bfDesign">التصميم</button>
+            <button type="button" class="bento-filter" data-bfilter="metrics" data-i18n="bfMetrics">المؤشرات</button>
+          </div>
+        </div>
+
+        <div class="bento-grid" id="bentoGrid">
+          <article class="bento-tile b-span-8 b-row-2" data-bcat="core" data-focus="bentoHero">
+            <div>
+              <span class="eyebrow-chip">HERO • 12-COL DENSE</span>
+              <h2 style="font-size:clamp(1.45rem,2.6vw,2.15rem); margin-bottom:10px;" data-i18n="bentoHeroT">شبكة بينتو بدون شريط جانبي</h2>
+              <p class="prose-ar" style="color:var(--text-muted);" data-i18n="bentoHeroP">
+                انقر على أي بطاقة لفتح لوحة التفاصيل الجانبية <span class="ltr-iso">Focus Drawer</span> ومعاينة مواصفات المعمارية. يتكيّف التوزيع تلقائياً من 12 عموداً على سطح المكتب إلى 6 على الأجهزة اللوحية وعمود واحد على الجوال.
+              </p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;">
+              <span class="gk-pill mono">grid-auto-flow: dense</span>
+              <span class="gk-pill mono">border: 1px</span>
+            </div>
+          </article>
+
+          <article class="bento-tile b-span-4" data-bcat="metrics" data-focus="bentoKpi">
+            <span class="mono" style="font-size:0.72rem; color:var(--accent-secondary);">RESPONSIVE_FLOW</span>
+            <strong class="mono" style="font-size:1.55rem; margin:10px 0;">12 → 6 → 1</strong>
+            <span style="font-size:0.8rem; color:var(--text-muted);" data-i18n="bentoKpiSub">انتقال سلس بين الشاشات</span>
+          </article>
+
+          <article class="bento-tile b-span-4" data-bcat="design" data-focus="bentoSwatch">
+            <span class="mono" style="font-size:0.72rem; color:var(--accent-secondary);">ACTIVE_SWATCHES</span>
+            <div class="swatch-row" style="margin:12px 0;" id="bentoSwatchRow"></div>
+            <span style="font-size:0.78rem; color:var(--text-muted);" data-i18n="bentoSwatchSub">تتحدث الألوان فورياً من الاستوديو</span>
+          </article>
+
+          <article class="bento-tile b-span-6" data-bcat="design" data-focus="bentoKashida">
+            <span class="mono" style="font-size:0.72rem; color:var(--accent-secondary);">ARABIC_KASHIDA</span>
+            <p class="prose-ar" style="font-size:0.9rem; color:var(--text-muted); margin:10px 0;" data-i18n="bentoKashidaP">
+              قفل <span class="ltr-iso">letter-spacing: 0</span> يحافظ على وصل الحروف العربية المتصلة بينما يوازن <span class="ltr-iso">text-justify: kashida</span> الهوامش الجانبية.
+            </p>
+          </article>
+
+          <article class="bento-tile b-span-6" data-bcat="metrics" data-focus="bentoChart">
+            <span class="mono" style="font-size:0.72rem; color:var(--accent-secondary);">SPARKLINE_ACTIVITY</span>
+            <div class="spark-bars">
+              <i style="height:40%"></i><i style="height:68%"></i><i style="height:52%"></i>
+              <i style="height:88%; background:var(--accent-secondary)"></i>
+              <i style="height:62%"></i><i style="height:76%"></i><i style="height:95%; background:var(--accent-secondary)"></i>
+            </div>
+          </article>
+
+          <article class="bento-tile b-span-12" data-bcat="core" data-focus="bentoSlot">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+              <div>
+                <h3 style="margin-bottom:4px;" data-i18n="bentoSlotT">مساحة عرض المشاريع (RoadSOS • Stadium Booking • Algorithms PWA)</h3>
+                <p style="font-size:0.84rem; color:var(--text-muted);" data-i18n="bentoSlotP">بطاقة بعرض كامل تصلح لعرض ملخص الإنجازات أو روابط المعاينة.</p>
+              </div>
+              <button type="button" class="dyn-btn dyn-btn-primary" onclick="window.__openStudio()" data-i18n="btnOpenPalette">تغيير الألوان</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Spatial Glass -->
+    <section id="view-spatial" class="view-panel">
+      <div class="spatial-wrap">
+        <div class="spatial-ambient" aria-hidden="true">
+          <div class="sp-orb sp-orb-1"></div>
+          <div class="sp-orb sp-orb-2"></div>
+          <div class="sp-orb sp-orb-3"></div>
+          <div class="sp-grid-overlay"></div>
+        </div>
+
+        <div class="spatial-inner">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:18px;">
+            <span class="gk-pill mono" id="spStatusPill">FULL_GLASS • BLUR 18PX</span>
+            <button type="button" class="dyn-btn" id="spPerfToggle" data-i18n="btnLiteToggle">تبديل وضع الأداء (Lite)</button>
+          </div>
+
+          <div class="spatial-split">
+            <div class="glass-surface" id="spStageContent">
+              <span class="eyebrow-chip">SPATIAL GLASS • 65% STAGE</span>
+              <h2 style="font-size:clamp(1.4rem,2.5vw,2rem); margin-bottom:12px;" data-i18n="spStageT">مسرح زجاجي عائم فوق إضاءة محيطية</h2>
+              <p class="prose-ar" style="color:var(--text-muted); margin-bottom:20px;" data-i18n="spStageP">
+                تجمع هذه المعمارية بين لوحة رئيسية بعرض 65% ولوحة مؤشرات عائمة بعرض 35% مع شريط تنقل سفلي عائم. تم فصل الطبقة الضبابية عن البطاقات الداخلية لضمان سلاسة التمرير بسرعة 60 إطاراً في الثانية.
+              </p>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
+                <div class="sp-inner-tile">
+                  <span class="mono" style="font-size:0.7rem; color:var(--accent-secondary);">01 • DEPTH</span>
+                  <h4 style="margin:6px 0;" data-i18n="spTile1">طبقات خالية من التداخل</h4>
+                  <p style="font-size:0.8rem; color:var(--text-muted);" data-i18n="spTile1D">أداء مستقر على الهواتف المتوسطة.</p>
+                </div>
+                <div class="sp-inner-tile">
+                  <span class="mono" style="font-size:0.7rem; color:var(--accent-secondary);">02 • SPRING</span>
+                  <h4 style="margin:6px 0;" data-i18n="spTile2">فيزياء ارتداد مرنة</h4>
+                  <p style="font-size:0.8rem; color:var(--text-muted);" data-i18n="spTile2D">تحويم ناعم على الأزرار والـ Dock.</p>
+                </div>
+              </div>
+            </div>
+
+            <aside class="glass-surface" style="display:flex; flex-direction:column; gap:12px;">
+              <h3 style="font-size:0.96rem;" data-i18n="spInspector">مفتش الخصائص الحي</h3>
+              <div class="sp-inner-tile" style="display:flex; justify-content:space-between;"><span style="font-size:0.8rem;">Blur</span><strong class="mono" id="spBlurRead">18px</strong></div>
+              <div class="sp-inner-tile" style="display:flex; justify-content:space-between;"><span style="font-size:0.8rem;">Opacity</span><strong class="mono" id="spAlphaRead">0.62</strong></div>
+              <div class="sp-inner-tile" style="display:flex; justify-content:space-between;"><span style="font-size:0.8rem;">Motion</span><strong class="mono" id="spMotionRead">1.0x</strong></div>
+              <div class="sp-inner-tile" style="display:flex; justify-content:space-between;"><span style="font-size:0.8rem;">Kashida</span><strong class="mono" id="spKashidaRead">justify</strong></div>
+            </aside>
+          </div>
+
+          <div class="sp-dock-wrap">
+            <div class="sp-dock" role="navigation" aria-label="Spatial Dock">
+              <button type="button" class="sp-dock-btn active" data-spdock="stage" data-i18n="spDock1">المسرح</button>
+              <button type="button" class="sp-dock-btn" data-spdock="motion" data-i18n="spDock2">الحركة</button>
+              <button type="button" class="sp-dock-btn" data-spdock="content" data-i18n="spDock3">المحتوى</button>
+              <button type="button" class="sp-dock-btn" onclick="window.__openStudio()" data-i18n="spDock4">الاستوديو</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Dark Minimal UI -->
+    <section id="view-minimal" class="view-panel">
+      <div class="min-topbar">
+        <div class="min-topbar-inner">
+          <span class="mono" style="font-size:0.8rem; color:var(--accent-secondary);">DARK_MINIMAL_UI</span>
+          <div class="min-tabs">
+            <button type="button" class="min-tab active" data-mtab="overview" data-i18n="mtOverview">نظرة عامة</button>
+            <button type="button" class="min-tab" data-mtab="charts" data-i18n="mtCharts">المخططات</button>
+            <button type="button" class="min-tab" data-mtab="tokens" data-i18n="mtTokens">المتغيرات</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="min-kpi-grid">
+          <div class="min-card"><span style="font-size:0.78rem; color:var(--text-muted);">Frame Rate</span><div class="mono" style="font-size:1.5rem; margin-top:6px;">60 fps</div></div>
+          <div class="min-card"><span style="font-size:0.78rem; color:var(--text-muted);">WCAG Contrast</span><div class="mono" id="minWcagRead" style="font-size:1.5rem; margin-top:6px; color:var(--accent-secondary);">18.2:1</div></div>
+          <div class="min-card"><span style="font-size:0.78rem; color:var(--text-muted);">Latency</span><div class="mono" style="font-size:1.5rem; margin-top:6px;">18 ms</div></div>
+          <div class="min-card"><span style="font-size:0.78rem; color:var(--text-muted);">Motion</span><div class="mono" id="minMotionRead" style="font-size:1.5rem; margin-top:6px;">1.0x</div></div>
+        </div>
+
+        <div id="minChartsPanel" class="min-charts-grid">
+          <div class="min-card" style="position:relative;">
+            <h3 style="font-size:0.94rem; margin-bottom:10px;" data-i18n="minChartA">منحنى الأداء (SVG)</h3>
+            <div id="minTooltip" class="chart-tooltip"></div>
+            <svg viewBox="0 0 320 140" width="100%" height="140" id="minLineSvg">
+              <defs>
+                <linearGradient id="minAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" style="stop-color:var(--accent-primary); stop-opacity:0.25" />
+                  <stop offset="100%" style="stop-color:var(--bg-card); stop-opacity:0" />
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="30" x2="320" y2="30" stroke="var(--border-subtle)" />
+              <line x1="0" y1="75" x2="320" y2="75" stroke="var(--border-subtle)" />
+              <line x1="0" y1="120" x2="320" y2="120" stroke="var(--border-subtle)" />
+              <path d="M10 105 L60 88 L110 92 L160 58 L210 64 L260 36 L310 22 L310 120 L10 120 Z" fill="url(#minAreaGrad)" />
+              <polyline class="svg-line-anim" points="10,105 60,88 110,92 160,58 210,64 260,36 310,22" />
+              <circle class="m-dot" cx="10" cy="105" r="4" fill="var(--bg-card)" stroke="var(--accent-primary)" stroke-width="2" data-val="Pt 1: 28%" />
+              <circle class="m-dot" cx="60" cy="88" r="4" fill="var(--bg-card)" stroke="var(--accent-primary)" stroke-width="2" data-val="Pt 2: 44%" />
+              <circle class="m-dot" cx="110" cy="92" r="4" fill="var(--bg-card)" stroke="var(--accent-primary)" stroke-width="2" data-val="Pt 3: 40%" />
+              <circle class="m-dot" cx="160" cy="58" r="4" fill="var(--bg-card)" stroke="var(--accent-primary)" stroke-width="2" data-val="Pt 4: 68%" />
+              <circle class="m-dot" cx="210" cy="64" r="4" fill="var(--bg-card)" stroke="var(--accent-primary)" stroke-width="2" data-val="Pt 5: 62%" />
+              <circle class="m-dot" cx="260" cy="36" r="4" fill="var(--bg-card)" stroke="var(--accent-primary)" stroke-width="2" data-val="Pt 6: 84%" />
+              <circle class="m-dot" cx="310" cy="22" r="4" fill="var(--accent-secondary)" stroke="var(--accent-primary)" stroke-width="2" data-val="Pt 7: 95%" />
+            </svg>
+          </div>
+
+          <div class="min-card">
+            <h3 style="font-size:0.94rem; margin-bottom:10px;" data-i18n="minChartB">الأعمدة (SVG)</h3>
+            <svg viewBox="0 0 280 140" width="100%" height="140">
+              <rect x="14" y="84" width="28" height="44" rx="4" fill="var(--border-strong)" />
+              <rect x="58" y="64" width="28" height="64" rx="4" fill="var(--border-strong)" />
+              <rect x="102" y="72" width="28" height="56" rx="4" fill="var(--accent-primary)" />
+              <rect x="146" y="42" width="28" height="86" rx="4" fill="var(--border-strong)" />
+              <rect x="190" y="18" width="28" height="110" rx="4" fill="var(--accent-secondary)" />
+              <rect x="234" y="54" width="28" height="74" rx="4" fill="var(--border-strong)" />
+            </svg>
+          </div>
+
+          <div class="min-card" style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+            <h3 style="font-size:0.94rem; margin-bottom:10px; align-self:flex-start;" data-i18n="minChartC">توزيع الموارد</h3>
+            <svg viewBox="0 0 120 120" width="116" height="116" style="transform:rotate(-90deg);">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border-subtle)" stroke-width="5" />
+              <circle cx="60" cy="60" r="50" fill="none" stroke="var(--accent-primary)" stroke-width="5" stroke-dasharray="314" stroke-dashoffset="100" stroke-linecap="round" />
+              <circle cx="60" cy="60" r="50" fill="none" stroke="var(--accent-secondary)" stroke-width="5" stroke-dasharray="314" stroke-dashoffset="245" stroke-linecap="round" />
+            </svg>
+            <div class="mono" style="font-size:0.74rem; color:var(--text-muted); margin-top:8px;">68% / 22% / 10%</div>
+          </div>
+        </div>
+
+        <div id="minTokensPanel" class="min-card" style="display:none;">
+          <h3 style="margin-bottom:12px;" data-i18n="mtTokens">المتغيرات</h3>
+          <div id="minTokenList" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+
+        <div class="min-card">
+          <p class="prose-ar" style="color:var(--text-muted);" data-i18n="minProse">
+            بطاقات فحمية مطفأة بحدود دقيقة <span class="ltr-iso">1px</span> تركز على المقروئية العالية وسكون العين أثناء جلسات العمل الطويلة، مع الحفاظ التام على سلامة الوصل الحرفي العربي وضبط الكشيدة في الفقرات الطويلة.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Dark Editorial (40/60 Magazine Split) -->
+    <section id="view-editorial" class="view-panel">
+      <div class="ed-progress"><i></i></div>
+      <div class="ed-split">
+        <aside class="ed-rail">
+          <div>
+            <span class="mono" style="font-size:0.72rem; color:var(--accent-secondary);">EDITION 04 / SPLIT 40-60</span>
+            <h2 class="ed-serif" style="font-size:clamp(1.9rem,3vw,2.7rem); margin:12px 0;" data-i18n="edTitle">البساطة الداكنة التحريرية</h2>
+            <nav style="margin-top:24px; border-top:1px solid var(--border-subtle);">
+              <a href="#ed-01" class="ed-chapter-link active"><span>01</span><span data-i18n="edCh1">المقدمة</span></a>
+              <a href="#ed-02" class="ed-chapter-link"><span>02</span><span data-i18n="edCh2">الكشيدة والخط</span></a>
+              <a href="#ed-03" class="ed-chapter-link"><span>03</span><span data-i18n="edCh3">مواصفات الألوان</span></a>
+              <a href="#ed-04" class="ed-chapter-link"><span>04</span><span data-i18n="edCh4">الخاتمة</span></a>
+            </nav>
+          </div>
+          <button type="button" class="dyn-btn" onclick="window.__openStudio()" data-i18n="btnOpenPalette">تغيير الألوان</button>
+        </aside>
+
+        <div>
+          <article id="ed-01" class="ed-sec">
+            <span class="mono" style="color:var(--accent-secondary); font-size:0.76rem;">01 / 04</span>
+            <h3 class="ed-serif" style="font-size:1.8rem; margin:10px 0;" data-i18n="edH1">حين يصبح الفراغ والخط الشعري هما البطل</h3>
+            <blockquote style="border-inline-start:3px solid var(--accent-primary); padding-inline-start:18px; margin:18px 0; font-size:1.15rem;" class="ed-serif" data-i18n="edQuote">
+              «التصميم التحريري لا يضيف زخرفة، بل يزيل كل ما يشتت القارئ عن المعنى.»
+            </blockquote>
+          </article>
+          <article id="ed-02" class="ed-sec">
+            <span class="mono" style="color:var(--accent-secondary); font-size:0.76rem;">02 / 04</span>
+            <p class="prose-ar" style="color:var(--text-muted); margin-top:10px;" data-i18n="edProse">
+              تنساب الفصول في عمود القراءة بعرض 60% وتفصلها خطوط شعرية بسمك <span class="ltr-iso">1px</span> فقط دون بطاقات متراكمة أو ظلال ثقيلة، مع قفل صارم لتباعد الحروف العربية وتفعيل الكشيدة المتزنة لراحة القراءة.
+            </p>
+          </article>
+          <article id="ed-03" class="ed-sec">
+            <span class="mono" style="color:var(--accent-secondary); font-size:0.76rem;">03 / 04</span>
+            <div id="edTokenRows" style="margin-top:12px;"></div>
+          </article>
+          <article id="ed-04" class="ed-sec">
+            <span class="mono" style="color:var(--accent-secondary); font-size:0.76rem;">04 / 04</span>
+            <p class="prose-ar" style="color:var(--text-muted); margin-top:10px;" data-i18n="edEnd">
+              معمارية مثالية للمجلات الرقمية، المقالات التقنية العميقة، والسير الذاتية الراقية.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: Swiss Typographic Grid -->
+    <section id="view-swiss" class="view-panel">
+      <div class="swiss-scope">
+        <div id="swissGuide" class="swiss-guide" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <aside class="swiss-spine">
+          <span class="mono" style="font-size:1.5rem; font-weight:700; color:var(--accent-primary);">01</span>
+          <span class="mono" style="writing-mode:vertical-rl; transform:rotate(180deg); font-size:0.68rem; color:var(--text-dim);">SWISS_GRID_12</span>
+        </aside>
+        <div>
+          <section class="swiss-sec">
+            <div style="grid-column:1 / -1;">
+              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                <span class="mono" style="font-size:0.74rem; color:var(--accent-primary);">0PX RADIUS • ZERO SHADOW</span>
+                <button type="button" class="dyn-btn" id="swissGridToggle" data-i18n="btnToggleGrid">إظهار/إخفاء خطوط الشبكة</button>
+              </div>
+              <h2 style="font-size:clamp(2.2rem,5vw,4.2rem); font-weight:800; line-height:1.05; margin-bottom:16px;" data-i18n="swTitle">الطراز السويسري الطباعي</h2>
+              <div class="sw-rule"></div>
+            </div>
+          </section>
+          <section class="swiss-sec">
+            <div class="sw-meta"><span class="mono" style="color:var(--accent-primary); font-weight:700;">02 / OFFSET</span></div>
+            <div class="sw-content">
+              <p class="prose-ar" style="color:var(--text-muted);" data-i18n="swProse">
+                تُترك الأعمدة <span class="ltr-iso">1–3</span> فراغاً معمارياً محسوباً بينما يستقر النص الأساسي في الأعمدة <span class="ltr-iso">4–12</span>، مع حواف قائمة صارمة وإبراز قوي للتباين الطباعي والكشيدة العربية.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: Liquid Glass Workspace (Aurora Collapsible Sidebar) -->
+    <section id="view-liquid" class="view-panel">
+      <div class="ws-shell" id="liquidShell">
+        <aside class="ws-sidebar">
+          <button type="button" class="ws-collapse-btn" data-collapse="liquidShell" aria-label="Collapse">‹</button>
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span class="mono ws-label" style="font-size:0.76rem; color:var(--accent-secondary);">LIQUID_GLASS</span>
+          </div>
+          <input type="text" class="ws-search ws-label" id="liquidSearch" placeholder="بحث..." />
+          <button type="button" class="ws-nav-item active" data-ws-item><span class="mono">01</span><span class="ws-label" data-i18n="liqNav1">لوحة التحكم</span></button>
+          <button type="button" class="ws-nav-item" data-ws-item><span class="mono">02</span><span class="ws-label" data-i18n="liqNav2">الوحدات</span></button>
+          <button type="button" class="ws-nav-item" data-ws-item><span class="mono">03</span><span class="ws-label" data-i18n="liqNav3">القائمة</span></button>
+          <button type="button" class="dyn-btn ws-label" style="margin-top:auto;" id="liquidThemeFlip" data-i18n="btnFlipLight">فاتح / داكن سريع</button>
+        </aside>
+        <div class="ws-main">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px;">
+            <div class="glass-surface">
+              <h3 style="margin-bottom:10px;" data-i18n="liqRingT">حلقات الجاهزية (SVG)</h3>
+              <svg viewBox="0 0 120 120" width="120" height="120" style="transform:rotate(-90deg);">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border-subtle)" stroke-width="6" />
+                <circle cx="60" cy="60" r="50" fill="none" stroke="var(--accent-primary)" stroke-width="6" stroke-dasharray="314" stroke-dashoffset="70" stroke-linecap="round" />
+                <circle cx="60" cy="60" r="36" fill="none" stroke="var(--border-subtle)" stroke-width="6" />
+                <circle cx="60" cy="60" r="36" fill="none" stroke="var(--accent-secondary)" stroke-width="6" stroke-dasharray="226" stroke-dashoffset="54" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="glass-surface">
+              <h3 style="margin-bottom:10px;" data-i18n="liqCheckT">قائمة المهام التفاعلية</h3>
+              <div id="liquidChecklist" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 7: Monochrome Glass (iDraft Silver-White Sidebar) -->
+    <section id="view-mono" class="view-panel">
+      <div class="ws-shell" id="monoShell">
+        <aside class="ws-sidebar">
+          <button type="button" class="ws-collapse-btn" data-collapse="monoShell" aria-label="Collapse">‹</button>
+          <span class="mono ws-label" style="font-size:0.76rem; color:var(--text-dim);">MONO_GLASS</span>
+          <button type="button" class="ws-nav-item active"><span class="mono">◈</span><span class="ws-label" data-i18n="monoNav1">الملخص</span></button>
+          <button type="button" class="ws-nav-item"><span class="mono">▤</span><span class="ws-label" data-i18n="monoNav2">المسودات</span></button>
+          <button type="button" class="ws-nav-item"><span class="mono">◎</span><span class="ws-label" data-i18n="monoNav3">الإحصاءات</span></button>
+        </aside>
+        <div class="ws-main">
+          <h2 style="margin-bottom:16px;" data-i18n="monoGreet">مرحباً بك في مساحة العمل الأحادية</h2>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px;">
+            <div style="background:#141414; color:#FFFFFF; border-radius:var(--radius-override); padding:22px; border:1px solid rgba(255,255,255,0.12);">
+              <span class="mono" style="font-size:0.7rem; opacity:0.65;">OBSIDIAN_SUMMARY</span>
+              <div class="mono" style="font-size:2rem; font-weight:700; margin:10px 0;">94.6%</div>
+              <p style="font-size:0.82rem; opacity:0.8;" data-i18n="monoDarkP">بطاقة داكنة عالية التباين بجانب البطاقات المحايدة الفاتحة.</p>
+            </div>
+            <div class="min-card">
+              <span class="mono" style="font-size:0.7rem; color:var(--text-dim);">PROGRESS_CURVE</span>
+              <svg viewBox="0 0 260 90" width="100%" height="90" style="margin-top:8px;">
+                <polyline fill="none" stroke="var(--accent-primary)" stroke-width="2.5" points="6,78 52,58 104,64 156,34 208,40 254,14" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 8: Classic Official (V11 Navy-Burgundy Sidebar + Accordion + Mini Quiz) -->
+    <section id="view-classic" class="view-panel">
+      <div class="ws-shell" id="classicShell">
+        <aside class="ws-sidebar">
+          <button type="button" class="ws-collapse-btn" data-collapse="classicShell" aria-label="Collapse">‹</button>
+          <span class="mono ws-label" style="font-size:0.76rem; color:var(--accent-secondary);">&lt;/ALTALLA SE&gt;</span>
+          <button type="button" class="ws-nav-item active"><span class="mono">⌂</span><span class="ws-label" data-i18n="clHome">الرئيسية</span></button>
+          <div>
+            <button type="button" class="ws-nav-item" id="classicAccBtn"><span class="mono">▸</span><span class="ws-label" data-i18n="clUnits">الوحدات الدراسية</span></button>
+            <div class="acc-body open" id="classicAccBody">
+              <span class="ws-label" style="font-size:0.78rem; color:var(--text-muted); padding:4px 0;">• RoadSOS</span>
+              <span class="ws-label" style="font-size:0.78rem; color:var(--text-muted); padding:4px 0;">• Algorithms PWA</span>
+              <span class="ws-label" style="font-size:0.78rem; color:var(--text-muted); padding:4px 0;">• Stadium Booking</span>
+            </div>
+          </div>
+        </aside>
+        <div class="ws-main">
+          <div class="min-kpi-grid">
+            <div class="min-card"><small style="color:var(--text-muted);">Projects</small><div class="mono" style="font-size:1.35rem;">12</div></div>
+            <div class="min-card"><small style="color:var(--text-muted);">Mastery</small><div class="mono" style="font-size:1.35rem; color:var(--accent-secondary);">88%</div></div>
+            <div class="min-card"><small style="color:var(--text-muted);">XP</small><div class="mono" style="font-size:1.35rem;">4,250</div></div>
+            <div class="min-card"><small style="color:var(--text-muted);">Streak</small><div class="mono" style="font-size:1.35rem;">14d</div></div>
+          </div>
+
+          <div class="min-card">
+            <h3 style="margin-bottom:10px;" data-i18n="clQuizT">اختبار تفاعلي مصغّر</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:12px;" data-i18n="clQuizQ">ما الخاصية الأهم لحماية وصل الحروف العربية المتصلة في CSS؟</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="dyn-btn" data-quiz="wrong">letter-spacing: 0.08em</button>
+              <button type="button" class="dyn-btn" data-quiz="right">letter-spacing: 0 !important</button>
+            </div>
+            <p id="quizFeedback" style="font-size:0.82rem; margin-top:10px; color:var(--accent-secondary);"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 9: Custom Client Style Builder -->
+    <section id="view-custom" class="view-panel">
+      <div class="container">
+        <div class="builder-layout">
+          <div class="builder-card">
+            <h2 style="font-size:1.1rem;" data-i18n="cuTitle">مصمم الستايل المخصص للعملاء</h2>
+            <div>
+              <label style="font-size:0.76rem; color:var(--accent-secondary); display:block; margin-bottom:6px;" data-i18n="cuSkeleton">هيكل التخطيط</label>
+              <select id="cuLayoutSel" class="ws-search">
+                <option value="bento">Bento Grid</option>
+                <option value="spatial">Split 65/35 + Dock</option>
+                <option value="minimal">Flat Tabs + Charts</option>
+                <option value="editorial">Editorial 40/60</option>
+                <option value="swiss">Swiss Poster</option>
+                <option value="sidebar">Collapsible Sidebar</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.76rem; color:var(--accent-secondary); display:block; margin-bottom:6px;" data-i18n="cuElev">نمط الحدود والعمق</label>
+              <select id="cuElevSel" class="ws-search">
+                <option value="hairline">Hairline Flat</option>
+                <option value="elevated">Elevated Shadow</option>
+                <option value="glass">Optical Glass</option>
+                <option value="brutalist">Brutalist Offset (4px 4px 0 #000)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.76rem; color:var(--accent-secondary); display:block; margin-bottom:6px;" data-i18n="cuFont">تنسيق الخطوط</label>
+              <select id="cuFontSel" class="ws-search">
+                <option value="jakarta">IBM Plex + Plus Jakarta</option>
+                <option value="amiri">Amiri + Cormorant (Editorial)</option>
+                <option value="space">IBM Plex + Space Grotesk (Tech)</option>
+                <option value="inter">IBM Plex + Inter (Minimal)</option>
+                <option value="mono">Monospace Heavy</option>
+              </select>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <button type="button" class="dyn-btn dyn-btn-primary" onclick="window.__openStudio()" data-i18n="btnOpenPalette">الألوان والضبط</button>
+              <button type="button" class="dyn-btn" id="cuHarmonyBtn" data-i18n="btnHarmony">تناغم عشوائي</button>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <button type="button" class="dyn-btn" id="cuCopyRootBtn" data-i18n="btnCopyRoot">نسخ :root</button>
+              <button type="button" class="dyn-btn" id="cuCopyBriefBtn" data-i18n="btnCopyBrief">نسخ مواصفات الطلب</button>
+            </div>
+          </div>
+
+          <div class="preview-stage" id="cuStage" data-elev="hairline">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <span class="mono" style="font-size:0.74rem; color:var(--accent-secondary);" id="cuStageMeta">LIVE_STAGE • HAIRLINE</span>
+              <span class="mono" style="font-size:0.72rem; color:var(--text-dim);">PREVIEW</span>
+            </div>
+            <div id="cuStageGrid" style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px;">
+              <div class="pv-box" style="grid-column:1 / -1;">
+                <h3 style="margin-bottom:8px;" data-i18n="cuPrevT">معاينة فورية قابلة للتخصيص بالكامل</h3>
+                <p class="prose-ar" style="font-size:0.9rem; color:var(--text-muted);" data-i18n="cuPrevP">
+                  اختر الهيكل والخطوط والحدود والألوان لتشاهد كيف يمكنني بناء أي ستايل في بالك بدقة عالية وتوافق كامل مع اللغة العربية والكشيدة.
+                </p>
+              </div>
+              <div class="pv-box">
+                <span class="mono" style="font-size:0.7rem; color:var(--accent-secondary);">METRIC_01</span>
+                <div class="mono" style="font-size:1.5rem; margin-top:6px;">99.2%</div>
+              </div>
+              <div class="pv-box">
+                <span class="mono" style="font-size:0.7rem; color:var(--accent-secondary);">METRIC_02</span>
+                <div class="mono" style="font-size:1.5rem; margin-top:6px;">0.4s</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. Master Footer -->
+  <footer class="master-footer">
+    <div class="master-footer-inner">
+      <div class="mf-top">
+        <div>
+          <strong style="display:block; font-size:0.96rem;">أحمد التلا / هندسة البرمجيات</strong>
+          <span class="mono" style="font-size:0.72rem; color:var(--text-dim);">AHMAD ALTALLA / SOFTWARE ENGINEER</span>
+        </div>
+        <span style="font-size:0.82rem; color:var(--text-muted);">تم التصميم والتطوير بواسطة المهندس أحمد التلا</span>
+        <span class="mf-badge">&lt;/ALTALLA SE&gt;</span>
+      </div>
+      <div class="mf-contacts">
+        <button type="button" class="contact-chip" data-copy="ahmadaltalla.github.io">Portfolio: ahmadaltalla.github.io</button>
+        <button type="button" class="contact-chip" data-copy="AhmadAlTalla">GitHub: AhmadAlTalla</button>
+        <button type="button" class="contact-chip" data-copy="ahmadaltalla">LinkedIn: ahmadaltalla</button>
+        <button type="button" class="contact-chip" data-copy="@1a.talla">Instagram: @1a.talla</button>
+        <button type="button" class="contact-chip" data-copy="+963 950 089 574">WhatsApp: +963 950 089 574</button>
+        <button type="button" class="contact-chip" data-copy="ahtalahlo7@gmail.com">Gmail: ahtalahlo7@gmail.com</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Focus Drawer for Bento Cards -->
+  <div class="focus-backdrop" id="focusBackdrop"></div>
+  <aside class="focus-drawer" id="focusDrawer" aria-label="Bento Focus Drawer">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid var(--border-subtle);">
+      <strong id="focusTitle">Details</strong>
+      <button type="button" class="dyn-btn" id="closeFocusBtn">×</button>
+    </div>
+    <p class="prose-ar" id="focusBody" style="color:var(--text-muted); font-size:0.9rem;"></p>
+  </aside>
+
+  <!-- Global Live Studio Drawer (16 Palettes + Harmony + WCAG) -->
+  <div class="studio-backdrop" id="studioBackdrop"></div>
+  <aside class="studio-drawer" id="studioDrawer" aria-label="Global Studio Drawer">
+    <div class="studio-head">
+      <strong style="font-size:0.92rem;" data-i18n="stTitle">استوديو الألوان والحركة (16 لوحة)</strong>
+      <button type="button" class="m-btn m-btn-icon" id="closeStudioBtn">×</button>
+    </div>
+    <div class="studio-body">
+      <div class="cat-chips" id="catChips"></div>
+      <div class="pal-grid" id="palGrid"></div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button type="button" class="m-btn" id="randomHarmonyBtn" data-i18n="btnHarmony">تناغم عشوائي</button>
+        <button type="button" class="m-btn" id="resetViewColorsBtn" data-i18n="btnResetView">ألوان الستايل</button>
+      </div>
+
+      <div class="wcag-bar">
+        <span>WCAG text/canvas:</span>
+        <span id="wcagReadout" class="wcag-pass">18.2:1 • AAA</span>
+      </div>
+
+      <div id="studioPickers"></div>
+
+      <div class="st-slider">
+        <div class="st-slider-head"><span>Glass Blur</span><span class="mono" id="lblBlur">18px</span></div>
+        <input type="range" id="rngBlur" min="0" max="36" step="1" value="18" />
+      </div>
+      <div class="st-slider">
+        <div class="st-slider-head"><span>Glass Opacity</span><span class="mono" id="lblAlpha">0.62</span></div>
+        <input type="range" id="rngAlpha" min="0.15" max="0.95" step="0.02" value="0.62" />
+      </div>
+      <div class="st-slider">
+        <div class="st-slider-head"><span>Border Radius</span><span class="mono" id="lblRadius">18px</span></div>
+        <input type="range" id="rngRadius" min="0" max="28" step="1" value="18" />
+      </div>
+      <div class="st-slider">
+        <div class="st-slider-head"><span>Motion Speed</span><span class="mono" id="lblMotion">1.0×</span></div>
+        <input type="range" id="rngMotion" min="0.4" max="2.5" step="0.1" value="1.0" />
+      </div>
+
+      <div class="st-btn-row">
+        <button type="button" class="m-btn" id="stKashidaBtn">كشيدة: justify</button>
+        <button type="button" class="m-btn" id="stPerfBtn">الأداء: full</button>
+      </div>
+
+      <pre class="st-code" id="stRootCode"></pre>
+      <div class="st-btn-row">
+        <button type="button" class="m-btn m-btn-studio" id="stCopyRootBtn" data-i18n="btnCopyRoot">نسخ :root</button>
+        <button type="button" class="m-btn" id="stCopyBriefBtn" data-i18n="btnCopyBrief">نسخ مواصفات الطلب</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'altalla_all_styles_showcase_v1';
+
+      // 16 Curated Designer Palettes across 5 Categories
+      const PALETTES = [
+        // A: Signature & Saved
+        { id: 'altalla-royal', cat: 'sig', name: 'ALTALLA Royal', canvas: '#09090B', card: '#131317', hover: '#1F1F26', primary: '#9F1239', secondary: '#D4AF37', text: '#F4F4F5' },
+        { id: 'spatial-emerald', cat: 'sig', name: 'Spatial Emerald', canvas: '#0A0608', card: '#1A0F14', hover: '#13261E', primary: '#014628', secondary: '#85FFC0', text: '#F8FAFC' },
+        { id: 'minimal-teal-coral', cat: 'sig', name: 'Teal & Coral', canvas: '#0B0B0D', card: '#141417', hover: '#303841', primary: '#76ABAE', secondary: '#FF5722', text: '#ECECEF' },
+        { id: 'classic-navy', cat: 'sig', name: 'Classic Navy', canvas: '#14171D', card: '#101B2E', hover: '#192842', primary: '#7A0C26', secondary: '#E6D8C0', text: '#F6F1E7' },
+        // B: Dark Luxury
+        { id: 'midnight-sapphire', cat: 'lux', name: 'Midnight Sapphire', canvas: '#070B14', card: '#0F172A', hover: '#1E293B', primary: '#2563EB', secondary: '#E2C275', text: '#F1F5F9' },
+        { id: 'velvet-plum', cat: 'lux', name: 'Velvet Plum', canvas: '#0B070E', card: '#16101C', hover: '#251A30', primary: '#9333EA', secondary: '#F4B8A8', text: '#F5F3FF' },
+        { id: 'obsidian-amber', cat: 'lux', name: 'Obsidian Amber', canvas: '#0A0908', card: '#161311', hover: '#26211C', primary: '#D97706', secondary: '#FDE68A', text: '#FAFAF9' },
+        // C: Modern Tech
+        { id: 'nordic-cyan', cat: 'tech', name: 'Nordic Cyan', canvas: '#071117', card: '#0D1B24', hover: '#162B38', primary: '#06B6D4', secondary: '#A3E635', text: '#ECFEFF' },
+        { id: 'graphite-mint', cat: 'tech', name: 'Graphite Mint', canvas: '#0D1117', card: '#161B22', hover: '#21262D', primary: '#2DD4BF', secondary: '#F59E0B', text: '#E6EDF3' },
+        { id: 'carbon-violet', cat: 'tech', name: 'Carbon Violet', canvas: '#09090B', card: '#121218', hover: '#1E1E2A', primary: '#6366F1', secondary: '#38BDF8', text: '#F4F4F5' },
+        // D: Light & Swiss
+        { id: 'swiss-signal', cat: 'light', name: 'Swiss Signal', canvas: '#F7F7F5', card: '#E9E9E4', hover: '#DFDFD7', primary: '#D92B2B', secondary: '#1D4ED8', text: '#111111' },
+        { id: 'warm-alabaster', cat: 'light', name: 'Warm Alabaster', canvas: '#F5F2EB', card: '#FFFFFF', hover: '#EAE4D7', primary: '#800020', secondary: '#4D5D3B', text: '#18181B' },
+        { id: 'arctic-crystal', cat: 'light', name: 'Arctic Crystal', canvas: '#F2F5F9', card: '#FFFFFF', hover: '#E2E8F0', primary: '#0F4C81', secondary: '#0D9488', text: '#0F172A' },
+        // E: Monochrome & Organic
+        { id: 'mono-idraft', cat: 'mono', name: 'Mono iDraft', canvas: '#D2D4D6', card: '#FFFFFF', hover: '#E3E4E6', primary: '#1C1C1C', secondary: '#7F8285', text: '#141414' },
+        { id: 'dark-graphite', cat: 'mono', name: 'Monochrome Dark', canvas: '#0B0B0D', card: '#141418', hover: '#24242B', primary: '#D4D4D8', secondary: '#A8A29E', text: '#FAFAFA' },
+        { id: 'cedar-terracotta', cat: 'mono', name: 'Cedar Terracotta', canvas: '#110E0B', card: '#1C1712', hover: '#2A221A', primary: '#C2410C', secondary: '#84A98C', text: '#F5EFE6' }
+      ];
+
+      const CATEGORIES = [
+        { id: 'all', ar: 'الكل', en: 'All' },
+        { id: 'sig', ar: 'هويتي', en: 'Saved' },
+        { id: 'lux', ar: 'داكن فاخر', en: 'Luxury' },
+        { id: 'tech', ar: 'تقني', en: 'Tech' },
+        { id: 'light', ar: 'فاتح', en: 'Light' },
+        { id: 'mono', ar: 'أحادي', en: 'Mono' }
+      ];
+
+      const VIEWS = [
+        { id: 'gallery', ar: 'المعرض', en: 'Gallery' },
+        { id: 'bento', ar: '1. بينتو', en: '1. Bento', pal: 'altalla-royal', font: 'IBM Plex + Plus Jakarta', descAr: 'شبكة 12 عموداً كثيفة بلا شريط جانبي مع Focus Drawer.', descEn: 'Dense 12-col grid with floating island & Focus Drawer.' },
+        { id: 'spatial', ar: '2. الزجاج المكاني', en: '2. Spatial Glass', pal: 'spatial-emerald', font: 'IBM Plex + Space Grotesk', descAr: 'انقسام 65/35 مع كرات إضاءة محيطية وDock سفلي.', descEn: 'Asymmetric 65/35 split over ambient orbs with bottom dock.' },
+        { id: 'minimal', ar: '3. البساطة الداكنة', en: '3. Dark Minimal', pal: 'minimal-teal-coral', font: 'IBM Plex + Inter', descAr: 'بطاقات فحمية مطفأة وتبويبات مسطّرة ورسوم SVG.', descEn: 'Matte charcoal cards, underline tabs, and inline SVG charts.' },
+        { id: 'editorial', ar: '4. التحريري', en: '4. Editorial', pal: 'dark-graphite', font: 'Amiri + Cormorant', descAr: 'انقسام مجلة 40/60 مع فهرس فصول وخطوط شعرية.', descEn: '40/60 magazine split with chapter rail and hairline rules.' },
+        { id: 'swiss', ar: '5. السويسري', en: '5. Swiss Grid', pal: 'swiss-signal', font: 'IBM Plex + Inter', descAr: 'شبكة ملصقات مكشوفة 12 عموداً وحواف قائمة 0px.', descEn: 'Exposed 12-col poster grid with strict 0px radius.' },
+        { id: 'liquid', ar: '6. الزجاج السائل', en: '6. Liquid Glass', pal: 'arctic-crystal', font: 'IBM Plex + Space Grotesk', descAr: 'شريط جانبي Aurora قابل للطي وحلقات جاهزية SVG.', descEn: 'Collapsible Aurora glass sidebar with readiness rings.' },
+        { id: 'mono', ar: '7. المونوكروم', en: '7. Mono Glass', pal: 'mono-idraft', font: 'IBM Plex + Inter', descAr: 'خلفية فضية مع بطاقة أوبسيديان داكنة وشريط عائم.', descEn: 'Silver backdrop with obsidian summary card & sidebar.' },
+        { id: 'classic', ar: '8. الرسمي', en: '8. Classic SE', pal: 'classic-navy', font: 'IBM Plex + Fira Code', descAr: 'قائمة V11 بأكورديون ومهام تفاعلية وكحلي/برغندي.', descEn: 'Official V11 navy-burgundy sidebar with accordion & quiz.' },
+        { id: 'custom', ar: '✦ صمّم ستايلك', en: '✦ Custom', pal: 'altalla-royal', isCustom: true }
+      ];
+
+      const I18N = {
+        ar: {
+          btnStudio: 'استوديو الألوان (16)',
+          heroTitle: 'معرض جميع الستايلات — 8 معماريات حقيقية + مصمم مخصص',
+          heroLead: 'هذا المعرض التفاعلي يجمع جميع أنماط المواقع المبنية ضمن هوية <span class="ltr-iso">&lt;/ALTALLA SE&gt;</span> بجودتها الكاملة وتقسيمات الشاشة الفريدة لكل ستايل. يمكنك التبديل بينها فوراً عبر الشريط العلوي أو الأسهم، واختيار أي لوحة من اللوحات الـ 16 أو توليد تناغم لوني جديد مع فحص تباين <span class="ltr-iso">WCAG</span> وضبط الكشيدة العربية.',
+          kpiArch: '8 معماريات جاهزة',
+          kpiPal: '16 لوحة ألوان',
+          kpiOffline: '100% أوفلاين',
+          btnLaunchSig: 'تشغيل المعاينة الكاملة',
+          btnLaunchCur: 'تجربة بألواني الحالية',
+          btnOpenPalette: 'تغيير الألوان',
+          btnHarmony: 'تناغم عشوائي',
+          btnResetView: 'ألوان الستايل',
+          btnCopyRoot: 'نسخ :root',
+          btnCopyBrief: 'نسخ مواصفات الطلب',
+          stTitle: 'استوديو الألوان والحركة (16 لوحة)',
+          toastCopied: 'تم النسخ إلى الحافظة ✓',
+          langBtn: 'EN'
+        },
+        en: {
+          btnStudio: 'Color Studio (16)',
+          heroTitle: 'All Styles Showcase — 8 Full Architectures + Custom Builder',
+          heroLead: 'Explore every flagship architecture crafted under <span class="ltr-iso">&lt;/ALTALLA SE&gt;</span> with real layouts, 16 curated palettes, Random Harmony generator, live <span class="ltr-iso">WCAG</span> contrast readout, and strict Arabic Kashida hygiene.',
+          kpiArch: '8 Full Layouts',
+          kpiPal: '16 Palettes',
+          kpiOffline: '100% Offline',
+          btnLaunchSig: 'Signature Preview',
+          btnLaunchCur: 'Use My Colors',
+          btnOpenPalette: 'Customize Colors',
+          btnHarmony: 'Random Harmony',
+          btnResetView: 'Style Defaults',
+          btnCopyRoot: 'Copy :root',
+          btnCopyBrief: 'Copy Client Brief',
+          stTitle: 'Color & Motion Studio (16)',
+          toastCopied: 'Copied to clipboard ✓',
+          langBtn: 'عربي'
+        }
+      };
+
+      const DEFAULTS = {
+        view: 'gallery',
+        lang: 'ar',
+        cat: 'all',
+        palId: 'altalla-royal',
+        canvas: '#09090B',
+        card: '#131317',
+        hover: '#1F1F26',
+        primary: '#9F1239',
+        secondary: '#D4AF37',
+        text: '#F4F4F5',
+        blur: 18,
+        alpha: 0.62,
+        radius: 18,
+        motion: 1.0,
+        kashida: 'justify',
+        perf: 'full'
+      };
+
+      const root = document.documentElement;
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      let state = loadState();
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function loadState() {
+        try {
+          return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') };
+        } catch {
+          return { ...DEFAULTS };
+        }
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2100);
+      }
+
+      function copyText(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(msg || (I18N[state.lang] || I18N.ar).toastCopied);
+        } catch {
+          showToast('Copy failed');
+        } finally {
+          document.body.removeChild(ta);
+        }
+      }
+
+      function hexToRgb(hex) {
+        const c = (hex || '#000000').replace('#', '');
+        const f = c.length === 3 ? c.split('').map(x => x + x).join('') : c;
+        const n = parseInt(f, 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+      }
+
+      function luminance(hex) {
+        const [r, g, b] = hexToRgb(hex).map((v) => {
+          const s = v / 255;
+          return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      }
+
+      function contrastRatio(hexA, hexB) {
+        const l1 = luminance(hexA);
+        const l2 = luminance(hexB);
+        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      }
+
+      function hslToHex(h, s, l) {
+        s /= 100; l /= 100;
+        const k = (n) => (n + h / 30) % 12;
+        const a = s * Math.min(l, 1 - l);
+        const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+        const toHex = (x) => Math.round(255 * x).toString(16).padStart(2, '0');
+        return `#${toHex(f(0))}${toHex(f(8))}${toHex(f(4))}`.toUpperCase();
+      }
+
+      function randomHarmony() {
+        const isLight = Math.random() > 0.72;
+        const hue = Math.floor(Math.random() * 360);
+        const secHue = (hue + 140 + Math.floor(Math.random() * 40)) % 360;
+        if (isLight) {
+          state.canvas = hslToHex(hue, 12, 96);
+          state.card = '#FFFFFF';
+          state.hover = hslToHex(hue, 14, 91);
+          state.primary = hslToHex(hue, 72, 34);
+          state.secondary = hslToHex(secHue, 68, 36);
+          state.text = '#111827';
+        } else {
+          state.canvas = hslToHex(hue, 18, 5);
+          state.card = hslToHex(hue, 18, 9);
+          state.hover = hslToHex(hue, 20, 15);
+          state.primary = hslToHex(hue, 70, 44);
+          state.secondary = hslToHex(secHue, 74, 62);
+          state.text = '#F4F4F5';
+        }
+        state.palId = '';
+        applyState();
+        showToast(state.lang === 'ar' ? 'تم توليد تناغم لوني جديد ✓' : 'Random harmony generated ✓');
+      }
+
+      function buildRootCss() {
+        return `:root {
+  --bg-canvas: ${state.canvas.toUpperCase()};
+  --bg-card: ${state.card.toUpperCase()};
+  --bg-card-hover: ${state.hover.toUpperCase()};
+  --accent-primary: ${state.primary.toUpperCase()};
+  --accent-secondary: ${state.secondary.toUpperCase()};
+  --text-main: ${state.text.toUpperCase()};
+  --glass-blur: ${state.blur}px;
+  --glass-alpha: ${Number(state.alpha).toFixed(2)};
+  --radius-override: ${state.radius}px;
+  --motion-speed: ${Number(state.motion).toFixed(1)};
+}`;
+      }
+
+      function buildClientBrief() {
+        const v = VIEWS.find((x) => x.id === state.view) || VIEWS[0];
+        return `طلب تصميم موقع — </ALTALLA SE>
+• المعمارية: ${state.lang === 'ar' ? v.ar : v.en}
+• الخلفية: ${state.canvas.toUpperCase()} | البطاقة: ${state.card.toUpperCase()}
+• الأساسي: ${state.primary.toUpperCase()} | الثانوي: ${state.secondary.toUpperCase()}
+• النص: ${state.text.toUpperCase()}
+• Blur: ${state.blur}px | Radius: ${state.radius}px | Motion: ${Number(state.motion).toFixed(1)}x
+• الكشيدة العربية: ${state.kashida}`;
+      }
+
+      function applyPaletteById(id) {
+        const p = PALETTES.find((x) => x.id === id);
+        if (!p) return;
+        state.palId = p.id;
+        state.canvas = p.canvas;
+        state.card = p.card;
+        state.hover = p.hover;
+        state.primary = p.primary;
+        state.secondary = p.secondary;
+        state.text = p.text;
+        applyState();
+      }
+
+      function switchView(viewId, applySigPalette) {
+        const v = VIEWS.find((x) => x.id === viewId);
+        if (!v) return;
+        state.view = viewId;
+        if (applySigPalette && v.pal) {
+          const p = PALETTES.find((x) => x.id === v.pal);
+          if (p) {
+            state.palId = p.id;
+            state.canvas = p.canvas;
+            state.card = p.card;
+            state.hover = p.hover;
+            state.primary = p.primary;
+            state.secondary = p.secondary;
+            state.text = p.text;
+          }
+        }
+        document.querySelectorAll('.view-panel').forEach((el) => {
+          el.classList.toggle('active', el.id === `view-${viewId}`);
+        });
+        applyState();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderMasterPills() {
+        const host = document.getElementById('masterPills');
+        host.innerHTML = VIEWS.map((v) => {
+          const label = state.lang === 'ar' ? v.ar : v.en;
+          const active = state.view === v.id ? ' active' : '';
+          const customCls = v.isCustom ? ' m-pill-custom' : '';
+          return `<button type="button" class="m-pill${customCls}${active}" data-go="${v.id}">${esc(label)}</button>`;
+        }).join('');
+        host.querySelectorAll('[data-go]').forEach((b) => {
+          b.addEventListener('click', () => switchView(b.dataset.go, false));
+        });
+      }
+
+      function renderQuickStrip() {
+        const strip = document.getElementById('quickPaletteStrip');
+        strip.innerHTML = PALETTES.slice(0, 8).map((p) => {
+          const active = state.palId === p.id ? ' active' : '';
+          return `<button type="button" class="q-pal-btn${active}" data-qpal="${p.id}">
+            <span class="q-pal-dots"><i style="background:${p.canvas}"></i><i style="background:${p.primary}"></i><i style="background:${p.secondary}"></i></span>
+            <span>${esc(p.name)}</span>
+          </button>`;
+        }).join('');
+        strip.querySelectorAll('[data-qpal]').forEach((b) => {
+          b.addEventListener('click', () => applyPaletteById(b.dataset.qpal));
+        });
+      }
+
+      function renderGalleryCards() {
+        const grid = document.getElementById('galleryGrid');
+        const dict = I18N[state.lang] || I18N.ar;
+        const list = VIEWS.filter((v) => v.id !== 'gallery');
+        grid.innerHTML = list.map((v, idx) => {
+          const pal = PALETTES.find((p) => p.id === v.pal) || PALETTES[0];
+          const title = state.lang === 'ar' ? v.ar : v.en;
+          const sub = state.lang === 'ar' ? v.en : v.ar;
+          const desc = v.isCustom
+            ? (state.lang === 'ar' ? 'ورشة حية للعميل لتخصيص التخطيط والحدود والخطوط والألوان.' : 'Interactive client configurator for layout, borders, fonts, and colors.')
+            : (state.lang === 'ar' ? v.descAr : v.descEn);
+          const dots = [pal.canvas, pal.card, pal.primary, pal.secondary, pal.text]
+            .map((c) => `<i style="background:${c}"></i>`).join('');
+          const wf = `<div class="wireframe-box" style="background:${pal.canvas};">
+            <div style="height:8px; width:55%; border-radius:4px; background:${pal.primary}; margin-bottom:8px;"></div>
+            <div style="display:grid; grid-template-columns:${v.id === 'editorial' ? '2fr 3fr' : v.id === 'spatial' ? '1.8fr 1fr' : '1fr 1fr'}; gap:6px; height:96px;">
+              <div style="background:${pal.card}; border:1px solid ${pal.text}28; border-radius:${v.id === 'swiss' ? '0' : '8px'};"></div>
+              <div style="background:${pal.card}; border:1px solid ${pal.secondary}66; border-radius:${v.id === 'swiss' ? '0' : '8px'};"></div>
+            </div>
+          </div>`;
+          return `<article class="g-card${v.isCustom ? ' g-card-featured' : ''}">
+            ${wf}
+            <div class="g-body">
+              <div class="g-top">
+                <div><h3 class="g-title">${esc(title)}</h3><span class="g-sub">${esc(sub)}</span></div>
+                <span class="g-num">${v.isCustom ? '✦' : String(idx + 1).padStart(2, '0')}</span>
+              </div>
+              <p class="g-desc">${esc(desc)}</p>
+              <div class="g-meta">
+                <span class="swatch-row">${dots}</span>
+                <span class="font-tag">${esc(v.font || 'Custom')}</span>
+              </div>
+              <div class="g-actions">
+                <button type="button" class="dyn-btn dyn-btn-primary" style="padding:7px 8px; font-size:0.74rem;" data-launch-sig="${v.id}">${dict.btnLaunchSig}</button>
+                <button type="button" class="dyn-btn" style="padding:7px 8px; font-size:0.74rem;" data-launch-cur="${v.id}">${dict.btnLaunchCur}</button>
+              </div>
+            </div>
+          </article>`;
+        }).join('');
+
+        grid.querySelectorAll('[data-launch-sig]').forEach((b) => {
+          b.addEventListener('click', () => switchView(b.dataset.launchSig, true));
+        });
+        grid.querySelectorAll('[data-launch-cur]').forEach((b) => {
+          b.addEventListener('click', () => switchView(b.dataset.launchCur, false));
+        });
+      }
+
+      function renderStudioPalettes() {
+        const catEl = document.getElementById('catChips');
+        catEl.innerHTML = CATEGORIES.map((c) => {
+          const active = state.cat === c.id ? ' active' : '';
+          return `<button type="button" class="cat-chip${active}" data-cat="${c.id}">${state.lang === 'ar' ? c.ar : c.en}</button>`;
+        }).join('');
+        catEl.querySelectorAll('[data-cat]').forEach((b) => {
+          b.addEventListener('click', () => { state.cat = b.dataset.cat; renderStudioPalettes(); });
+        });
+
+        const grid = document.getElementById('palGrid');
+        const filtered = state.cat === 'all' ? PALETTES : PALETTES.filter((p) => p.cat === state.cat);
+        grid.innerHTML = filtered.map((p) => {
+          const active = state.palId === p.id ? ' active' : '';
+          return `<button type="button" class="pal-item${active}" data-pal="${p.id}">
+            <span class="pal-item-name">${esc(p.name)}</span>
+            <span class="pal-dots">
+              <i style="background:${p.canvas}"></i>
+              <i style="background:${p.card}"></i>
+              <i style="background:${p.primary}"></i>
+              <i style="background:${p.secondary}"></i>
+              <i style="background:${p.text}"></i>
+            </span>
+          </button>`;
+        }).join('');
+        grid.querySelectorAll('[data-pal]').forEach((b) => {
+          b.addEventListener('click', () => applyPaletteById(b.dataset.pal));
+        });
+      }
+
+      function renderStudioPickers() {
+        const keys = [
+          ['canvas', '--bg-canvas'],
+          ['card', '--bg-card'],
+          ['hover', '--bg-card-hover'],
+          ['primary', '--accent-primary'],
+          ['secondary', '--accent-secondary'],
+          ['text', '--text-main']
+        ];
+        const el = document.getElementById('studioPickers');
+        el.innerHTML = keys.map(([k, v]) => `
+          <label class="st-picker-row">
+            <span>${v}</span>
+            <span style="display:inline-flex; align-items:center; gap:7px;">
+              <span id="shx-${k}">${state[k].toUpperCase()}</span>
+              <input type="color" id="spk-${k}" value="${state[k]}" />
+            </span>
+          </label>
+        `).join('');
+        keys.forEach(([k]) => {
+          document.getElementById(`spk-${k}`).addEventListener('input', (e) => {
+            state[k] = e.target.value;
+            state.palId = '';
+            applyState();
+          });
+        });
+      }
+
+      function renderDynamicTokenLists() {
+        const items = [
+          ['--bg-canvas', state.canvas],
+          ['--bg-card', state.card],
+          ['--accent-primary', state.primary],
+          ['--accent-secondary', state.secondary],
+          ['--text-main', state.text]
+        ];
+        const html = items.map(([k, v]) => `
+          <button type="button" class="dyn-btn" style="width:100%; justify-content:space-between;" data-copy="${k}: ${v.toUpperCase()};">
+            <span style="display:inline-flex; align-items:center; gap:8px;">
+              <i style="width:12px; height:12px; border-radius:3px; background:${v}; border:1px solid var(--border-strong); display:inline-block;"></i>
+              <span class="mono">${k}</span>
+            </span>
+            <span class="mono">${v.toUpperCase()}</span>
+          </button>
+        `).join('');
+        const minList = document.getElementById('minTokenList');
+        const edRows = document.getElementById('edTokenRows');
+        if (minList) minList.innerHTML = html;
+        if (edRows) edRows.innerHTML = html;
+        document.querySelectorAll('[data-copy]').forEach((b) => {
+          b.onclick = () => copyText(b.dataset.copy);
+        });
+      }
+
+      function applyState() {
+        root.style.setProperty('--bg-canvas', state.canvas);
+        root.style.setProperty('--bg-card', state.card);
+        root.style.setProperty('--bg-card-hover', state.hover);
+        root.style.setProperty('--accent-primary', state.primary);
+        root.style.setProperty('--accent-secondary', state.secondary);
+        root.style.setProperty('--text-main', state.text);
+        root.style.setProperty('--bg-card-rgb', hexToRgb(state.card).join(', '));
+        root.style.setProperty('--glass-blur', `${state.blur}px`);
+        root.style.setProperty('--glass-alpha', String(state.alpha));
+        root.style.setProperty('--radius-override', `${state.radius}px`);
+        root.style.setProperty('--motion-speed', String(state.motion));
+        root.setAttribute('data-kashida', state.kashida);
+        root.setAttribute('data-perf', state.perf);
+        root.setAttribute('data-view', state.view);
+
+        const ratio = contrastRatio(state.text, state.canvas);
+        const grade = ratio >= 7 ? 'AAA' : ratio >= 4.5 ? 'AA' : 'LOW';
+        const wcagEl = document.getElementById('wcagReadout');
+        wcagEl.textContent = `${ratio.toFixed(1)}:1 • ${grade}`;
+        wcagEl.className = ratio >= 4.5 ? 'wcag-pass' : 'wcag-warn';
+        document.getElementById('minWcagRead').textContent = `${ratio.toFixed(1)}:1`;
+        document.getElementById('minMotionRead').textContent = `${Number(state.motion).toFixed(1)}x`;
+
+        document.getElementById('spBlurRead').textContent = `${state.blur}px`;
+        document.getElementById('spAlphaRead').textContent = Number(state.alpha).toFixed(2);
+        document.getElementById('spMotionRead').textContent = `${Number(state.motion).toFixed(1)}x`;
+        document.getElementById('spKashidaRead').textContent = state.kashida;
+        document.getElementById('spStatusPill').textContent = `${state.perf.toUpperCase()} • BLUR ${state.blur}PX`;
+
+        document.getElementById('rngBlur').value = state.blur;
+        document.getElementById('lblBlur').textContent = `${state.blur}px`;
+        document.getElementById('rngAlpha').value = state.alpha;
+        document.getElementById('lblAlpha').textContent = Number(state.alpha).toFixed(2);
+        document.getElementById('rngRadius').value = state.radius;
+        document.getElementById('lblRadius').textContent = `${state.radius}px`;
+        document.getElementById('rngMotion').value = state.motion;
+        document.getElementById('lblMotion').textContent = `${Number(state.motion).toFixed(1)}×`;
+
+        document.getElementById('stKashidaBtn').textContent = `${state.lang === 'ar' ? 'كشيدة' : 'Kashida'}: ${state.kashida}`;
+        document.getElementById('stPerfBtn').textContent = `${state.lang === 'ar' ? 'الأداء' : 'Perf'}: ${state.perf}`;
+        document.getElementById('stRootCode').textContent = buildRootCss();
+
+        ['canvas', 'card', 'hover', 'primary', 'secondary', 'text'].forEach((k) => {
+          const sx = document.getElementById(`shx-${k}`);
+          const sp = document.getElementById(`spk-${k}`);
+          if (sx) sx.textContent = state[k].toUpperCase();
+          if (sp) sp.value = state[k];
+        });
+
+        // Bento swatch preview
+        document.getElementById('bentoSwatchRow').innerHTML = [state.canvas, state.card, state.primary, state.secondary, state.text]
+          .map((c) => `<i style="background:${c}"></i>`).join('');
+
+        // Language & direction
+        const dict = I18N[state.lang] || I18N.ar;
+        root.setAttribute('lang', state.lang);
+        root.setAttribute('dir', state.lang === 'ar' ? 'rtl' : 'ltr');
+        document.getElementById('langToggleBtn').textContent = dict.langBtn;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.dataset.i18n;
+          if (dict[k]) el.innerHTML = dict[k];
+        });
+
+        const curView = VIEWS.find((v) => v.id === state.view) || VIEWS[0];
+        document.getElementById('activeStyleBadge').textContent = state.lang === 'ar' ? curView.ar : curView.en;
+
+        renderMasterPills();
+        renderQuickStrip();
+        renderGalleryCards();
+        renderStudioPalettes();
+        renderDynamicTokenLists();
+        saveState();
+      }
+
+      // Studio drawer open/close
+      const studioDrawer = document.getElementById('studioDrawer');
+      const studioBackdrop = document.getElementById('studioBackdrop');
+      window.__openStudio = () => {
+        studioDrawer.classList.add('open');
+        studioBackdrop.classList.add('open');
+      };
+      const closeStudio = () => {
+        studioDrawer.classList.remove('open');
+        studioBackdrop.classList.remove('open');
+      };
+
+      document.getElementById('openStudioBtn').addEventListener('click', window.__openStudio);
+      document.getElementById('closeStudioBtn').addEventListener('click', closeStudio);
+      studioBackdrop.addEventListener('click', closeStudio);
+      document.getElementById('brandHomeBtn').addEventListener('click', () => switchView('gallery', false));
+      document.getElementById('langToggleBtn').addEventListener('click', () => {
+        state.lang = state.lang === 'ar' ? 'en' : 'ar';
+        applyState();
+      });
+
+      // Prev / Next style arrows + keyboard navigation
+      function stepView(delta) {
+        const idx = VIEWS.findIndex((v) => v.id === state.view);
+        const next = (idx + delta + VIEWS.length) % VIEWS.length;
+        switchView(VIEWS[next].id, false);
+      }
+      document.getElementById('prevStyleBtn').addEventListener('click', () => stepView(-1));
+      document.getElementById('nextStyleBtn').addEventListener('click', () => stepView(1));
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+        if (e.key === 'ArrowLeft') stepView(state.lang === 'ar' ? 1 : -1);
+        if (e.key === 'ArrowRight') stepView(state.lang === 'ar' ? -1 : 1);
+        if (e.key === 'Escape') { closeStudio(); closeFocus(); }
+      });
+
+      // Studio sliders & buttons
+      document.getElementById('rngBlur').addEventListener('input', (e) => { state.blur = Number(e.target.value); applyState(); });
+      document.getElementById('rngAlpha').addEventListener('input', (e) => { state.alpha = Number(e.target.value); applyState(); });
+      document.getElementById('rngRadius').addEventListener('input', (e) => { state.radius = Number(e.target.value); applyState(); });
+      document.getElementById('rngMotion').addEventListener('input', (e) => { state.motion = Number(e.target.value); applyState(); });
+      document.getElementById('randomHarmonyBtn').addEventListener('click', randomHarmony);
+      document.getElementById('cuHarmonyBtn').addEventListener('click', randomHarmony);
+      document.getElementById('resetViewColorsBtn').addEventListener('click', () => {
+        const v = VIEWS.find((x) => x.id === state.view);
+        applyPaletteById((v && v.pal) || 'altalla-royal');
+      });
+      document.getElementById('stKashidaBtn').addEventListener('click', () => {
+        state.kashida = state.kashida === 'justify' ? 'start' : 'justify';
+        applyState();
+      });
+      document.getElementById('stPerfBtn').addEventListener('click', () => {
+        state.perf = state.perf === 'full' ? 'lite' : 'full';
+        applyState();
+      });
+      document.getElementById('spPerfToggle').addEventListener('click', () => {
+        state.perf = state.perf === 'full' ? 'lite' : 'full';
+        applyState();
+      });
+      document.getElementById('stCopyRootBtn').addEventListener('click', () => copyText(buildRootCss()));
+      document.getElementById('stCopyBriefBtn').addEventListener('click', () => copyText(buildClientBrief()));
+      document.getElementById('cuCopyRootBtn').addEventListener('click', () => copyText(buildRootCss()));
+      document.getElementById('cuCopyBriefBtn').addEventListener('click', () => copyText(buildClientBrief()));
+
+      // Bento filter pills & Focus Drawer
+      document.querySelectorAll('[data-bfilter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const f = btn.dataset.bfilter;
+          document.querySelectorAll('[data-bfilter]').forEach((b) => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('#bentoGrid .bento-tile').forEach((tile) => {
+            tile.classList.toggle('is-hidden', f !== 'all' && tile.dataset.bcat !== f);
+          });
+        });
+      });
+
+      const focusDrawer = document.getElementById('focusDrawer');
+      const focusBackdrop = document.getElementById('focusBackdrop');
+      function closeFocus() { focusDrawer.classList.remove('open'); focusBackdrop.classList.remove('open'); }
+      document.getElementById('closeFocusBtn').addEventListener('click', closeFocus);
+      focusBackdrop.addEventListener('click', closeFocus);
+      document.querySelectorAll('#bentoGrid .bento-tile').forEach((tile) => {
+        tile.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          document.getElementById('focusTitle').textContent = tile.querySelector('h2,h3,strong,span')?.textContent || 'Card';
+          document.getElementById('focusBody').textContent = state.lang === 'ar'
+            ? 'هذه البطاقة جزء من شبكة بينتو الكثيفة بـ 12 عموداً، وتتفاعل مع متغيرات الألوان والحركة وكشيدة النص العربية مباشرةً.'
+            : 'This tile is part of the dense 12-column Bento grid and dynamically responds to your active palette, motion speed, and RTL Kashida rules.';
+          focusDrawer.classList.add('open');
+          focusBackdrop.classList.add('open');
+        });
+      });
+
+      // Spatial Dock
+      document.querySelectorAll('[data-spdock]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-spdock]').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      // Dark Minimal Tabs & Tooltip
+      document.querySelectorAll('[data-mtab]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const t = tab.dataset.mtab;
+          document.querySelectorAll('[data-mtab]').forEach((b) => b.classList.toggle('active', b === tab));
+          document.getElementById('minChartsPanel').style.display = t === 'tokens' ? 'none' : 'grid';
+          document.getElementById('minTokensPanel').style.display = t === 'tokens' ? 'block' : 'none';
+        });
+      });
+      const minTooltip = document.getElementById('minTooltip');
+      document.querySelectorAll('.m-dot').forEach((dot) => {
+        dot.addEventListener('mouseenter', () => {
+          const svgRect = document.getElementById('minLineSvg').getBoundingClientRect();
+          const dRect = dot.getBoundingClientRect();
+          minTooltip.textContent = dot.dataset.val;
+          minTooltip.style.left = `${dRect.left - svgRect.left + 4}px`;
+          minTooltip.style.top = `${dRect.top - svgRect.top + 38}px`;
+          minTooltip.classList.add('show');
+        });
+        dot.addEventListener('mouseleave', () => minTooltip.classList.remove('show'));
+      });
+
+      // Swiss Grid overlay toggle
+      document.getElementById('swissGridToggle').addEventListener('click', () => {
+        document.getElementById('swissGuide').classList.toggle('off');
+      });
+
+      // Sidebar collapse toggles
+      document.querySelectorAll('[data-collapse]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sh = document.getElementById(btn.dataset.collapse);
+          sh.classList.toggle('collapsed');
+          btn.textContent = sh.classList.contains('collapsed') ? '›' : '‹';
+        });
+      });
+
+      // Liquid Glass checklist + theme flip
+      const checklistEl = document.getElementById('liquidChecklist');
+      const tasks = ['ضبط الكشيدة العربية', 'مراجعة تباين WCAG', 'تصدير :root النهائي'];
+      checklistEl.innerHTML = tasks.map((t, i) => `
+        <label style="display:flex; align-items:center; gap:8px; font-size:0.84rem; cursor:pointer;">
+          <input type="checkbox" ${i === 0 ? 'checked' : ''} style="accent-color:var(--accent-primary);" />
+          <span>${t}</span>
+        </label>
+      `).join('');
+      document.getElementById('liquidThemeFlip').addEventListener('click', () => {
+        applyPaletteById(state.palId === 'arctic-crystal' ? 'altalla-royal' : 'arctic-crystal');
+      });
+
+      // Classic Accordion & Quiz
+      document.getElementById('classicAccBtn').addEventListener('click', () => {
+        document.getElementById('classicAccBody').classList.toggle('open');
+      });
+      document.querySelectorAll('[data-quiz]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('quizFeedback').textContent = btn.dataset.quiz === 'right'
+            ? (state.lang === 'ar' ? '✓ إجابة صحيحة — قفل letter-spacing عند 0 يحمي الوصل العربي.' : '✓ Correct — locking letter-spacing to 0 preserves Arabic cursive joins.')
+            : (state.lang === 'ar' ? '✗ غير صحيح — التباعد غير الصفري يقطع الحروف العربية.' : '✗ Incorrect — non-zero tracking breaks Arabic cursive ligatures.');
+        });
+      });
+
+      // Custom Builder live controls
+      const cuStage = document.getElementById('cuStage');
+      document.getElementById('cuElevSel').addEventListener('change', (e) => {
+        cuStage.setAttribute('data-elev', e.target.value);
+        document.getElementById('cuStageMeta').textContent = `LIVE_STAGE • ${e.target.value.toUpperCase()}`;
+      });
+      document.getElementById('cuLayoutSel').addEventListener('change', (e) => {
+        const g = document.getElementById('cuStageGrid');
+        g.style.gridTemplateColumns = e.target.value === 'editorial' ? '1fr 2fr' : 'repeat(2, minmax(0, 1fr))';
+      });
+      document.getElementById('cuFontSel').addEventListener('change', (e) => {
+        const map = {
+          jakarta: "'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif",
+          amiri: "'Amiri', 'Cormorant Garamond', serif",
+          space: "'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif",
+          inter: "'IBM Plex Sans Arabic', 'Inter', sans-serif",
+          mono: "'Fira Code', 'JetBrains Mono', monospace"
+        };
+        cuStage.style.fontFamily = map[e.target.value] || map.jakarta;
+      });
+
+      // Initialize
+      renderStudioPickers();
+      switchView(state.view || 'gallery', false);
+    })();
+  </script>
+</body>
+</html>

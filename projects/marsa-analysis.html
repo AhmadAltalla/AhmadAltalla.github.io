@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-kashida="justify">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0B0D" />
+  <meta name="description" content="Marsa Software - Comprehensive Port Management System Feasibility Study | ALTALLA SE Portfolio Case Study" />
+  <title>Marsa Software — دراسة الجدوى الشاملة | ALTALLA SE</title>
+
+  <!-- Progressive Fonts (Offline-Safe with System Fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Approved ALTALLA SE Dark Minimal UI Palette */
+      --bg-canvas: #0B0B0D;
+      --bg-card: #141417;
+      --bg-card-hover: #303841;
+      --accent-primary: #76ABAE;
+      --accent-secondary: #FF5722;
+      --text-main: #ECECEF;
+      --motion-speed: 1.0;
+
+      /* Derived Neutral Tokens */
+      --text-muted: color-mix(in srgb, var(--text-main) 64%, var(--bg-canvas));
+      --text-dim: color-mix(in srgb, var(--text-main) 44%, var(--bg-canvas));
+      --border-hairline: color-mix(in srgb, var(--text-main) 10%, transparent);
+      --border-strong: color-mix(in srgb, var(--text-main) 18%, transparent);
+      --surface-subtle: color-mix(in srgb, var(--text-main) 3%, var(--bg-canvas));
+      --logo-plate: #1B1D21;
+
+      --radius-card: 14px;
+      --radius-sm: 8px;
+      --radius-pill: 999px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --font-ar: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-en: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--font-ar);
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+
+    html[dir="ltr"] body { font-family: var(--font-en); }
+    body {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.65;
+    }
+    body.drawer-locked {
+      overflow: hidden !important;
+      touch-action: none;
+    }
+
+    /* ============================================================
+       ARABIC KASHIDA, LIGATURE & TYPOGRAPHY ENGINE
+       ============================================================ */
+    html[dir="rtl"] body,
+    html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] h4,
+    html[dir="rtl"] p, html[dir="rtl"] span, html[dir="rtl"] button,
+    html[dir="rtl"] a, html[dir="rtl"] label, html[dir="rtl"] th,
+    html[dir="rtl"] td, html[dir="rtl"] li, html[dir="rtl"] .dhikr-verse,
+    html[dir="rtl"] .tab-btn, html[dir="rtl"] .tag-pill {
+      letter-spacing: 0 !important;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+      font-variant-ligatures: normal;
+      text-rendering: optimizeLegibility;
+      hyphens: none;
+    }
+
+    h1, h2, h3, h4 {
+      text-wrap: balance;
+      line-height: 1.32;
+    }
+
+    .prose-ar {
+      overflow-wrap: break-word;
+      text-wrap: pretty;
+      text-align: start;
+      word-spacing: normal;
+    }
+
+    @media (min-width: 640px) {
+      html[dir="rtl"][data-kashida="justify"] .prose-ar {
+        text-align: justify;
+        text-justify: kashida;
+        text-align-last: start;
+      }
+      html[dir="ltr"][data-kashida="justify"] .prose-ar {
+        text-align: justify;
+        text-justify: inter-word;
+        text-align-last: start;
+      }
+    }
+
+    .ltr-token {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline;
+      font-family: var(--font-en);
+    }
+
+    .font-mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .ltr-caps {
+      direction: ltr;
+      unicode-bidi: isolate;
+      letter-spacing: 0.06em;
+    }
+
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; user-select: none; touch-action: manipulation; }
+    .hidden { display: none !important; }
+
+    /* Top Dhikr Hairline Banner */
+    .dhikr-banner {
+      width: 100%;
+      background: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 6px 14px;
+      text-align: center;
+    }
+    .dhikr-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dhikr-ornament { color: var(--accent-primary); font-size: 11px; opacity: 0.85; }
+    .dhikr-verse { font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+
+    /* Flat Architectural Top Header with Underline Tabs (NO Sidebar) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      background: color-mix(in srgb, var(--bg-canvas) 95%, transparent);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      min-height: 60px;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      padding: 10px 0;
+      flex-shrink: 0;
+    }
+    .altalla-logo-box {
+      width: 40px;
+      height: 28px;
+      border-radius: 7px;
+      background-color: var(--logo-plate);
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .altalla-logo-box svg { width: 100%; height: 100%; display: block; }
+
+    .tab-nav {
+      display: flex;
+      align-items: stretch;
+      gap: 20px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tab-nav::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 18px 2px 16px;
+      white-space: nowrap;
+      transition: color 0.18s ease, border-color 0.2s ease;
+    }
+    .tab-btn:hover { color: var(--text-main); }
+    .tab-btn.active {
+      color: var(--text-main);
+      border-bottom-color: var(--accent-primary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0;
+      flex-shrink: 0;
+    }
+    .btn-flat {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .btn-flat:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-primary);
+    }
+    .btn-flat.accent {
+      background: color-mix(in srgb, var(--accent-primary) 16%, var(--bg-card));
+      border-color: color-mix(in srgb, var(--accent-primary) 50%, transparent);
+    }
+    .btn-flat.active-seg {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--bg-canvas);
+    }
+    .dot-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-secondary);
+    }
+
+    /* Main Workspace Container */
+    .workspace {
+      flex: 1;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .hero-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .page-title {
+      font-size: clamp(22px, 2.8vw, 31px);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .page-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      max-width: 780px;
+    }
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Dual-Tier Matte Charcoal Grid */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .col-8 { grid-column: span 8; }
+    .col-7 { grid-column: span 7; }
+    .col-6 { grid-column: span 6; }
+    .col-5 { grid-column: span 5; }
+    .col-4 { grid-column: span 4; }
+    .col-3 { grid-column: span 3; }
+    .col-12 { grid-column: span 12; }
+
+    @media (max-width: 1023px) {
+      .col-8, .col-7, .col-6, .col-5, .col-4 { grid-column: span 12; }
+      .col-3 { grid-column: span 6; }
+    }
+    @media (max-width: 639px) {
+      .col-3 { grid-column: span 12; }
+      .workspace { padding: 18px 14px 30px; }
+      .topbar-inner { padding: 0 14px; }
+    }
+
+    .dm-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+      animation: cardFade calc(0.42s / var(--motion-speed)) var(--ease-out) both;
+    }
+    .dm-card:hover {
+      background: color-mix(in srgb, var(--bg-card-hover) 48%, var(--bg-card));
+      border-color: var(--border-strong);
+    }
+    .dm-card.static-card:hover {
+      background: var(--bg-card);
+    }
+    @keyframes cardFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .card-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .tag-pill {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent);
+      color: var(--accent-primary);
+      background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+      white-space: nowrap;
+    }
+    .tag-pill.alt {
+      border-color: color-mix(in srgb, var(--accent-secondary) 40%, transparent);
+      color: var(--accent-secondary);
+      background: color-mix(in srgb, var(--accent-secondary) 12%, transparent);
+    }
+    .tag-pill.neutral {
+      border-color: var(--border-strong);
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+    }
+
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: clamp(23px, 2.5vw, 30px);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+    .kpi-delta {
+      font-size: 12px;
+      color: var(--accent-primary);
+      font-weight: 500;
+    }
+    .kpi-delta.warn { color: var(--accent-secondary); }
+
+    /* Pure Inline SVG Charts */
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .chart-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--bg-canvas);
+      border: 1px solid var(--accent-primary);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      opacity: 0;
+      transform: translate(-50%, -118%);
+      transition: opacity 0.14s ease;
+      white-space: nowrap;
+      z-index: 6;
+    }
+    .chart-tooltip.show { opacity: 1; }
+
+    .svg-line-path {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 0;
+      animation: drawLine calc(1.05s / var(--motion-speed)) var(--ease-out) both;
+    }
+    @keyframes drawLine {
+      from { stroke-dashoffset: 1200; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Donut Layout */
+    .donut-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .donut-box {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      flex-shrink: 0;
+    }
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .donut-legend {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .legend-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-inline-end: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Clean Architectural Tables */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+    }
+    .dm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 580px;
+    }
+    .dm-table th {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 11px 14px;
+      text-align: start;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    .dm-table td {
+      padding: 11px 14px;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .dm-table tbody tr:last-child td { border-bottom: none; }
+    .dm-table tbody tr:hover td {
+      background: color-mix(in srgb, var(--bg-card-hover) 32%, transparent);
+    }
+    .dm-table tr.total-row td {
+      background: color-mix(in srgb, var(--accent-primary) 10%, var(--bg-canvas));
+      font-weight: 700;
+      border-top: 1px solid var(--border-strong);
+    }
+    .num-cell {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: end !important;
+      white-space: nowrap;
+    }
+    .num-pos { color: var(--accent-primary); font-weight: 600; }
+    .num-neg { color: var(--accent-secondary); font-weight: 600; }
+
+    /* Sub-Item Lists & Mini Feature Cards */
+    .body-copy {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .spec-list li {
+      position: relative;
+      padding-inline-start: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .spec-list li::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+    }
+    .spec-list.alt li::before { background: var(--accent-secondary); }
+    .spec-list strong { color: var(--text-main); font-weight: 600; }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .mini-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .mini-box:hover {
+      border-color: color-mix(in srgb, var(--accent-primary) 50%, transparent);
+      background: color-mix(in srgb, var(--bg-card-hover) 26%, var(--bg-canvas));
+    }
+    .mini-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+    .mini-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Roadmap Gantt Bars */
+    .roadmap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .road-row {
+      display: grid;
+      grid-template-columns: minmax(210px, 1.3fr) minmax(240px, 2fr);
+      gap: 14px;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+    }
+    @media (max-width: 767px) {
+      .road-row { grid-template-columns: 1fr; }
+    }
+    .gantt-track {
+      position: relative;
+      height: 24px;
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--text-main) 5%, transparent);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+      direction: ltr;
+    }
+    .gantt-bar {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      border-radius: 4px;
+      background: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--bg-canvas);
+      transition: width calc(0.5s / var(--motion-speed)) var(--ease-out);
+    }
+    .gantt-bar.alt { background: var(--accent-secondary); }
+
+    /* Equation / Formula Cards */
+    .formula-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .formula-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-primary);
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+    }
+
+    /* Filter / Scenario Bar */
+    .pill-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Master Footer */
+    .altalla-footer {
+      width: 100%;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      margin-top: auto;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .footer-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--border-strong);
+    }
+    .sig-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-primary);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .social-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .social-link {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .social-link.icon-only { width: 34px; padding: 0; }
+    .social-link.cta {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+    .social-link:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-primary);
+    }
+
+    /* Live Studio Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .studio-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      inset-inline-end: 0;
+      width: min(400px, 100vw);
+      background: var(--bg-card);
+      border-inline-start: 1px solid var(--border-strong);
+      padding: 22px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      transform: translateX(-105%);
+      transition: transform 0.28s var(--ease-out);
+    }
+    html[dir="ltr"] .studio-drawer { transform: translateX(105%); }
+    .studio-drawer.open { transform: translateX(0) !important; }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+    }
+    .control-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+    }
+    .control-label { font-size: 12.5px; font-weight: 600; color: var(--text-main); }
+    .control-hex { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+    .color-input { width: 38px; height: 28px; border: 1px solid var(--border-strong); border-radius: 6px; background: transparent; cursor: pointer; }
+    .range-input { width: 100%; accent-color: var(--accent-primary); }
+    .segmented-ctrl {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+    }
+    .seg-btn {
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .seg-btn.active { background: var(--accent-primary); color: var(--bg-canvas); }
+
+    .css-preview {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.55;
+      color: var(--text-main);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      direction: ltr;
+      text-align: left;
+      white-space: pre-wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      background: var(--bg-card);
+      border: 1px solid var(--accent-primary);
+      color: var(--text-main);
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.22s var(--ease-out);
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media print {
+      .topbar, .dhikr-banner, .studio-drawer, .drawer-backdrop, .toast, .head-actions { display: none !important; }
+      .tab-panel.hidden { display: grid !important; margin-bottom: 24px; }
+      body { background: #fff; color: #111; }
+      .dm-card { break-inside: avoid; border: 1px solid #ccc; background: #fff; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+
+  <!-- Pre-Paint Saved Tokens Loader -->
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem('altalla_dm_marsa_palette') || 'null');
+        if (saved) {
+          Object.keys(saved).forEach(function (k) {
+            document.documentElement.style.setProperty(k, saved[k]);
+          });
+        }
+        var kMode = localStorage.getItem('altalla_dm_marsa_kashida');
+        if (kMode === 'start' || kMode === 'justify') {
+          document.documentElement.setAttribute('data-kashida', kMode);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Top Dhikr Hairline Banner -->
+  <div class="dhikr-banner" role="region" aria-label="ذكر وتسبيح">
+    <div class="dhikr-inner">
+      <span class="dhikr-ornament">۞</span>
+      <span class="dhikr-verse">لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ</span>
+      <span class="dhikr-ornament">۞</span>
+    </div>
+  </div>
+
+  <!-- Flat Architectural Top Bar with Underline Tabs (NO Sidebar) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="https://ahmadaltalla.github.io/" class="brand-link" title="ALTALLA SE Portfolio">
+        <span class="altalla-logo-box">
+          <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ALTALLA SE Logo">
+            <rect width="120" height="84" rx="14" fill="var(--logo-plate)"/>
+            <path d="M31 27 L14 42 L31 57 L31 49.5 L22.5 42 L31 34.5 Z" fill="var(--accent-primary)"/>
+            <path d="M89 27 L106 42 L89 57 L89 49.5 L97.5 42 L89 34.5 Z" fill="var(--accent-primary)"/>
+            <path d="M60 11 L35 71 L43 71 L83 35.5 L83 28 L47 59.5 L60 27.5 L67 44 L73 39 Z" fill="var(--accent-secondary)"/>
+            <path d="M65 55 L70.5 64 C73.5 69.5 78 71 84.5 71 L88 71 L76.5 45 L71 49.5 L78.5 64.5 C76 64.5 74.5 63.2 73 60.5 L69.5 52 Z" fill="var(--accent-secondary)"/>
+          </svg>
+        </span>
+        <span class="font-mono" style="font-size:13px; font-weight:700;" dir="ltr">&lt;/ALTALLA SE&gt;</span>
+      </a>
+
+      <nav class="tab-nav" aria-label="أقسام دراسة الجدوى">
+        <button type="button" class="tab-btn active" data-tab="overview" data-i18n="tabOverview">الملخص والفجوة</button>
+        <button type="button" class="tab-btn" data-tab="scope" data-i18n="tabScope">النطاق والمعمارية</button>
+        <button type="button" class="tab-btn" data-tab="financials" data-i18n="tabFinancials">الجدوى المالية</button>
+        <button type="button" class="tab-btn" data-tab="operations" data-i18n="tabOperations">التشغيل والجدول</button>
+        <button type="button" class="tab-btn" data-tab="risks" data-i18n="tabRisks">المخاطر و SWOT</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="btn-replay" type="button" class="btn-flat" data-i18n="btnReplay">إعادة الحركة</button>
+        <button id="btn-open-studio" type="button" class="btn-flat accent"><span class="dot-swatch"></span><span data-i18n="btnStudio">الألوان</span></button>
+        <button id="btn-lang" type="button" class="btn-flat font-mono">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Case Study Header -->
+    <div class="page-head">
+      <div>
+        <div class="hero-meta-row">
+          <span class="tag-pill font-mono" dir="ltr">CASE STUDY • GO</span>
+          <span class="tag-pill alt font-mono" dir="ltr">Marsa Software OS</span>
+          <span class="tag-pill neutral" data-i18n="metaScope">ميناء تجاري متوسط الحجم • أفق 3 سنوات (USD)</span>
+        </div>
+        <h1 class="page-title" data-i18n="pageTitle">دراسة الجدوى الشاملة لنظام إدارة الميناء — Marsa Software</h1>
+        <p class="page-sub prose-ar" data-i18n="pageSub">تحليل فني واقتصادي وتشغيلي وقانوني متكامل لتحويل عمليات الموانئ من الإدخال اليدوي المجزأ إلى منصة مركزية موحدة ببنية الخدمات المصغرة والتنبؤ الاستباقي.</p>
+      </div>
+      <div class="head-actions">
+        <a href="https://ahmadaltalla.github.io/" class="btn-flat" data-i18n="btnBackPortfolio">← العودة للبورتفوليو</a>
+        <button id="btn-print" type="button" class="btn-flat accent" data-i18n="btnPrint">طباعة / PDF</button>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         TAB 1: EXECUTIVE SUMMARY & GAP ANALYSIS
+         ============================================================ -->
+    <section class="dash-grid tab-panel" data-panel="overview">
+      <!-- 4 Headline KPIs -->
+      <article class="dm-card col-3">
+        <span class="card-label" data-i18n="kpi1Lbl">الاستثمار التأسيسي (CAPEX)</span>
+        <div class="kpi-num" dir="ltr">$250,000</div>
+        <span class="kpi-delta" data-i18n="kpi1Sub">تشغيل سنوي $60K (OPEX)</span>
+      </article>
+      <article class="dm-card col-3">
+        <span class="card-label" data-i18n="kpi2Lbl">صافي القيمة الحالية (NPV)</span>
+        <div class="kpi-num" dir="ltr">+$581,630</div>
+        <span class="kpi-delta" data-i18n="kpi2Sub">معدل خصم 10% • BCR = 2.46</span>
+      </article>
+      <article class="dm-card col-3">
+        <span class="card-label" data-i18n="kpi3Lbl">العائد على الاستثمار (3Y ROI)</span>
+        <div class="kpi-num" dir="ltr">176.7%</div>
+        <span class="kpi-delta" data-i18n="kpi3Sub">صافي تدفق تراكمي $760K</span>
+      </article>
+      <article class="dm-card col-3">
+        <span class="card-label" data-i18n="kpi4Lbl">فترة الاسترداد (Payback)</span>
+        <div class="kpi-num" dir="ltr">10.3 mo</div>
+        <span class="kpi-delta warn" data-i18n="kpi4Sub">استرداد كامل خلال السنة الأولى</span>
+      </article>
+
+      <!-- Primary Tier: Cumulative Cash Flow Line Chart (8) + Benefits Bar Chart (4) -->
+      <article class="dm-card col-8">
+        <div class="card-head">
+          <div>
+            <div class="card-label" data-i18n="lineLbl">المسار المالي التراكمي (السنوات 0 – 3)</div>
+            <h2 class="card-title" data-i18n="lineTitle">منحنى التدفق النقدي التراكمي ونقطة التعادل</h2>
+          </div>
+          <span class="tag-pill font-mono" dir="ltr">Break-Even: 10.3m</span>
+        </div>
+        <div class="chart-wrap">
+          <div id="line-tooltip" class="chart-tooltip"></div>
+          <svg id="svg-line-chart" viewBox="0 0 640 225" aria-label="Cumulative Cash Flow SVG Chart"></svg>
+        </div>
+      </article>
+
+      <article class="dm-card col-4">
+        <div class="card-head">
+          <div>
+            <div class="card-label" data-i18n="barLbl">مصادر العوائد والوفورات (3 سنوات)</div>
+            <h2 class="card-title" data-i18n="barTitle">توزيع $1.19M وفورات</h2>
+          </div>
+          <span class="tag-pill alt font-mono" dir="ltr">USD (K)</span>
+        </div>
+        <div class="chart-wrap">
+          <div id="bar-tooltip" class="chart-tooltip"></div>
+          <svg id="svg-bar-chart" viewBox="0 0 280 225" aria-label="3-Year Benefits Breakdown Bar Chart"></svg>
+        </div>
+      </article>
+
+      <!-- Secondary Tier: Thin 5px Donut CAPEX (5) + Executive Verdict & Root Causes (7) -->
+      <article class="dm-card col-5">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="donutTitle">توزيع الاستثمار التأسيسي (CAPEX)</h2>
+          <span class="tag-pill font-mono" dir="ltr">$250K • 5px Ring</span>
+        </div>
+        <div class="donut-row">
+          <div class="donut-box">
+            <svg id="svg-donut-chart" viewBox="0 0 120 120" width="140" height="140" aria-label="CAPEX Allocation Donut"></svg>
+            <div class="donut-center">
+              <span class="font-mono" style="font-size:18px; font-weight:700; color:var(--text-main);" dir="ltr">$250K</span>
+              <span style="font-size:10.5px; color:var(--text-muted);" data-i18n="donutSub">التأسيس</span>
+            </div>
+          </div>
+          <div id="capex-legend" class="donut-legend"></div>
+        </div>
+      </article>
+
+      <article class="dm-card col-7">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="execTitle">الملخص التنفيذي وتشخيص الفجوة</h2>
+          <span class="tag-pill font-mono" dir="ltr">Decision: GO</span>
+        </div>
+        <p class="body-copy prose-ar" data-i18n="execBody">
+          يمثل نظام Marsa Software تحولاً رقمياً متكاملاً يستبدل الأنظمة المينائية التقليدية المجزأة بمنصة مركزية موحدة تربط حركة السفن والأرصفة والحاويات والشاحنات ببوابة الجمارك والرسوم ضمن قاعدة بيانات واحدة. يعالج النظام أربع مشكلات بنيوية حرجة: سلسلة الأخطاء والتكدس المتتالي الناتج عن الإدخال اليدوي، إهمال ظروف الحاويات المبردة والخطرة، الثغرات والتسرب الجمركي، وعجز البنية القديمة عن التوسع أو دمج المستشعرات الذكية.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="tag-pill font-mono" dir="ltr">Microservices</span>
+          <span class="tag-pill font-mono" dir="ltr">99.9% SLA</span>
+          <span class="tag-pill font-mono" dir="ltr">IoT Reefers &amp; Hazmat</span>
+          <span class="tag-pill alt font-mono" dir="ltr">6-Month Delivery</span>
+        </div>
+      </article>
+
+      <!-- Gap Analysis Matrix -->
+      <article class="dm-card static-card col-12">
+        <div class="card-head">
+          <div>
+            <div class="card-label" data-i18n="gapLbl">مقارنة الوضع الراهن بالمستهدف</div>
+            <h2 class="card-title" data-i18n="gapTitle">مصفوفة الفجوة التشغيلية (Current vs Marsa Software)</h2>
+          </div>
+          <span class="tag-pill neutral font-mono" dir="ltr">5 Core Axes</span>
+        </div>
+        <div class="table-scroll">
+          <table class="dm-table" id="tbl-gap"></table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         TAB 2: SOLUTION SCOPE & TECHNICAL ARCHITECTURE
+         ============================================================ -->
+    <section class="dash-grid tab-panel hidden" data-panel="scope">
+      <article class="dm-card static-card col-12">
+        <div class="card-head">
+          <div>
+            <div class="card-label" data-i18n="modLbl">نطاق المنصة المركزية الموحدة</div>
+            <h2 class="card-title" data-i18n="modTitle">الوحدات الوظيفية الأساسية (Core Functional Modules)</h2>
+          </div>
+          <span class="tag-pill font-mono" dir="ltr">Unified Port OS</span>
+        </div>
+        <div id="modules-grid" class="module-grid"></div>
+      </article>
+
+      <article class="dm-card col-6">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="archTitle">المعمارية التقنية وطبقات التكامل</h2>
+          <span class="tag-pill font-mono" dir="ltr">Microservices + IoT</span>
+        </div>
+        <ul id="arch-list" class="spec-list"></ul>
+      </article>
+
+      <article class="dm-card col-6">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="secTitle">الأمان، التوافرية، واستمرارية الأعمال</h2>
+          <span class="tag-pill alt font-mono" dir="ltr">99.9% HA • ISO 27001</span>
+        </div>
+        <ul id="sec-list" class="spec-list alt"></ul>
+      </article>
+
+      <article class="dm-card static-card col-12">
+        <div class="card-head">
+          <div>
+            <div class="card-label" data-i18n="depLbl">تقييم البنية التحتية وسيادة البيانات</div>
+            <h2 class="card-title" data-i18n="depTitle">مقارنة خيارات النشر (Cloud vs On-Premises vs Hybrid)</h2>
+          </div>
+          <span class="tag-pill font-mono" dir="ltr">Recommended: Hybrid</span>
+        </div>
+        <div class="table-scroll">
+          <table class="dm-table" id="tbl-deploy"></table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         TAB 3: ECONOMIC & FINANCIAL FEASIBILITY
+         ============================================================ -->
+    <section class="dash-grid tab-panel hidden" data-panel="financials">
+      <!-- Interactive Sensitivity Scenario Switcher -->
+      <article class="dm-card col-12">
+        <div class="card-head">
+          <div>
+            <div class="card-label" data-i18n="sensLbl">محاكي تحليل الحساسية التفاعلي</div>
+            <h2 class="card-title" data-i18n="sensTitle">اختبار متانة المشروع عبر السيناريوهات الثلاثة</h2>
+          </div>
+          <div class="pill-bar" id="scenario-pills">
+            <button type="button" class="btn-flat" data-scen="optimistic" data-i18n="scOpt">المتفائل (+15% عوائد)</button>
+            <button type="button" class="btn-flat active-seg" data-scen="base" data-i18n="scBase">الأساسي (المعتمد)</button>
+            <button type="button" class="btn-flat" data-scen="conservative" data-i18n="scCons">المتحفظ (+20% تكلفة / -20% عوائد)</button>
+          </div>
+        </div>
+        <div class="dash-grid" style="margin-top:4px;">
+          <div class="mini-box col-3">
+            <span class="card-label" data-i18n="skProfit">صافي الربح (3 سنوات)</span>
+            <div id="sc-profit" class="kpi-num" dir="ltr">$760,000</div>
+          </div>
+          <div class="mini-box col-3">
+            <span class="card-label" data-i18n="skNpv">صافي القيمة الحالية (NPV @ 10%)</span>
+            <div id="sc-npv" class="kpi-num" dir="ltr">$581,630</div>
+          </div>
+          <div class="mini-box col-3">
+            <span class="card-label" data-i18n="skRoi">العائد على الاستثمار (ROI)</span>
+            <div id="sc-roi" class="kpi-num" dir="ltr">176.7%</div>
+          </div>
+          <div class="mini-box col-3">
+            <span class="card-label" data-i18n="skPayback">فترة الاسترداد (Payback)</span>
+            <div id="sc-payback" class="kpi-num" dir="ltr">10.3 mo</div>
+          </div>
+        </div>
+        <div class="chart-wrap" style="margin-top:6px;">
+          <div id="scen-tooltip" class="chart-tooltip"></div>
+          <svg id="svg-scen-chart" viewBox="0 0 820 190" aria-label="Scenario Net Cash Flow Chart"></svg>
+        </div>
+      </article>
+
+      <!-- CAPEX & OPEX Tables -->
+      <article class="dm-card static-card col-7">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="capexTblTitle">تفصيل التكاليف التأسيسية (CAPEX — السنة 0)</h2>
+          <span class="tag-pill font-mono" dir="ltr">$250,000</span>
+        </div>
+        <div class="table-scroll">
+          <table class="dm-table" id="tbl-capex" style="min-width:460px;"></table>
+        </div>
+      </article>
+
+      <article class="dm-card static-card col-5">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="opexTblTitle">التكاليف التشغيلية السنوية (OPEX)</h2>
+          <span class="tag-pill alt font-mono" dir="ltr">$60,000 / yr</span>
+        </div>
+        <div class="table-scroll">
+          <table class="dm-table" id="tbl-opex" style="min-width:340px;"></table>
+        </div>
+      </article>
+
+      <!-- Benefits Breakdown Table -->
+      <article class="dm-card static-card col-12">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="benTblTitle">تقدير العوائد والوفورات السنوية (Years 1 – 3)</h2>
+          <span class="tag-pill font-mono" dir="ltr">Total: $1,190,000</span>
+        </div>
+        <div class="table-scroll">
+          <table class="dm-table" id="tbl-benefits"></table>
+        </div>
+      </article>
+
+      <!-- Cash Flow & DCF Table -->
+      <article class="dm-card static-card col-12">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="cfTblTitle">جدول التدفقات النقدية والقيمة الحالية (Cash Flow &amp; DCF @ 10%)</h2>
+          <span class="tag-pill font-mono" dir="ltr">Discount Rate: 10%</span>
+        </div>
+        <div class="table-scroll">
+          <table class="dm-table" id="tbl-cashflow"></table>
+        </div>
+      </article>
+
+      <!-- Profitability Ratios Formulas -->
+      <article class="dm-card col-12">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="eqTitle">معادلات مؤشرات الربحية المعتمدة</h2>
+          <span class="tag-pill neutral font-mono" dir="ltr">Verified Math</span>
+        </div>
+        <div class="module-grid">
+          <div class="formula-box">
+            <span class="card-label" data-i18n="eqNpv">صافي القيمة الحالية (NPV)</span>
+            <div class="formula-code">(263,636 + 297,521 + 270,473) - 250,000 = $581,630</div>
+          </div>
+          <div class="formula-box">
+            <span class="card-label" data-i18n="eqRoi">العائد التراكمي (3-Year ROI)</span>
+            <div class="formula-code">(760,000 / 430,000) × 100 = 176.7%</div>
+          </div>
+          <div class="formula-box">
+            <span class="card-label" data-i18n="eqPayback">فترة الاسترداد (Payback)</span>
+            <div class="formula-code">(250,000 / 290,000) × 12 = 10.34 months</div>
+          </div>
+          <div class="formula-box">
+            <span class="card-label" data-i18n="eqBcr">نسبة المنافع للتكاليف (BCR)</span>
+            <div class="formula-code">PV(980,841) / PV(399,211) = 2.46</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         TAB 4: OPERATIONAL, LEGAL & 6-MONTH ROADMAP
+         ============================================================ -->
+    <section class="dash-grid tab-panel hidden" data-panel="operations">
+      <article class="dm-card col-6">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="opsTitle">الجدوى التشغيلية وإدارة التغيير</h2>
+          <span class="tag-pill font-mono" dir="ltr">Parallel Run</span>
+        </div>
+        <ul id="ops-list" class="spec-list"></ul>
+      </article>
+
+      <article class="dm-card col-6">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="legTitle">الجدوى القانونية والامتثال التنظيمي</h2>
+          <span class="tag-pill alt font-mono" dir="ltr">IMO / IMDG • Customs</span>
+        </div>
+        <ul id="leg-list" class="spec-list alt"></ul>
+      </article>
+
+      <!-- 6-Month Visual Gantt Roadmap -->
+      <article class="dm-card static-card col-12">
+        <div class="card-head">
+          <div>
+            <div class="card-label" data-i18n="roadLbl">الجدوى الزمنية — منهجية Agile / Iterative</div>
+            <h2 class="card-title" data-i18n="roadTitle">خارطة طريق التنفيذ (6 أشهر / 24 أسبوعاً)</h2>
+          </div>
+          <span class="tag-pill font-mono" dir="ltr">W1 → W24 Go-Live</span>
+        </div>
+        <div id="roadmap-list" class="roadmap-list"></div>
+      </article>
+
+      <!-- Team Structure Table -->
+      <article class="dm-card static-card col-12">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="teamTitle">هيكل فريق التنفيذ المقترح (6–8 مختصين)</h2>
+          <span class="tag-pill neutral font-mono" dir="ltr">Cross-Functional</span>
+        </div>
+        <div class="table-scroll">
+          <table class="dm-table" id="tbl-team"></table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         TAB 5: RISK MATRIX, SWOT & FINAL VERDICT
+         ============================================================ -->
+    <section class="dash-grid tab-panel hidden" data-panel="risks">
+      <!-- Risk Matrix with Interactive Severity Filter -->
+      <article class="dm-card static-card col-12">
+        <div class="card-head">
+          <div>
+            <div class="card-label" data-i18n="riskLbl">تقييم المخاطر وخطط التخفيف والاستجابة</div>
+            <h2 class="card-title" data-i18n="riskTitle">مصفوفة المخاطر (Risk Matrix)</h2>
+          </div>
+          <div class="pill-bar" id="risk-filters">
+            <button type="button" class="btn-flat active-seg" data-rfilter="all" data-i18n="rfAll">الكل (5)</button>
+            <button type="button" class="btn-flat" data-rfilter="critical" data-i18n="rfCrit">حرج</button>
+            <button type="button" class="btn-flat" data-rfilter="high" data-i18n="rfHigh">مرتفع</button>
+            <button type="button" class="btn-flat" data-rfilter="medium" data-i18n="rfMed">متوسط</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="dm-table" id="tbl-risks"></table>
+        </div>
+      </article>
+
+      <!-- SWOT 4-Quadrant Grid -->
+      <article class="dm-card col-6">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="swotS">نقاط القوة (Strengths)</h2>
+          <span class="tag-pill font-mono" dir="ltr">Internal +</span>
+        </div>
+        <ul id="swot-s-list" class="spec-list"></ul>
+      </article>
+      <article class="dm-card col-6">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="swotW">نقاط الضعف (Weaknesses)</h2>
+          <span class="tag-pill alt font-mono" dir="ltr">Internal -</span>
+        </div>
+        <ul id="swot-w-list" class="spec-list alt"></ul>
+      </article>
+      <article class="dm-card col-6">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="swotO">الفرص (Opportunities)</h2>
+          <span class="tag-pill font-mono" dir="ltr">External +</span>
+        </div>
+        <ul id="swot-o-list" class="spec-list"></ul>
+      </article>
+      <article class="dm-card col-6">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="swotT">التهديدات (Threats)</h2>
+          <span class="tag-pill alt font-mono" dir="ltr">External -</span>
+        </div>
+        <ul id="swot-t-list" class="spec-list alt"></ul>
+      </article>
+
+      <!-- Final Verdict & Next 30 Days -->
+      <article class="dm-card static-card col-7">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="verdTitle">خلاصة تقييم الجدوى الكلية</h2>
+          <span class="tag-pill font-mono" dir="ltr">5 / 5 Feasible</span>
+        </div>
+        <div class="table-scroll">
+          <table class="dm-table" id="tbl-verdict" style="min-width:440px;"></table>
+        </div>
+      </article>
+
+      <article class="dm-card col-5">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="nextTitle">الخطوات التنفيذية (Next 30 Days)</h2>
+          <span class="tag-pill alt font-mono" dir="ltr">Action Plan</span>
+        </div>
+        <ul id="next-list" class="spec-list"></ul>
+      </article>
+    </section>
+  </main>
+
+  <!-- Master Footer -->
+  <footer class="altalla-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="altalla-logo-box" style="width:46px; height:32px;">
+          <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="84" rx="14" fill="var(--logo-plate)"/>
+            <path d="M31 27 L14 42 L31 57 L31 49.5 L22.5 42 L31 34.5 Z" fill="var(--accent-primary)"/>
+            <path d="M89 27 L106 42 L89 57 L89 49.5 L97.5 42 L89 34.5 Z" fill="var(--accent-primary)"/>
+            <path d="M60 11 L35 71 L43 71 L83 35.5 L83 28 L47 59.5 L60 27.5 L67 44 L73 39 Z" fill="var(--accent-secondary)"/>
+            <path d="M65 55 L70.5 64 C73.5 69.5 78 71 84.5 71 L88 71 L76.5 45 L71 49.5 L78.5 64.5 C76 64.5 74.5 63.2 73 60.5 L69.5 52 Z" fill="var(--accent-secondary)"/>
+          </svg>
+        </span>
+        <div>
+          <div style="font-size:13.5px; font-weight:700; color:var(--text-main);">أحمد التلا</div>
+          <div style="font-size:11px; color:var(--text-muted);">هندسة البرمجيات</div>
+        </div>
+        <div class="footer-divider"></div>
+        <div dir="ltr">
+          <div class="ltr-caps" style="font-size:12.5px; font-weight:700; color:var(--text-main);">AHMAD ALTALLA</div>
+          <div class="ltr-caps" style="font-size:9.5px; color:var(--text-muted);">SOFTWARE ENGINEER</div>
+        </div>
+      </div>
+
+      <div style="text-align:center;">
+        <span class="sig-badge font-mono" dir="ltr">&lt;/ALTALLA SE&gt;</span>
+        <div id="footer-credit" style="font-size:11px; color:var(--text-muted); margin-top:4px;">تم التصميم والتطوير بواسطة المهندس أحمد التلا</div>
+      </div>
+
+      <div id="footer-social-links" class="social-row"></div>
+    </div>
+  </footer>
+
+  <!-- Live Color, Motion & Kashida Studio Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="studio-drawer" class="studio-drawer" aria-label="لوحة ضبط الألوان والحركة والكشيدة">
+    <div class="drawer-head">
+      <div>
+        <span class="tag-pill font-mono" dir="ltr">Live Studio</span>
+        <h2 class="card-title" style="margin-top:6px;" data-i18n="stTitle">ضبط الألوان والحركة</h2>
+      </div>
+      <button id="btn-close-studio" type="button" class="btn-flat" aria-label="إغلاق">✕</button>
+    </div>
+
+    <div class="control-row"><div><div class="control-label" data-i18n="cCanvas">خلفية الصفحة</div><div class="control-hex" id="hex-bg-canvas">#0B0B0D</div></div><input class="color-input" type="color" data-var="--bg-canvas" value="#0B0B0D" /></div>
+    <div class="control-row"><div><div class="control-label" data-i18n="cCard">سطح البطاقة</div><div class="control-hex" id="hex-bg-card">#141417</div></div><input class="color-input" type="color" data-var="--bg-card" value="#141417" /></div>
+    <div class="control-row"><div><div class="control-label" data-i18n="cHover">سطح التحويم</div><div class="control-hex" id="hex-bg-card-hover">#303841</div></div><input class="color-input" type="color" data-var="--bg-card-hover" value="#303841" /></div>
+    <div class="control-row"><div><div class="control-label" data-i18n="cPrimary">التمييز الأساسي</div><div class="control-hex" id="hex-accent-primary">#76ABAE</div></div><input class="color-input" type="color" data-var="--accent-primary" value="#76ABAE" /></div>
+    <div class="control-row"><div><div class="control-label" data-i18n="cSecondary">التمييز الثانوي</div><div class="control-hex" id="hex-accent-secondary">#FF5722</div></div><input class="color-input" type="color" data-var="--accent-secondary" value="#FF5722" /></div>
+    <div class="control-row"><div><div class="control-label" data-i18n="cText">النص الأساسي</div><div class="control-hex" id="hex-text-main">#ECECEF</div></div><input class="color-input" type="color" data-var="--text-main" value="#ECECEF" /></div>
+
+    <div class="control-stack">
+      <div style="display:flex; justify-content:space-between;"><span class="control-label" data-i18n="lblSpeed">سرعة الحركة</span><span id="val-speed" class="control-hex">1.0×</span></div>
+      <input id="inp-speed" class="range-input" type="range" min="0.4" max="2.5" step="0.1" value="1.0" />
+    </div>
+
+    <div class="control-stack">
+      <span class="control-label" data-i18n="lblKash">كشيدة النص العربية</span>
+      <div class="segmented-ctrl">
+        <button type="button" class="seg-btn active" data-kmode="justify" data-i18n="kmJust">كشيدة متزنة</button>
+        <button type="button" class="seg-btn" data-kmode="start" data-i18n="kmStart">محاذاة طبيعية</button>
+      </div>
+    </div>
+
+    <pre id="studio-css-preview" class="css-preview"></pre>
+
+    <div style="display:flex; gap:8px; margin-top:auto;">
+      <button id="btn-copy-vars" type="button" class="btn-flat accent" style="flex:1; justify-content:center;" data-i18n="btnCopy">نسخ :root</button>
+      <button id="btn-reset-vars" type="button" class="btn-flat" data-i18n="btnReset">إعادة</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DEFAULTS = {
+      '--bg-canvas': '#0B0B0D',
+      '--bg-card': '#141417',
+      '--bg-card-hover': '#303841',
+      '--accent-primary': '#76ABAE',
+      '--accent-secondary': '#FF5722',
+      '--text-main': '#ECECEF',
+      '--motion-speed': '1.0'
+    };
+
+    const SOCIAL_LINKS = [
+      { labelAr: 'البورتفوليو', labelEn: 'Portfolio', title: 'Portfolio', url: 'https://ahmadaltalla.github.io/', cta: true, icon: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>` },
+      { title: 'GitHub', url: 'https://github.com/AhmadAlTalla', icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 015.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>` },
+      { title: 'LinkedIn', url: 'https://www.linkedin.com/in/ahmadaltalla', icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>` },
+      { title: 'WhatsApp', url: 'https://wa.me/963950089574', icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.126.556 4.124 1.529 5.855l-1.529 5.582 5.714-1.499c1.693.922 3.633 1.448 5.698 1.448 6.627 0 12-5.373 12-12s-5.373-12-12.412-11.386z"/></svg>` },
+      { title: 'Instagram', url: 'https://instagram.com/1a.talla', icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>` },
+      { title: 'Gmail', url: 'mailto:ahtalahlo7@gmail.com', icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>` }
+    ];
+
+    /* ============================================================
+       VERIFIED MARSA SOFTWARE FEASIBILITY DATA
+       ============================================================ */
+    const CUMULATIVE_CF = [
+      { lblAr: 'السنة 0', lblEn: 'Year 0', net: -250, cum: -250, pv: -250 },
+      { lblAr: 'السنة 1', lblEn: 'Year 1', net: 290, cum: 40, pv: 263.6 },
+      { lblAr: 'السنة 2', lblEn: 'Year 2', net: 360, cum: 400, pv: 297.5 },
+      { lblAr: 'السنة 3', lblEn: 'Year 3', net: 360, cum: 760, pv: 270.5 }
+    ];
+
+    const BENEFITS_BAR = [
+      { code: 'Customs', lblAr: 'إيقاف الهدر الجمركي', lblEn: 'Customs Integrity', val: 544, highlight: true },
+      { code: 'Demurrage', lblAr: 'تقليل غرامات التأخير', lblEn: 'Lower Demurrage', val: 374, highlight: false },
+      { code: 'Reefers', lblAr: 'حماية الحاويات الخاصة', lblEn: 'Special Containers', val: 170, highlight: false },
+      { code: 'Staff', lblAr: 'رفع كفاءة الموظفين', lblEn: 'Staff Productivity', val: 102, highlight: false }
+    ];
+
+    const CAPEX_DATA = [
+      { ar: 'تطوير البرمجيات والخدمات المصغرة', en: 'Software & Microservices Dev', cost: 130000, pct: 52.0, noteAr: 'تحليل النظم، الواجهات، الخدمات الخلفية، محرك التنبؤ، QA', noteEn: 'Systems analysis, UI/UX, microservices, predictive engine, QA', color: 'var(--accent-primary)' },
+      { ar: 'البنية التحتية والأمن السيبراني', en: 'Infrastructure & Cybersecurity', cost: 45000, pct: 18.0, noteAr: 'تهيئة البيئة الهجينة، جدران الحماية، التشفير، النسخ الاحتياطي', noteEn: 'Hybrid cloud/on-prem setup, firewalls, encryption, backups', color: 'var(--accent-secondary)' },
+      { ar: 'تكامل واجهات API ومستشعرات IoT', en: 'API & IoT Sensors Integration', cost: 40000, pct: 16.0, noteAr: 'ربط الجمارك والجهات الحكومية ومستشعرات الحاويات المبردة', noteEn: 'Customs/gov API adapters and reefer/hazmat IoT telemetry', color: 'color-mix(in srgb, var(--accent-primary) 55%, var(--text-main))' },
+      { ar: 'ترحيل البيانات والتدريب وإدارة التغيير', en: 'Data Migration & Training', cost: 20000, pct: 8.0, noteAr: 'تنظيف السجلات القديمة، إعداد الأدلة، وتدريب طواقم الميناء', noteEn: 'Legacy cleansing, manuals, and role-based port staff training', color: 'color-mix(in srgb, var(--text-main) 45%, var(--bg-canvas))' },
+      { ar: 'احتياطي مخاطر وطوارئ (Contingency)', en: 'Contingency Reserve', cost: 15000, pct: 6.0, noteAr: 'تغطية أي متطلبات ربط غير متوقعة أثناء التنفيذ', noteEn: 'Buffer for unexpected integration or compliance needs', color: 'var(--bg-card-hover)' }
+    ];
+
+    const OPEX_DATA = [
+      { ar: 'الاستضافة السحابية والبنية والنسخ الاحتياطي', en: 'Cloud/Hybrid Hosting & Backups', cost: 24000, pct: 40.0 },
+      { ar: 'الدعم الفني المستمر والتحديثات والأمن', en: 'Continuous Support, Updates & Security', cost: 26000, pct: 43.3 },
+      { ar: 'تراخيص البرمجيات وصيانة بوابات API/IoT', en: 'Licenses & API/IoT Maintenance', cost: 10000, pct: 16.7 }
+    ];
+
+    const BENEFITS_TABLE = [
+      { ar: 'إيقاف الهدر والتسرب الجمركي وتحصيل الرسوم بدقة', en: 'Stopping customs leakage & accurate tariff billing', y1: 160000, y2: 192000, y3: 192000, tot: 544000 },
+      { ar: 'تقليل غرامات التأخير وتكدس السفن والشاحنات', en: 'Reducing vessel/truck demurrage & congestion', y1: 110000, y2: 132000, y3: 132000, tot: 374000 },
+      { ar: 'خفض تلف وخسائر الحاويات الخاصة (المبردة والخطرة)', en: 'Reducing special container spoilage & incidents', y1: 50000, y2: 60000, y3: 60000, tot: 170000 },
+      { ar: 'رفع إنتاجية الموظفين وخفض أخطاء الإدخال اليدوي', en: 'Staff efficiency & manual entry error reduction', y1: 30000, y2: 36000, y3: 36000, tot: 102000 }
+    ];
+
+    const SCENARIOS = {
+      optimistic: {
+        profit: '$938,500', npv: '$728,757', roi: '218.3%', paybackAr: '8.8 أشهر', paybackEn: '8.8 mo',
+        netSeries: [-250, 342.5, 423, 423],
+        cumSeries: [-250, 92.5, 515.5, 938.5]
+      },
+      base: {
+        profit: '$760,000', npv: '$581,630', roi: '176.7%', paybackAr: '10.3 أشهر', paybackEn: '10.3 mo',
+        netSeries: [-250, 290, 360, 360],
+        cumSeries: [-250, 40, 400, 760]
+      },
+      conservative: {
+        profit: '$472,000', npv: '$335,462', roi: '98.3%', paybackAr: '15.5 شهراً', paybackEn: '15.5 mo',
+        netSeries: [-300, 220, 276, 276],
+        cumSeries: [-300, -80, 196, 472]
+      }
+    };
+
+    const GAP_ROWS = [
+      { axisAr: 'آلية معالجة الأخطاء', axisEn: 'Error Handling', curAr: 'تسجيل سلبي للأخطاء بعد وقوعها', curEn: 'Reactive logging after incidents occur', tgtAr: 'تنبؤ استباقي وتنبيهات فورية قبل التكدس', tgtEn: 'Proactive prediction & real-time alerts before congestion', impAr: 'خفض أوقات انتظار السفن والشاحنات', impEn: 'Lower vessel & truck turnaround time' },
+      { axisAr: 'إدارة الحاويات الخاصة', axisEn: 'Special Containers', curAr: 'متابعة يدوية محدودة دون تنبيهات', curEn: 'Manual tracking with no thermal alerts', tgtAr: 'تتبع لحظي عبر مستشعرات IoT وتصنيف ذكي', tgtEn: 'Live IoT telemetry for Reefers & Hazmat units', impAr: 'تقليل تلف البضائع المبردة وحوادث المواد الخطرة', impEn: 'Prevents spoilage & hazmat liability' },
+      { axisAr: 'التكامل الجمركي والمالي', axisEn: 'Customs & Billing', curAr: 'أنظمة منفصلة وتقديرات متباينة', curEn: 'Disconnected systems & inconsistent fees', tgtAr: 'منصة موحدة تربط التفريغ بالرسوم والجمارك', tgtEn: 'Unified gateway linking cargo flow to exact tariffs', impAr: 'إغلاق ثغرات الهدر الجمركي وتحقيق العدالة', impEn: 'Stops revenue leakage & ensures fairness' },
+      { axisAr: 'البنية والتوسع المستقبلي', axisEn: 'Scalability', curAr: 'معمارية جامدة يصعب تطويرها', curEn: 'Fragile legacy monolith resistant to change', tgtAr: 'خدمات مصغرة (Microservices) وواجهات API', tgtEn: 'Microservices architecture with open APIs', impAr: 'استيعاب النمو والأجهزة الذكية دون توقف', impEn: 'Seamless growth & IoT expansion with zero downtime' },
+      { axisAr: 'دعم اتخاذ القرار', axisEn: 'Decision Support', curAr: 'تقارير دورية متأخرة ومجزأة', curEn: 'Delayed, fragmented manual reports', tgtAr: 'لوحات تحكم وتقارير أداء لحظية (KPIs)', tgtEn: 'Real-time BI dashboards & operational KPIs', impAr: 'تسريع القرارات التشغيلية والإدارية', impEn: 'Faster executive & yard orchestration' }
+    ];
+
+    const MODULES_DATA = [
+      { idx: '01', arTitle: 'إدارة السفن والأرصفة', enTitle: 'Vessel & Berth Management', arDesc: 'جدولة ذكية لتوزيع الأرصفة حسب غاطس السفينة وحجم الحمولة ومعدات المناولة لتقليل زمن الانتظار.', enDesc: 'Smart berth allocation by vessel draft, cargo volume, and crane availability to slash waiting times.' },
+      { idx: '02', arTitle: 'التتبع الذكي للساحة والحاويات', enTitle: 'Smart Yard & Container Tracking', arDesc: 'خريطة رقمية لحظية للساحة مع ملفات متخصصة للحاويات المبردة والخطرة وتنبيهات حرارة ورطوبة آلية.', enDesc: 'Live digital yard map with dedicated Reefer and Hazmat profiles linked to automated IoT telemetry alerts.' },
+      { idx: '03', arTitle: 'بوابة الجمارك والفوترة الموحدة', enTitle: 'Unified Customs & Billing Gateway', arDesc: 'ربط آلي بين حركة التفريغ واحتساب الرسوم الجمركية والمينائية وفق تعرفة موحدة شفافة تمنع التسرب.', enDesc: 'Automated link between discharge operations and transparent, tamper-proof customs and port fee billing.' },
+      { idx: '04', arTitle: 'محرك التنبؤ الاستباقي', enTitle: 'Proactive Predictive Engine', arDesc: 'تحليل تدفق الشاحنات والرافعات للتنبؤ بنقاط الاختناق قبل وقوعها واقتراح مسارات بديلة فورية.', enDesc: 'Analyzes truck and crane flows to detect bottlenecks ahead of time and recommend instant rerouting.' },
+      { idx: '05', arTitle: 'لوحة مؤشرات الأداء الفورية', enTitle: 'Real-Time BI & KPI Dashboard', arDesc: 'تقارير تفاعلية حية لمتوسط زمن مكوث الحاوية (Dwell Time)، إنتاجية الأرصفة، والإيرادات المحصّلة.', enDesc: 'Executive live dashboards tracking container dwell time, berth throughput, and collected revenues.' }
+    ];
+
+    const DEPLOY_ROWS = [
+      { mAr: 'التكلفة التأسيسية للعتاد', mEn: 'Initial Hardware Cost', cAr: 'منخفضة جداً', cEn: 'Very Low', oAr: 'مرتفعة (خوادم وتبريد وطاقة)', oEn: 'High (servers, cooling, UPS)', hAr: 'متوازنة ومثالية', hEn: 'Balanced & Optimal' },
+      { mAr: 'سيادة البيانات الجمركية', mEn: 'Customs Data Sovereignty', cAr: 'تعتمد على موقع مركز البيانات', cEn: 'Depends on cloud region', oAr: 'كاملة داخل الميناء', oEn: 'Full inside port perimeter', hAr: 'كاملة للبيانات السيادية محلياً', hEn: 'Full local control for sensitive data' },
+      { mAr: 'الاستمرارية عند انقطاع الإنترنت', mEn: 'Offline Resilience', cAr: 'تتأثر ما لم توجد خطوط بديلة', cEn: 'Needs redundant ISP links', oAr: 'مستمرة محلياً بالكامل', oEn: 'Continuous locally', hAr: 'مستمرة للعمليات الحرجة مع مزامنة', hEn: 'Continuous core ops with cloud sync' },
+      { mAr: 'سهولة التوسع والتحديث', mEn: 'Elasticity & Upgrades', cAr: 'فورية ومرنة جداً', cEn: 'Instant & highly elastic', oAr: 'تتطلب شراء وترقية عتاد', oEn: 'Requires hardware procurement', hAr: 'مرنة للواجهات والتقارير والتحليلات', hEn: 'Elastic for analytics & external APIs' }
+    ];
+
+    const ROADMAP_DATA = [
+      { phaseAr: '1. التحليل والتصميم المعماري', phaseEn: '1. Analysis & Architecture', timeAr: 'الشهر 1 (أسابيع 1–4)', timeEn: 'Month 1 (W1–W4)', descAr: 'توثيق SRS، تصميم قواعد البيانات وUI/UX ومخطط Microservices — اعتماد النطاق.', descEn: 'SRS specs, DB schema, UI/UX wireframes, Microservices blueprint — Scope sign-off.', startPct: 0, widthPct: 16.7, alt: false },
+      { phaseAr: '2. تطوير النواة والوحدات الأساسية', phaseEn: '2. Core & Yard Modules', timeAr: 'الشهران 2 و3 (أسابيع 5–12)', timeEn: 'Months 2–3 (W5–W12)', descAr: 'خدمات السفن والأرصفة، خريطة الساحة، RBAC، وقاعدة البيانات الموحدة — نسخة Alpha.', descEn: 'Vessel/berth services, live yard map, RBAC, unified DB — Internal Alpha build.', startPct: 16.7, widthPct: 33.3, alt: false },
+      { phaseAr: '3. بوابة الجمارك والتنبؤ وIoT', phaseEn: '3. Customs, Predictive & IoT', timeAr: 'الشهر 4 (أسابيع 13–16)', timeEn: 'Month 4 (W13–W16)', descAr: 'وحدة الجمارك والفوترة، التنبيهات الاستباقية، APIs الحكومية ومستشعرات الحاويات.', descEn: 'Customs billing gateway, predictive alerts, gov APIs, and Reefer/Hazmat IoT telemetry.', startPct: 50.0, widthPct: 16.7, alt: true },
+      { phaseAr: '4. الاختبار الشامل والأمن والترحيل', phaseEn: '4. QA, Security & Migration', timeAr: 'الشهر 5 (أسابيع 17–20)', timeEn: 'Month 5 (W17–W20)', descAr: 'اختبار الضغط والاختراق الأمني، تنظيف وترحيل البيانات التاريخية، واجتياز UAT.', descEn: 'Load & penetration testing, legacy data cleansing/migration, zero-critical UAT pass.', startPct: 66.7, widthPct: 16.7, alt: false },
+      { phaseAr: '5. التدريب والتشغيل الموازي والإطلاق', phaseEn: '5. Training, Parallel Run & Go-Live', timeAr: 'الشهر 6 (أسابيع 21–24)', timeEn: 'Month 6 (W21–W24)', descAr: 'تدريب طواقم الميناء، تشغيل موازٍ مع النظام القديم، ثم التحول الكامل وتفعيل SLA.', descEn: 'Role-based staff training, parallel run with legacy system, full Go-Live & SLA start.', startPct: 83.3, widthPct: 16.7, alt: true }
+    ];
+
+    const TEAM_DATA = [
+      { roleAr: 'مدير المشروع (Project Manager)', roleEn: 'Project Manager', cnt: '1', respAr: 'قيادة الجدول الزمني، الميزانية، المخاطر، والتنسيق مع إدارة الميناء والجمارك', respEn: 'Owns schedule, budget, risk register, and port/customs stakeholder alignment' },
+      { roleAr: 'محلل نظم ومصمم تجربة مستخدم (BA & UI/UX)', roleEn: 'Business Analyst & UI/UX', cnt: '1', respAr: 'مطابقة تدفقات الميناء الفعلية، تصميم الواجهات السهلة، وإعداد مواد التدريب', respEn: 'Maps real port workflows, designs bilingual ergonomic UIs, prepares training kits' },
+      { roleAr: 'مهندس معمارية ومطورون خلفيون (Backend)', roleEn: 'Architect & Backend (Microservices)', cnt: '2–3', respAr: 'بناء الخدمات المصغرة، محرك التنبؤ، وبوابات التكامل (API & IoT)', respEn: 'Builds microservices, predictive congestion engine, and API/IoT gateways' },
+      { roleAr: 'مطور واجهات أمامية (Frontend)', roleEn: 'Frontend Developer', cnt: '1–2', respAr: 'بناء لوحات التحكم الحية، خريطة الساحة التفاعلية، والتقارير الفورية', respEn: 'Builds live control dashboards, interactive container yard map, and BI reports' },
+      { roleAr: 'مهندس سحابة وأمن وبيانات (DevOps & DB)', roleEn: 'DevOps, Security & DB Engineer', cnt: '1', respAr: 'تجهيز الاستضافة الهجينة، الأمان، النسخ الاحتياطي، وضمان توافرية 99.9%', respEn: 'Manages hybrid deployment, encryption, backups, and 99.9% HA uptime' },
+      { roleAr: 'مهندس ضمان جودة (QA Engineer)', roleEn: 'QA & Automation Engineer', cnt: '1', respAr: 'أتمتة الاختبارات، اختبارات الضغط والأمان، والتحقق من دقة الحسابات الجمركية', respEn: 'Test automation, load/security validation, and customs billing precision checks' }
+    ];
+
+    const RISKS_DATA = [
+      { level: 'critical', lvlAr: 'حرج', lvlEn: 'Critical', catAr: 'قانوني / تقني', catEn: 'Legal / Tech', probAr: 'عالية', probEn: 'High', impAr: 'مرتفع', impEn: 'High', riskAr: 'تأخر الموافقات أو التوافق التقني للربط مع أنظمة الجمارك الحكومية', riskEn: 'Delays in approvals or API specs for government customs integration', mitAr: 'بدء التنسيق الجمركي في الأسبوع الأول، وتصميم محولات ربط مرنة (Adapters) مع دعم استيراد/تصدير آمن مؤقت.', mitEn: 'Start customs coordination in Week 1; build decoupled API adapters with secure batch fallback.' },
+      { level: 'high', lvlAr: 'مرتفع', lvlEn: 'High', catAr: 'تشغيلي', catEn: 'Operational', probAr: 'متوسطة', probEn: 'Medium', impAr: 'مرتفع', impEn: 'High', riskAr: 'مقاومة الموظفين للنظام الجديد وتفضيل الإجراءات اليدوية المعتادة', riskEn: 'Staff resistance to digital workflows and preference for manual habits', mitAr: 'إشراك القيادات الميدانية مبكراً، تقديم تدريب عملي مبسط، وتطبيق التشغيل الموازي مع حوافز للتبني.', mitEn: 'Involve field supervisors early, run practical role-based training, and execute a safe Parallel Run.' },
+      { level: 'high', lvlAr: 'مرتفع', lvlEn: 'High', catAr: 'تقني', catEn: 'Technical', probAr: 'عالية', probEn: 'High', impAr: 'متوسط', impEn: 'Medium', riskAr: 'تلف أو عدم اتساق البيانات التاريخية عند الترحيل من النظام القديم', riskEn: 'Corrupted or inconsistent legacy records during data migration', mitAr: 'تخصيص مرحلة تنظيف وتدقيق آلي للبيانات قبل الترحيل، والبدء بسجلات معتمدة للحاويات النشطة.', mitEn: 'Run automated cleansing & reconciliation before cutover; migrate verified active container stock first.' },
+      { level: 'high', lvlAr: 'مرتفع', lvlEn: 'High', catAr: 'تقني / أمني', catEn: 'Tech / Security', probAr: 'منخفضة', probEn: 'Low', impAr: 'حرج', impEn: 'Critical', riskAr: 'انقطاع الاتصال بالإنترنت أو تعطل الخوادم أثناء ذروة التفريغ', riskEn: 'Internet outage or server downtime during peak vessel unloading', mitAr: 'اعتماد بنية هجينة تعمل محلياً عند انقطاع الشبكة الخارجية مع خطوط احتياطية ونسخ فوري.', mitEn: 'Deploy Hybrid architecture that continues core yard ops offline with redundant links and live replication.' },
+      { level: 'medium', lvlAr: 'متوسط', lvlEn: 'Medium', catAr: 'مالي / إداري', catEn: 'Financial', probAr: 'متوسطة', probEn: 'Medium', impAr: 'متوسط', impEn: 'Medium', riskAr: 'تجاوز الميزانية أو الجدول الزمني بسبب توسع النطاق (Scope Creep)', riskEn: 'Budget or timeline overrun driven by uncontrolled Scope Creep', mitAr: 'تثبيت وثيقة النطاق في نهاية الشهر الأول، تخصيص احتياطي 15 ألف دولار، وتأجيل الميزات الثانوية للمرحلة 2.', mitEn: 'Freeze SRS baseline at end of Month 1, hold $15K contingency reserve, defer non-core features to Phase 2.' }
+    ];
+
+    const VERDICT_ROWS = [
+      { dimAr: 'الجدوى الفنية', dimEn: 'Technical Feasibility', resAr: 'مجدٍ بالكامل', resEn: 'Fully Feasible', whyAr: 'تقنيات ناضجة (Microservices، APIs، IoT) وتوافرية 99.9% قابلة للتحقيق دون مخاطر بحثية.', whyEn: 'Mature stack (Microservices, APIs, IoT) and achievable 99.9% HA with zero unproven R&D risk.' },
+      { dimAr: 'الجدوى الاقتصادية', dimEn: 'Economic Feasibility', resAr: 'مجدٍ بامتياز', resEn: 'Highly Profitable', whyAr: 'صافي قيمة حالية $581,630، عائد 176.7%، وفترة استرداد 10.3 أشهر حتى مع هامش أمان قوي.', whyEn: 'NPV of $581,630, 176.7% ROI, and 10.3-month payback; remains profitable even in worst-case stress test.' },
+      { dimAr: 'الجدوى التشغيلية', dimEn: 'Operational Feasibility', resAr: 'مجدٍ بدرجة عالية', resEn: 'Highly Adoptable', whyAr: 'يعالج الاختناقات اليومية مباشرة، بواجهات مبسطة وخطة تدريب قصيرة وتشغيل موازٍ آمن.', whyEn: 'Directly removes daily bottlenecks via ergonomic bilingual UI, rapid training, and safe parallel run.' },
+      { dimAr: 'الجدوى القانونية', dimEn: 'Legal Feasibility', resAr: 'مجدٍ بشروط تنظيمية', resEn: 'Compliant (Conditional)', whyAr: 'يعزز الشفافية الجمركية والامتثال البحري شريطة حسم سيادة البيانات وبروتوكول الربط مبكراً.', whyEn: 'Strengthens customs transparency & IMO compliance once data sovereignty and API MOUs are signed.' },
+      { dimAr: 'الجدوى الزمنية', dimEn: 'Schedule Feasibility', resAr: 'مجدٍ وواقعي', resEn: 'Realistic Schedule', whyAr: 'خطة 6 أشهر بفريق 6–8 مختصين متناسبة مع النطاق وتتيح اختبار قبول كامل قبل الإطلاق.', whyEn: '6-month iterative plan with 6–8 specialists fits scope cleanly and preserves a full UAT/parallel month.' }
+    ];
+
+    const I18N = {
+      ar: {
+        dir: 'rtl', langBtn: 'EN',
+        tabOverview: 'الملخص والفجوة', tabScope: 'النطاق والمعمارية', tabFinancials: 'الجدوى المالية', tabOperations: 'التشغيل والجدول', tabRisks: 'المخاطر و SWOT',
+        btnReplay: 'إعادة الحركة', btnStudio: 'الألوان', btnBackPortfolio: '← العودة للبورتفوليو', btnPrint: 'طباعة / PDF',
+        metaScope: 'ميناء تجاري متوسط الحجم • أفق 3 سنوات (USD)',
+        pageTitle: 'دراسة الجدوى الشاملة لنظام إدارة الميناء — Marsa Software',
+        pageSub: 'تحليل فني واقتصادي وتشغيلي وقانوني متكامل لتحويل عمليات الموانئ من الإدخال اليدوي المجزأ إلى منصة مركزية موحدة ببنية الخدمات المصغرة والتنبؤ الاستباقي.',
+        kpi1Lbl: 'الاستثمار التأسيسي (CAPEX)', kpi1Sub: 'تشغيل سنوي $60K (OPEX)',
+        kpi2Lbl: 'صافي القيمة الحالية (NPV)', kpi2Sub: 'معدل خصم 10% • BCR = 2.46',
+        kpi3Lbl: 'العائد على الاستثمار (3Y ROI)', kpi3Sub: 'صافي تدفق تراكمي $760K',
+        kpi4Lbl: 'فترة الاسترداد (Payback)', kpi4Sub: 'استرداد كامل خلال السنة الأولى',
+        lineLbl: 'المسار المالي التراكمي (السنوات 0 – 3)', lineTitle: 'منحنى التدفق النقدي التراكمي ونقطة التعادل',
+        barLbl: 'مصادر العوائد والوفورات (3 سنوات)', barTitle: 'توزيع $1.19M وفورات',
+        donutTitle: 'توزيع الاستثمار التأسيسي (CAPEX)', donutSub: 'التأسيس',
+        execTitle: 'الملخص التنفيذي وتشخيص الفجوة',
+        execBody: 'يمثل نظام Marsa Software تحولاً رقمياً متكاملاً يستبدل الأنظمة المينائية التقليدية المجزأة بمنصة مركزية موحدة تربط حركة السفن والأرصفة والحاويات والشاحنات ببوابة الجمارك والرسوم ضمن قاعدة بيانات واحدة. يعالج النظام أربع مشكلات بنيوية حرجة: سلسلة الأخطاء والتكدس المتتالي الناتج عن الإدخال اليدوي، إهمال ظروف الحاويات المبردة والخطرة، الثغرات والتسرب الجمركي، وعجز البنية القديمة عن التوسع أو دمج المستشعرات الذكية.',
+        gapLbl: 'مقارنة الوضع الراهن بالمستهدف', gapTitle: 'مصفوفة الفجوة التشغيلية (Current vs Marsa Software)',
+        modLbl: 'نطاق المنصة المركزية الموحدة', modTitle: 'الوحدات الوظيفية الأساسية (Core Functional Modules)',
+        archTitle: 'المعمارية التقنية وطبقات التكامل', secTitle: 'الأمان، التوافرية، واستمرارية الأعمال',
+        depLbl: 'تقييم البنية التحتية وسيادة البيانات', depTitle: 'مقارنة خيارات النشر (Cloud vs On-Premises vs Hybrid)',
+        sensLbl: 'محاكي تحليل الحساسية التفاعلي', sensTitle: 'اختبار متانة المشروع عبر السيناريوهات الثلاثة',
+        scOpt: 'المتفائل (+15% عوائد)', scBase: 'الأساسي (المعتمد)', scCons: 'المتحفظ (+20% تكلفة / -20% عوائد)',
+        skProfit: 'صافي الربح (3 سنوات)', skNpv: 'صافي القيمة الحالية (NPV @ 10%)', skRoi: 'العائد على الاستثمار (ROI)', skPayback: 'فترة الاسترداد (Payback)',
+        capexTblTitle: 'تفصيل التكاليف التأسيسية (CAPEX — السنة 0)', opexTblTitle: 'التكاليف التشغيلية السنوية (OPEX)',
+        benTblTitle: 'تقدير العوائد والوفورات السنوية (Years 1 – 3)', cfTblTitle: 'جدول التدفقات النقدية والقيمة الحالية (Cash Flow & DCF @ 10%)',
+        eqTitle: 'معادلات مؤشرات الربحية المعتمدة', eqNpv: 'صافي القيمة الحالية (NPV)', eqRoi: 'العائد التراكمي (3-Year ROI)', eqPayback: 'فترة الاسترداد (Payback)', eqBcr: 'نسبة المنافع للتكاليف (BCR)',
+        opsTitle: 'الجدوى التشغيلية وإدارة التغيير', legTitle: 'الجدوى القانونية والامتثال التنظيمي',
+        roadLbl: 'الجدوى الزمنية — منهجية Agile / Iterative', roadTitle: 'خارطة طريق التنفيذ (6 أشهر / 24 أسبوعاً)',
+        teamTitle: 'هيكل فريق التنفيذ المقترح (6–8 مختصين)',
+        riskLbl: 'تقييم المخاطر وخطط التخفيف والاستجابة', riskTitle: 'مصفوفة المخاطر (Risk Matrix)',
+        rfAll: 'الكل (5)', rfCrit: 'حرج', rfHigh: 'مرتفع', rfMed: 'متوسط',
+        swotS: 'نقاط القوة (Strengths)', swotW: 'نقاط الضعف (Weaknesses)', swotO: 'الفرص (Opportunities)', swotT: 'التهديدات (Threats)',
+        verdTitle: 'خلاصة تقييم الجدوى الكلية', nextTitle: 'الخطوات التنفيذية (Next 30 Days)',
+        stTitle: 'ضبط الألوان والحركة', cCanvas: 'خلفية الصفحة', cCard: 'سطح البطاقة', cHover: 'سطح التحويم',
+        cPrimary: 'التمييز الأساسي', cSecondary: 'التمييز الثانوي', cText: 'النص الأساسي',
+        lblSpeed: 'سرعة الحركة', lblKash: 'كشيدة النص العربية', kmJust: 'كشيدة متزنة', kmStart: 'محاذاة طبيعية',
+        btnCopy: 'نسخ :root', btnReset: 'إعادة', footerCredit: 'تم التصميم والتطوير بواسطة المهندس أحمد التلا'
+      },
+      en: {
+        dir: 'ltr', langBtn: 'AR',
+        tabOverview: 'Overview & Gap', tabScope: 'Scope & Tech', tabFinancials: 'Financials', tabOperations: 'Ops & Roadmap', tabRisks: 'Risks & SWOT',
+        btnReplay: 'Replay Motion', btnStudio: 'Colors', btnBackPortfolio: '← Back to Portfolio', btnPrint: 'Print / PDF',
+        metaScope: 'Mid-Size Commercial Port • 3-Year Horizon (USD)',
+        pageTitle: 'Marsa Software — Port Management System Feasibility Study',
+        pageSub: 'Comprehensive technical, economic, operational, legal, and schedule feasibility study transforming fragmented manual port operations into a unified Microservices & predictive platform.',
+        kpi1Lbl: 'Initial Investment (CAPEX)', kpi1Sub: 'Annual OPEX $60K / yr',
+        kpi2Lbl: 'Net Present Value (NPV)', kpi2Sub: '10% Discount Rate • BCR 2.46',
+        kpi3Lbl: '3-Year Lifecycle ROI', kpi3Sub: '$760K Cumulative Net Cash Flow',
+        kpi4Lbl: 'Payback Period', kpi4Sub: 'Full capital recovery within Year 1',
+        lineLbl: 'Cumulative Financial Trajectory (Years 0 – 3)', lineTitle: 'Cumulative Cash Flow Curve & Break-Even Point',
+        barLbl: '3-Year Benefits & Savings Drivers', barTitle: '$1.19M Savings Breakdown',
+        donutTitle: 'CAPEX Investment Allocation', donutSub: 'CAPEX',
+        execTitle: 'Executive Summary & Root Cause Diagnosis',
+        execBody: 'Marsa Software is a unified digital transformation platform replacing fragmented manual port systems with a centralized architecture linking vessels, berths, containers, and trucks directly to customs and billing. It eliminates four critical structural gaps: cascading human errors and berth congestion, unmonitored reefer and hazmat container risks, customs revenue leakage, and legacy architectural rigidity.',
+        gapLbl: 'Current State vs Target State', gapTitle: 'Operational Gap Matrix (Traditional vs Marsa Software)',
+        modLbl: 'Unified Central Platform Scope', modTitle: 'Core Functional Modules',
+        archTitle: 'System Architecture & Integration Layers', secTitle: 'Security, Availability & Business Continuity',
+        depLbl: 'Infrastructure & Data Sovereignty Evaluation', depTitle: 'Deployment Options Comparison (Cloud vs On-Premises vs Hybrid)',
+        sensLbl: 'Interactive Financial Stress Test', sensTitle: 'Sensitivity Analysis Across Three Scenarios',
+        scOpt: 'Optimistic (+15% Inflows)', scBase: 'Base Case (Approved)', scCons: 'Conservative (+20% Cost / -20% Inflows)',
+        skProfit: '3-Year Net Profit', skNpv: 'Net Present Value (NPV @ 10%)', skRoi: 'Return on Investment (ROI)', skPayback: 'Payback Period',
+        capexTblTitle: 'Initial Capital Expenditure Breakdown (CAPEX — Year 0)', opexTblTitle: 'Annual Operating Costs (OPEX)',
+        benTblTitle: 'Annual Financial Benefits & Savings (Years 1 – 3)', cfTblTitle: 'Cash Flow Statement & DCF Schedule (@ 10%)',
+        eqTitle: 'Verified Profitability Formulas', eqNpv: 'Net Present Value (NPV)', eqRoi: '3-Year Lifecycle ROI', eqPayback: 'Payback Period', eqBcr: 'Discounted Benefit-Cost Ratio (BCR)',
+        opsTitle: 'Operational Feasibility & Change Management', legTitle: 'Legal & Regulatory Compliance',
+        roadLbl: 'Schedule Feasibility — Agile / Iterative Delivery', roadTitle: '6-Month Implementation Roadmap (24 Weeks)',
+        teamTitle: 'Proposed Delivery Team Structure (6–8 Specialists)',
+        riskLbl: 'Risk Assessment & Mitigation Controls', riskTitle: 'Project Risk Matrix',
+        rfAll: 'All (5)', rfCrit: 'Critical', rfHigh: 'High', rfMed: 'Medium',
+        swotS: 'Strengths', swotW: 'Weaknesses', swotO: 'Opportunities', swotT: 'Threats',
+        verdTitle: 'Overall Feasibility Assessment Summary', nextTitle: 'Immediate Next Steps (Next 30 Days)',
+        stTitle: 'Colors & Motion Studio', cCanvas: 'Canvas Background', cCard: 'Card Surface', cHover: 'Card Hover Surface',
+        cPrimary: 'Primary Accent', cSecondary: 'Secondary Accent', cText: 'Main Text Color',
+        lblSpeed: 'Motion Speed', lblKash: 'Arabic Kashida Mode', kmJust: 'Kashida Justify', kmStart: 'Natural Align',
+        btnCopy: 'Copy :root', btnReset: 'Reset', footerCredit: 'Designed & Developed by Eng. Ahmad Altalla'
+      }
+    };
+
+    const LISTS_CONTENT = {
+      arch: {
+        ar: [
+          ['بنية الخدمات المصغرة (Microservices):', 'فصل السفن، الساحة، الجمارك، الفوترة، والتنبيهات كخدمات مستقلة للتوسع الأفقي وعزل الأعطال دون إيقاف الميناء.'],
+          ['قواعد بيانات متخصصة:', 'استخدام PostgreSQL للمعاملات المالية والجمركية (ACID)، وقاعدة Time-Series لقراءات مستشعرات الحاويات، وRedis للتخزين المؤقت.'],
+          ['بوابة تكامل موحدة (API Gateway):', 'واجهات RESTful APIs وWebhooks مؤمّنة للربط مع الجمارك وبوابات الدفع ووكلاء الشحن.'],
+          ['دعم إنترنت الأشياء (IoT & OCR):', 'استقبال قراءات مستشعرات الحرارة والرطوبة عبر MQTT وربط كاميرات قراءة أرقام الحاويات والشاحنات بالبوابات.']
+        ],
+        en: [
+          ['Microservices Architecture:', 'Independent services for vessels, yard, customs, billing, and alerts enable elastic scaling and fault isolation.'],
+          ['Polyglot Data Layer:', 'PostgreSQL (ACID) for customs/financial ledgers, Time-Series DB for live IoT container telemetry, and Redis caching.'],
+          ['Unified API Gateway:', 'Secured RESTful APIs and Webhooks for government customs, electronic payment gateways, and shipping agents.'],
+          ['IoT & Gate OCR Support:', 'MQTT ingestion for Reefer/Hazmat temperature & humidity sensors plus automated container/truck OCR gate recognition.']
+        ]
+      },
+      sec: {
+        ar: [
+          ['توافرية عالية 99.9% (High Availability):', 'موازنة أحمال وتشغيل متعدد العقد (Multi-Node) بما لا يتجاوز 8.76 ساعة توقف غير مخطط له سنوياً.'],
+          ['تشفير وحوكمة صلاحيات صارمة:', 'تشفير TLS 1.3 أثناء النقل وAES-256 للتخزين، مع صلاحيات RBAC ومصادقة متعددة العوامل MFA.'],
+          ['سجل تدقيق غير قابل للتعديل:', 'توثيق كل عملية تعديل أو تحصيل رسوم في Immutable Audit Log لمنع التلاعب المالي.'],
+          ['النسخ الاحتياطي والتعافي (DR):', 'نسخ آلي يومي مشفر بموقع جغرافي ثانٍ بزمن استعادة RTO أقل من ساعتين وRPO أقل من 15 دقيقة.']
+        ],
+        en: [
+          ['99.9% High Availability SLA:', 'Load-balanced multi-node redundancy limiting unplanned downtime to under 8.76 hours per year.'],
+          ['Enterprise Encryption & Access:', 'TLS 1.3 in transit, AES-256 at rest, Role-Based Access Control (RBAC), and Multi-Factor Authentication (MFA).'],
+          ['Immutable Audit Trails:', 'Tamper-proof logging of every operational update and customs tariff calculation for full accountability.'],
+          ['Automated Backup & DR:', 'Daily encrypted geo-replicated backups targeting RTO < 2 hours and RPO < 15 minutes.']
+        ]
+      },
+      ops: {
+        ar: [
+          ['تجربة مستخدم تقلل الأخطاء (UX/UI):', 'واجهات عربية وإنجليزية مبسطة بقواعد تحقق آلي (Validation Rules) تسرع المعاملات اليومية.'],
+          ['برنامج تدريب عملي سريع:', 'تأهيل الموظفين حسب أدوارهم خلال أيام معدودة مع أدلة استخدام رقمية مدمجة داخل النظام.'],
+          ['دعم فني مستمر واتفاقية SLA:', 'دعم متعدد المستويات بوقت استجابة لا يتجاوز 15 دقيقة للحوادث الحرجة المرتبطة بحركة السفن.'],
+          ['إدارة التغيير والتشغيل الموازي:', 'إشراك المشرفين الميدانيين مبكراً وتشغيل النظام بالتوازي لمدة 2–4 أسابيع قبل إيقاف النظام القديم.']
+        ],
+        en: [
+          ['Error-Proof Bilingual UX/UI:', 'Streamlined Arabic/English screens with strict input validation rules that accelerate daily transactions.'],
+          ['Rapid Role-Based Training:', 'Hands-on training tracks onboard yard, berth, and customs staff within days, backed by in-app guides.'],
+          ['Multi-Tier Support & SLA:', 'L1/L2/L3 technical support guaranteeing ≤ 15-minute response times for mission-critical vessel/gate incidents.'],
+          ['Change Management & Parallel Run:', 'Early supervisor involvement plus a 2–4 week Parallel Run alongside legacy tools before full cutover.']
+        ]
+      },
+      leg: {
+        ar: [
+          ['الامتثال الجمركي والشفافية المالية:', 'قواعد احتساب رسوم موحدة وموثقة برمجياً تمنع التقديرات الشخصية وتوفر تقارير جاهزة للرقابة.'],
+          ['سيادة البيانات وحماية الخصوصية:', 'النشر الهجين يبقي بوالص الشحن والسجلات السيادية داخل السلطة الوطنية وفق معيار ISO/IEC 27001.'],
+          ['التوافق البحري للحاويات الخطرة:', 'سجلات زمنية مشفرة للحرارة والتنبيهات تثبت التزام الميناء بمعايير IMO / IMDG وتحميه في النزاعات التأمينية.'],
+          ['الملكية الفكرية وعقود الخدمة:', 'عقود واضحة تضمن حقوق الميناء في التراخيص أو الشيفرة المصدرية مع بنود جزائية مرتبطة بتوافرية 99.9%.']
+        ],
+        en: [
+          ['Customs Transparency & Auditability:', 'Rule-driven unified tariff engine eliminates subjective fee discrepancies and generates audit-ready ledgers.'],
+          ['Data Sovereignty & ISO 27001:', 'Hybrid deployment keeps manifests and sovereign customs records in-country aligned with ISO/IEC 27001.'],
+          ['IMO / IMDG Maritime Compliance:', 'Encrypted thermal and hazard logs prove regulatory diligence and protect port authority in cargo insurance claims.'],
+          ['IP Ownership & SLA Governance:', 'Clear source-code/licensing ownership agreements backed by contractual penalties tied to 99.9% uptime.']
+        ]
+      },
+      swotS: {
+        ar: ['توحيد العمليات والجمارك والرسوم في منصة واحدة تلغي الفجوة التشغيلية.', 'بنية خدمات مصغرة قابلة للتوسع وسهلة الدمج مع التقنيات الحديثة وIoT.', 'فترة استرداد سريعة جداً (10.3 أشهر) وعائد تراكمي 176.7%.', 'واجهات سهلة تقلل زمن التدريب والأخطاء البشرية اليومية.'],
+        en: ['Unifies operations, customs, and billing into one platform, closing the operational gap.', 'Scalable Microservices architecture ready for IoT sensors and modern APIs.', 'Rapid 10.3-month payback period and strong 176.7% 3-year ROI.', 'Ergonomic bilingual UI shortens staff onboarding and cuts human entry errors.']
+      },
+      swotW: {
+        ar: ['الحاجة لاستثمار أولي ($250K) والتزام تشغيلي سنوي مستمر ($60K).', 'الاعتماد المرتفع على كفاءة وسرعة التكامل مع جهات خارجية كالجمارك.', 'تطلب بنية شبكية مستقرة للربط مع مستشعرات الحاويات في الساحة.'],
+        en: ['Requires $250K upfront CAPEX and ongoing $60K/year operational commitment.', 'High dependency on timely API coordination with external customs authorities.', 'Requires reliable yard network coverage for continuous IoT container telemetry.']
+      },
+      swotO: {
+        ar: ['التحول الإقليمي نحو الموانئ الذكية وتسهيل التجارة الرقمية.', 'إمكانية التوسع مستقبلاً بقدرات الذكاء الاصطناعي للتنبؤ بحركة السفن.', 'رفع تصنيف الميناء التنافسي وجذب خطوط ملاحية إضافية بفضل سرعة المناولة.', 'إمكانية تسويق Marsa Software كمنتج SaaS لموانئ أخرى لاحقاً.'],
+        en: ['Regional push toward smart ports and digital maritime trade facilitation.', 'Future AI expansion for predictive vessel ETA and automated crane scheduling.', 'Higher port competitiveness attracting additional shipping lines via faster turnarounds.', 'Commercial potential to license Marsa Software as a multi-port SaaS product.']
+      },
+      swotT: {
+        ar: ['الهجمات السيبرانية التي تستهدف البنى التحتية الحيوية والموانئ.', 'تغيرات مفاجئة في اللوائح الجمركية أو أنظمة الفوترة الحكومية.', 'مقاومة التغيير من قِبل جهات مستفيدة من ثغرات النظام اليدوي القديم.'],
+        en: ['Cybersecurity threats targeting critical maritime and logistics infrastructure.', 'Sudden regulatory shifts in customs laws or government fee structures.', 'Change resistance from stakeholders benefiting from legacy manual loopholes.']
+      },
+      next: {
+        ar: [
+          ['1. تشكيل اللجنة التوجيهية:', 'تضم إدارة الميناء، العمليات الميدانية، الجمارك، وتقنية المعلومات لاعتماد الصلاحيات وتسريع القرارات.'],
+          ['2. حسم النشر والربط الجمركي:', 'توقيع مذكرة تفاهم تقنية تحدد مواصفات APIs ومتطلبات الاستضافة الهجينة وسيادة البيانات.'],
+          ['3. إعداد وثيقة SRS ومخططات التحليل:', 'بناء مخططات DFD وحالات الاستخدام Use Cases ومخطط قاعدة البيانات ERD تمهيداً لإطلاق الشهر الأول.']
+        ],
+        en: [
+          ['1. Form Steering Committee:', 'Align port leadership, field ops, customs, and IT to govern scope and fast-track approvals.'],
+          ['2. Lock Deployment & Customs MOU:', 'Sign technical MOU defining government API specs, hybrid hosting, and data sovereignty rules.'],
+          ['3. Produce SRS & Systems Diagrams:', 'Finalize DFD, Use Case diagrams, and ERD database blueprint to kick off Month 1 execution.']
+        ]
+      }
+    };
+
+    const state = { lang: 'ar', scenario: 'base', riskFilter: 'all' };
+    let toastTimer;
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function fmtUsd(n) {
+      const abs = Math.abs(n).toLocaleString('en-US');
+      return n < 0 ? `($${abs})` : `$${abs}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function getCurrentVal(k) {
+      const inline = document.documentElement.style.getPropertyValue(k).trim();
+      if (inline) return inline;
+      const computed = getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+      return computed || DEFAULTS[k];
+    }
+
+    function buildRootBlock() {
+      const lines = [':root {'];
+      Object.keys(DEFAULTS).forEach(k => {
+        const v = getCurrentVal(k);
+        lines.push(`  ${k}: ${k === '--motion-speed' ? Number(v).toFixed(1) : v.toUpperCase()};`);
+      });
+      lines.push('}');
+      return lines.join('\n');
+    }
+
+    /* ============================================================
+       PURE INLINE SVG CHARTS (OFFLINE-FIRST, CSS-TOKEN BOUND)
+       ============================================================ */
+    function renderOverviewCharts() {
+      const isAr = state.lang === 'ar';
+
+      // 1. Cumulative Cash Flow Line + Area Chart
+      const lineSvg = document.getElementById('svg-line-chart');
+      const w = 640, h = 225, px = 54, py = 24, pw = w - px - 24, ph = h - 62;
+      const minV = -300, maxV = 850, span = maxV - minV;
+      const yOf = val => py + ph - ((val - minV) / span) * ph;
+      const zeroY = yOf(0);
+
+      const pts = CUMULATIVE_CF.map((d, i) => ({
+        x: px + (pw / (CUMULATIVE_CF.length - 1)) * i,
+        y: yOf(d.cum),
+        lbl: isAr ? d.lblAr : d.lblEn,
+        net: d.net, cum: d.cum, pv: d.pv
+      }));
+      const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const areaPath = `${linePath} L${pts[pts.length - 1].x.toFixed(1)},${zeroY.toFixed(1)} L${pts[0].x.toFixed(1)},${zeroY.toFixed(1)} Z`;
+
+      let grid = '';
+      [-250, 0, 250, 500, 750].forEach(val => {
+        const gy = yOf(val);
+        const isZero = val === 0;
+        grid += `<line x1="${px}" y1="${gy}" x2="${w - 24}" y2="${gy}" stroke="${isZero ? 'var(--accent-secondary)' : 'rgba(236,236,239,0.09)'}" stroke-width="${isZero ? '1.3' : '1'}" stroke-dasharray="${isZero ? '5 4' : '3 4'}" opacity="${isZero ? '0.75' : '1'}"/>`;
+        grid += `<text x="${px - 10}" y="${gy + 4}" text-anchor="end" fill="var(--text-muted)" font-family="Fira Code, monospace" font-size="10">${val < 0 ? '-$' + Math.abs(val) + 'K' : '$' + val + 'K'}</text>`;
+      });
+
+      // Break-even marker between Year 0 (-250) and Year 1 (+40): fraction = 250 / 290 = 0.862
+      const beX = pts[0].x + (pts[1].x - pts[0].x) * (250 / 290);
+      const beMarker =
+        `<circle cx="${beX.toFixed(1)}" cy="${zeroY.toFixed(1)}" r="5" fill="var(--accent-secondary)" stroke="var(--bg-canvas)" stroke-width="2"/>` +
+        `<text x="${(beX + 8).toFixed(1)}" y="${(zeroY - 10).toFixed(1)}" fill="var(--accent-secondary)" font-family="Fira Code, monospace" font-size="10" font-weight="700">10.3m</text>`;
+
+      const dots = pts.map(p =>
+        `<circle class="line-node" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="var(--bg-canvas)" stroke="${p.cum < 0 ? 'var(--accent-secondary)' : 'var(--accent-primary)'}" stroke-width="2.4" data-lbl="${esc(p.lbl)}" data-cum="${p.cum}" data-net="${p.net}" data-pv="${p.pv}" style="cursor:pointer;"/>` +
+        `<text x="${p.x.toFixed(1)}" y="${(p.y - 12).toFixed(1)}" text-anchor="middle" fill="var(--text-main)" font-family="Fira Code, monospace" font-size="10.5" font-weight="600">${p.cum < 0 ? '-$' + Math.abs(p.cum) + 'K' : '+$' + p.cum + 'K'}</text>` +
+        `<text x="${p.x.toFixed(1)}" y="${h - 10}" text-anchor="middle" fill="var(--text-muted)" font-size="11">${esc(p.lbl)}</text>`
+      ).join('');
+
+      lineSvg.innerHTML =
+        `<defs><linearGradient id="dmAreaGrad" x1="0" y1="0" x2="0" y2="1">` +
+        `<stop offset="0%" stop-color="var(--accent-primary)" stop-opacity="0.28"/>` +
+        `<stop offset="100%" stop-color="var(--accent-primary)" stop-opacity="0.02"/></linearGradient></defs>` +
+        grid +
+        `<path d="${areaPath}" fill="url(#dmAreaGrad)"/>` +
+        `<path class="svg-line-path" d="${linePath}" fill="none" stroke="var(--accent-primary)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>` +
+        beMarker + dots;
+
+      const tip = document.getElementById('line-tooltip');
+      lineSvg.querySelectorAll('.line-node').forEach(node => {
+        const show = () => {
+          const rect = lineSvg.getBoundingClientRect();
+          const cx = Number(node.getAttribute('cx')) / w * rect.width;
+          const cy = Number(node.getAttribute('cy')) / h * rect.height;
+          tip.textContent = `${node.dataset.lbl} | Cum: $${node.dataset.cum}K | Net: $${node.dataset.net}K | PV: $${node.dataset.pv}K`;
+          tip.style.left = Math.min(Math.max(cx, 110), rect.width - 110) + 'px';
+          tip.style.top = cy + 'px';
+          tip.classList.add('show');
+        };
+        node.addEventListener('mouseenter', show);
+        node.addEventListener('click', show);
+        node.addEventListener('mouseleave', () => tip.classList.remove('show'));
+      });
+
+      // 2. Vertical Bar Chart (3-Year Benefits Breakdown)
+      const barSvg = document.getElementById('svg-bar-chart');
+      const bw = 280, bh = 225, bph = 152, btop = 26, maxB = 600;
+      const step = bw / BENEFITS_BAR.length;
+      barSvg.innerHTML = BENEFITS_BAR.map((d, i) => {
+        const barH = (d.val / maxB) * bph;
+        const bx = i * step + step * 0.2;
+        const by = btop + bph - barH;
+        const fill = d.highlight ? 'var(--accent-secondary)' : 'var(--accent-primary)';
+        return `<rect class="bar-node" x="${bx}" y="${by}" width="${step * 0.6}" height="${barH}" rx="5" fill="${fill}" opacity="${d.highlight ? '1' : '0.84'}" data-lbl="${esc(isAr ? d.lblAr : d.lblEn)}" data-val="${d.val}" style="cursor:pointer;"/>` +
+               `<text x="${bx + step * 0.3}" y="${by - 8}" text-anchor="middle" fill="var(--text-main)" font-family="Fira Code, monospace" font-size="10.5" font-weight="600">$${d.val}K</text>` +
+               `<text x="${bx + step * 0.3}" y="${bh - 14}" text-anchor="middle" fill="var(--text-muted)" font-family="Fira Code, monospace" font-size="9.5">${esc(d.code)}</text>`;
+      }).join('');
+
+      const bTip = document.getElementById('bar-tooltip');
+      barSvg.querySelectorAll('.bar-node').forEach(rectEl => {
+        rectEl.addEventListener('mouseenter', () => {
+          const r = barSvg.getBoundingClientRect();
+          const cx = (Number(rectEl.getAttribute('x')) + Number(rectEl.getAttribute('width')) / 2) / bw * r.width;
+          const cy = Number(rectEl.getAttribute('y')) / bh * r.height;
+          bTip.textContent = `${rectEl.dataset.lbl}: $${rectEl.dataset.val}K`;
+          bTip.style.left = Math.min(Math.max(cx, 85), r.width - 85) + 'px';
+          bTip.style.top = cy + 'px';
+          bTip.classList.add('show');
+        });
+        rectEl.addEventListener('mouseleave', () => bTip.classList.remove('show'));
+      });
+
+      // 3. Thin 5px Donut Ring (CAPEX Allocation)
+      const donutSvg = document.getElementById('svg-donut-chart');
+      const r = 50, circ = 2 * Math.PI * r;
+      let offset = 0;
+      const rings = CAPEX_DATA.map(item => {
+        const seg = (item.pct / 100) * circ;
+        const draw = Math.max(seg - 4, 2);
+        const circle = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${item.color}" stroke-width="5" stroke-dasharray="${draw.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-offset).toFixed(1)}" stroke-linecap="round" transform="rotate(-90 60 60)"/>`;
+        offset += seg;
+        return circle;
+      }).join('');
+      donutSvg.innerHTML = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="rgba(236,236,239,0.08)" stroke-width="5"/>` + rings;
+
+      document.getElementById('capex-legend').innerHTML = CAPEX_DATA.map(item =>
+        `<div class="legend-item"><span style="display:flex;align-items:center;"><span class="legend-dot" style="background:${item.color}"></span><span>${esc(isAr ? item.ar : item.en)}</span></span><span class="font-mono" style="color:var(--text-main);font-weight:600;">${item.pct.toFixed(0)}%</span></div>`
+      ).join('');
+    }
+
+    function renderScenarioChart() {
+      const sc = SCENARIOS[state.scenario];
+      const isAr = state.lang === 'ar';
+      document.getElementById('sc-profit').textContent = sc.profit;
+      document.getElementById('sc-npv').textContent = sc.npv;
+      document.getElementById('sc-roi').textContent = sc.roi;
+      document.getElementById('sc-payback').textContent = isAr ? sc.paybackAr : sc.paybackEn;
+
+      const svg = document.getElementById('svg-scen-chart');
+      const w = 820, h = 190, px = 58, py = 20, pw = w - px - 28, ph = h - 54;
+      const minV = -340, maxV = 980, span = maxV - minV;
+      const yOf = val => py + ph - ((val - minV) / span) * ph;
+      const zeroY = yOf(0);
+      const labels = isAr ? ['السنة 0', 'السنة 1', 'السنة 2', 'السنة 3'] : ['Year 0', 'Year 1', 'Year 2', 'Year 3'];
+
+      let grid = '';
+      [-300, 0, 300, 600, 900].forEach(val => {
+        const gy = yOf(val);
+        grid += `<line x1="${px}" y1="${gy}" x2="${w - 28}" y2="${gy}" stroke="${val === 0 ? 'var(--accent-secondary)' : 'rgba(236,236,239,0.08)'}" stroke-dasharray="${val === 0 ? '4 4' : '2 4'}"/>`;
+        grid += `<text x="${px - 10}" y="${gy + 4}" text-anchor="end" fill="var(--text-muted)" font-family="Fira Code, monospace" font-size="10">${val < 0 ? '-$' + Math.abs(val) + 'K' : '$' + val + 'K'}</text>`;
+      });
+
+      const step = pw / 4;
+      let bars = '';
+      const pts = [];
+      sc.netSeries.forEach((netVal, i) => {
+        const cx = px + step * i + step * 0.5;
+        const barW = 42;
+        const barY = netVal >= 0 ? yOf(netVal) : zeroY;
+        const barH = Math.abs(yOf(netVal) - zeroY);
+        bars += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${barY.toFixed(1)}" width="${barW}" height="${barH.toFixed(1)}" rx="4" fill="${netVal < 0 ? 'var(--accent-secondary)' : 'var(--accent-primary)'}" opacity="0.34"/>`;
+        pts.push({ x: cx, y: yOf(sc.cumSeries[i]), cum: sc.cumSeries[i], net: netVal, lbl: labels[i] });
+      });
+
+      const path = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const nodes = pts.map(p =>
+        `<circle class="scen-node" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="var(--bg-canvas)" stroke="var(--accent-primary)" stroke-width="2.4" data-lbl="${esc(p.lbl)}" data-net="${p.net}" data-cum="${p.cum}" style="cursor:pointer;"/>` +
+        `<text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" fill="var(--text-main)" font-family="Fira Code, monospace" font-size="10.5" font-weight="600">${p.cum < 0 ? '-$' + Math.abs(p.cum) + 'K' : '+$' + p.cum + 'K'}</text>` +
+        `<text x="${p.x.toFixed(1)}" y="${h - 8}" text-anchor="middle" fill="var(--text-muted)" font-size="11">${esc(p.lbl)}</text>`
+      ).join('');
+
+      svg.innerHTML = grid + bars + `<path class="svg-line-path" d="${path}" fill="none" stroke="var(--accent-primary)" stroke-width="2.5"/>` + nodes;
+
+      const tip = document.getElementById('scen-tooltip');
+      svg.querySelectorAll('.scen-node').forEach(node => {
+        node.addEventListener('mouseenter', () => {
+          const r = svg.getBoundingClientRect();
+          const cx = Number(node.getAttribute('cx')) / w * r.width;
+          const cy = Number(node.getAttribute('cy')) / h * r.height;
+          tip.textContent = `${node.dataset.lbl} | Net: $${node.dataset.net}K | Cum: $${node.dataset.cum}K`;
+          tip.style.left = Math.min(Math.max(cx, 100), r.width - 100) + 'px';
+          tip.style.top = cy + 'px';
+          tip.classList.add('show');
+        });
+        node.addEventListener('mouseleave', () => tip.classList.remove('show'));
+      });
+    }
+
+    /* ============================================================
+       TABLES & DYNAMIC SECTIONS RENDERER (BILINGUAL AR/EN)
+       ============================================================ */
+    function renderAllContent() {
+      const isAr = state.lang === 'ar';
+
+      // Gap Analysis Table
+      document.getElementById('tbl-gap').innerHTML =
+        `<thead><tr><th>${isAr ? 'محور المقارنة' : 'Dimension'}</th><th>${isAr ? 'الوضع الراهن (التقليدي)' : 'Current Traditional System'}</th><th>${isAr ? 'الوضع المستهدف (Marsa Software)' : 'Target (Marsa Software)'}</th><th>${isAr ? 'الأثر المباشر' : 'Direct Impact'}</th></tr></thead>` +
+        `<tbody>${GAP_ROWS.map(r => `<tr><td><strong>${esc(isAr ? r.axisAr : r.axisEn)}</strong></td><td style="color:var(--text-muted);">${esc(isAr ? r.curAr : r.curEn)}</td><td>${esc(isAr ? r.tgtAr : r.tgtEn)}</td><td style="color:var(--accent-primary);">${esc(isAr ? r.impAr : r.impEn)}</td></tr>`).join('')}</tbody>`;
+
+      // Modules Grid
+      document.getElementById('modules-grid').innerHTML = MODULES_DATA.map(m =>
+        `<div class="mini-box"><span class="mini-idx">MODULE ${esc(m.idx)}</span><h3 class="mini-title">${esc(isAr ? m.arTitle : m.enTitle)}</h3><p class="body-copy prose-ar" style="font-size:12.5px;">${esc(isAr ? m.arDesc : m.enDesc)}</p></div>`
+      ).join('');
+
+      // Bullet Lists
+      const renderPairList = (id, arr) => {
+        document.getElementById(id).innerHTML = arr.map(([h, b]) => `<li><strong>${esc(h)}</strong> ${esc(b)}</li>`).join('');
+      };
+      renderPairList('arch-list', LISTS_CONTENT.arch[state.lang]);
+      renderPairList('sec-list', LISTS_CONTENT.sec[state.lang]);
+      renderPairList('ops-list', LISTS_CONTENT.ops[state.lang]);
+      renderPairList('leg-list', LISTS_CONTENT.leg[state.lang]);
+      renderPairList('next-list', LISTS_CONTENT.next[state.lang]);
+
+      const renderSimpleList = (id, arr) => {
+        document.getElementById(id).innerHTML = arr.map(t => `<li>${esc(t)}</li>`).join('');
+      };
+      renderSimpleList('swot-s-list', LISTS_CONTENT.swotS[state.lang]);
+      renderSimpleList('swot-w-list', LISTS_CONTENT.swotW[state.lang]);
+      renderSimpleList('swot-o-list', LISTS_CONTENT.swotO[state.lang]);
+      renderSimpleList('swot-t-list', LISTS_CONTENT.swotT[state.lang]);
+
+      // Deployment Table
+      document.getElementById('tbl-deploy').innerHTML =
+        `<thead><tr><th>${isAr ? 'معيار التقييم' : 'Criterion'}</th><th>${isAr ? 'سحابي (Cloud)' : 'Cloud'}</th><th>${isAr ? 'محلي (On-Premises)' : 'On-Premises'}</th><th>${isAr ? 'هجين (Hybrid — الموصى به)' : 'Hybrid (Recommended)'}</th></tr></thead>` +
+        `<tbody>${DEPLOY_ROWS.map(r => `<tr><td><strong>${esc(isAr ? r.mAr : r.mEn)}</strong></td><td>${esc(isAr ? r.cAr : r.cEn)}</td><td>${esc(isAr ? r.oAr : r.oEn)}</td><td style="color:var(--accent-primary);font-weight:600;">${esc(isAr ? r.hAr : r.hEn)}</td></tr>`).join('')}</tbody>`;
+
+      // CAPEX Table
+      document.getElementById('tbl-capex').innerHTML =
+        `<thead><tr><th>${isAr ? 'البند التأسيسي' : 'CAPEX Line Item'}</th><th class="num-cell">${isAr ? 'التكلفة' : 'Cost'}</th><th class="num-cell">%</th><th>${isAr ? 'التغطية' : 'Scope'}</th></tr></thead>` +
+        `<tbody>${CAPEX_DATA.map(c => `<tr><td><strong>${esc(isAr ? c.ar : c.en)}</strong></td><td class="num-cell">${fmtUsd(c.cost)}</td><td class="num-cell">${c.pct.toFixed(1)}%</td><td style="color:var(--text-muted);font-size:12px;">${esc(isAr ? c.noteAr : c.noteEn)}</td></tr>`).join('')}` +
+        `<tr class="total-row"><td>${isAr ? 'إجمالي CAPEX' : 'Total CAPEX'}</td><td class="num-cell">$250,000</td><td class="num-cell">100.0%</td><td>—</td></tr></tbody>`;
+
+      // OPEX Table
+      document.getElementById('tbl-opex').innerHTML =
+        `<thead><tr><th>${isAr ? 'بند التشغيل السنوي' : 'Annual OPEX Item'}</th><th class="num-cell">${isAr ? 'سنوياً' : 'Annual'}</th><th class="num-cell">%</th></tr></thead>` +
+        `<tbody>${OPEX_DATA.map(o => `<tr><td>${esc(isAr ? o.ar : o.en)}</td><td class="num-cell">${fmtUsd(o.cost)}</td><td class="num-cell">${o.pct.toFixed(1)}%</td></tr>`).join('')}` +
+        `<tr class="total-row"><td>${isAr ? 'إجمالي OPEX السنوي' : 'Total Annual OPEX'}</td><td class="num-cell">$60,000</td><td class="num-cell">100.0%</td></tr></tbody>`;
+
+      // Benefits Table
+      document.getElementById('tbl-benefits').innerHTML =
+        `<thead><tr><th>${isAr ? 'مصدر العائد أو الوفر المالي' : 'Benefit / Cost-Saving Driver'}</th><th class="num-cell">${isAr ? 'السنة 1' : 'Year 1'}</th><th class="num-cell">${isAr ? 'السنة 2' : 'Year 2'}</th><th class="num-cell">${isAr ? 'السنة 3' : 'Year 3'}</th><th class="num-cell">${isAr ? 'الإجمالي (3 سنوات)' : '3-Year Total'}</th></tr></thead>` +
+        `<tbody>${BENEFITS_TABLE.map(b => `<tr><td>${esc(isAr ? b.ar : b.en)}</td><td class="num-cell">${fmtUsd(b.y1)}</td><td class="num-cell">${fmtUsd(b.y2)}</td><td class="num-cell">${fmtUsd(b.y3)}</td><td class="num-cell num-pos">${fmtUsd(b.tot)}</td></tr>`).join('')}` +
+        `<tr class="total-row"><td>${isAr ? 'إجمالي العوائد والوفورات السنوية' : 'Total Annual Benefits & Savings'}</td><td class="num-cell">$350,000</td><td class="num-cell">$420,000</td><td class="num-cell">$420,000</td><td class="num-cell num-pos">$1,190,000</td></tr></tbody>`;
+
+      // Cash Flow & DCF Table
+      document.getElementById('tbl-cashflow').innerHTML =
+        `<thead><tr><th>${isAr ? 'البيان المالي (USD)' : 'Financial Line (USD)'}</th><th class="num-cell">${isAr ? 'السنة 0' : 'Year 0'}</th><th class="num-cell">${isAr ? 'السنة 1' : 'Year 1'}</th><th class="num-cell">${isAr ? 'السنة 2' : 'Year 2'}</th><th class="num-cell">${isAr ? 'السنة 3' : 'Year 3'}</th><th class="num-cell">${isAr ? 'الإجمالي' : 'Total'}</th></tr></thead>` +
+        `<tbody>` +
+        `<tr><td>${isAr ? 'العوائد والوفورات (Inflows)' : 'Benefits & Inflows'}</td><td class="num-cell">$0</td><td class="num-cell">$350,000</td><td class="num-cell">$420,000</td><td class="num-cell">$420,000</td><td class="num-cell num-pos">$1,190,000</td></tr>` +
+        `<tr><td>${isAr ? 'التكاليف الكلية (CAPEX + OPEX)' : 'Total Costs (CAPEX + OPEX)'}</td><td class="num-cell num-neg">($250,000)</td><td class="num-cell num-neg">($60,000)</td><td class="num-cell num-neg">($60,000)</td><td class="num-cell num-neg">($60,000)</td><td class="num-cell num-neg">($430,000)</td></tr>` +
+        `<tr><td><strong>${isAr ? 'صافي التدفق النقدي (Net CF)' : 'Net Cash Flow'}</strong></td><td class="num-cell num-neg">($250,000)</td><td class="num-cell num-pos">$290,000</td><td class="num-cell num-pos">$360,000</td><td class="num-cell num-pos">$360,000</td><td class="num-cell num-pos">$760,000</td></tr>` +
+        `<tr><td>${isAr ? 'التدفق التراكمي (Cumulative)' : 'Cumulative Cash Flow'}</td><td class="num-cell num-neg">($250,000)</td><td class="num-cell num-pos">$40,000</td><td class="num-cell num-pos">$400,000</td><td class="num-cell num-pos">$760,000</td><td class="num-cell num-pos">$760,000</td></tr>` +
+        `<tr><td>${isAr ? 'معامل الخصم (10%)' : 'Discount Factor (10%)'}</td><td class="num-cell">1.0000</td><td class="num-cell">0.9091</td><td class="num-cell">0.8264</td><td class="num-cell">0.7513</td><td class="num-cell">—</td></tr>` +
+        `<tr class="total-row"><td>${isAr ? 'القيمة الحالية الصافية (PV / NPV)' : 'Present Value (PV / NPV)'}</td><td class="num-cell num-neg">($250,000)</td><td class="num-cell num-pos">$263,636</td><td class="num-cell num-pos">$297,521</td><td class="num-cell num-pos">$270,473</td><td class="num-cell num-pos">$581,630</td></tr>` +
+        `</tbody>`;
+
+      // Roadmap Gantt
+      document.getElementById('roadmap-list').innerHTML = ROADMAP_DATA.map(r =>
+        `<div class="road-row"><div><div style="font-size:13.5px;font-weight:700;color:var(--text-main);">${esc(isAr ? r.phaseAr : r.phaseEn)}</div><div style="font-size:12px;color:var(--text-muted);margin-top:3px;">${esc(isAr ? r.descAr : r.descEn)}</div></div>` +
+        `<div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-bottom:5px;"><span>${esc(isAr ? r.timeAr : r.timeEn)}</span><span class="font-mono" dir="ltr">24w</span></div>` +
+        `<div class="gantt-track"><div class="gantt-bar ${r.alt ? 'alt' : ''}" style="left:${r.startPct}%;width:${r.widthPct}%;">${r.widthPct > 20 ? '8w' : '4w'}</div></div></div></div>`
+      ).join('');
+
+      // Team Table
+      document.getElementById('tbl-team').innerHTML =
+        `<thead><tr><th>${isAr ? 'الدور الوظيفي' : 'Role'}</th><th class="num-cell">${isAr ? 'العدد' : 'Count'}</th><th>${isAr ? 'المسؤولية المحورية' : 'Core Responsibility'}</th></tr></thead>` +
+        `<tbody>${TEAM_DATA.map(t => `<tr><td><strong>${esc(isAr ? t.roleAr : t.roleEn)}</strong></td><td class="num-cell">${esc(t.cnt)}</td><td style="color:var(--text-muted);">${esc(isAr ? t.respAr : t.respEn)}</td></tr>`).join('')}</tbody>`;
+
+      // Risks Table (Filtered)
+      renderRiskTable();
+
+      // Verdict Table
+      document.getElementById('tbl-verdict').innerHTML =
+        `<thead><tr><th>${isAr ? 'بُعد الجدوى' : 'Dimension'}</th><th>${isAr ? 'التقييم' : 'Verdict'}</th><th>${isAr ? 'المبرر الحاسم' : 'Key Rationale'}</th></tr></thead>` +
+        `<tbody>${VERDICT_ROWS.map(v => `<tr><td><strong>${esc(isAr ? v.dimAr : v.dimEn)}</strong></td><td><span class="tag-pill">${esc(isAr ? v.resAr : v.resEn)}</span></td><td style="color:var(--text-muted);font-size:12.5px;">${esc(isAr ? v.whyAr : v.whyEn)}</td></tr>`).join('')}</tbody>`;
+    }
+
+    function renderRiskTable() {
+      const isAr = state.lang === 'ar';
+      const rows = RISKS_DATA.filter(r => state.riskFilter === 'all' || r.level === state.riskFilter);
+      document.getElementById('tbl-risks').innerHTML =
+        `<thead><tr><th>${isAr ? 'المخاطرة' : 'Risk'}</th><th>${isAr ? 'الفئة' : 'Category'}</th><th>${isAr ? 'الاحتمال / الأثر' : 'Prob / Impact'}</th><th>${isAr ? 'المستوى' : 'Level'}</th><th>${isAr ? 'خطة التخفيف والاستجابة' : 'Mitigation Plan'}</th></tr></thead>` +
+        `<tbody>${rows.map(r => {
+          const pillCls = r.level === 'critical' ? 'tag-pill alt' : (r.level === 'high' ? 'tag-pill' : 'tag-pill neutral');
+          return `<tr><td><strong>${esc(isAr ? r.riskAr : r.riskEn)}</strong></td><td>${esc(isAr ? r.catAr : r.catEn)}</td><td style="white-space:nowrap;">${esc(isAr ? r.probAr : r.probEn)} / ${esc(isAr ? r.impAr : r.impEn)}</td><td><span class="${pillCls}">${esc(isAr ? r.lvlAr : r.lvlEn)}</span></td><td style="color:var(--text-muted);font-size:12.5px;">${esc(isAr ? r.mitAr : r.mitEn)}</td></tr>`;
+        }).join('')}</tbody>`;
+    }
+
+    function renderSocial() {
+      const isAr = state.lang === 'ar';
+      document.getElementById('footer-social-links').innerHTML = SOCIAL_LINKS.map(s =>
+        `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" title="${esc(s.title)}" class="social-link ${s.cta ? 'cta' : 'icon-only'}">${s.icon}${s.cta ? `<span>${esc(isAr ? s.labelAr : s.labelEn)}</span>` : ''}</a>`
+      ).join('');
+    }
+
+    function syncControls() {
+      document.querySelectorAll('.color-input[data-var]').forEach(inp => {
+        const k = inp.dataset.var;
+        const v = getCurrentVal(k).toUpperCase();
+        if (/^#[0-9A-F]{6}$/.test(v)) inp.value = v;
+        const lbl = document.getElementById('hex-' + k.slice(2));
+        if (lbl) lbl.textContent = inp.value.toUpperCase();
+      });
+      const sp = Number(getCurrentVal('--motion-speed') || 1.0);
+      document.getElementById('inp-speed').value = isNaN(sp) ? 1.0 : sp;
+      document.getElementById('val-speed').textContent = sp.toFixed(1) + '×';
+      const km = document.documentElement.getAttribute('data-kashida') || 'justify';
+      document.querySelectorAll('[data-kmode]').forEach(b => b.classList.toggle('active', b.dataset.kmode === km));
+      document.getElementById('studio-css-preview').textContent = buildRootBlock();
+    }
+
+    function savePalette() {
+      const out = {};
+      Object.keys(DEFAULTS).forEach(k => { out[k] = getCurrentVal(k); });
+      try { localStorage.setItem('altalla_dm_marsa_palette', JSON.stringify(out)); } catch (e) {}
+    }
+
+    function copyRootCss() {
+      const txt = buildRootBlock();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(state.lang === 'ar' ? 'تم نسخ أكواد :root' : ':root CSS copied'));
+      }
+    }
+
+    function replayMotion() {
+      document.querySelectorAll('.dm-card, .svg-line-path').forEach(el => {
+        el.style.animation = 'none';
+        void el.offsetHeight;
+        el.style.animation = '';
+      });
+    }
+
+    function applyLang() {
+      const t = I18N[state.lang];
+      document.documentElement.dir = t.dir;
+      document.documentElement.lang = state.lang;
+      document.getElementById('btn-lang').textContent = t.langBtn;
+      document.getElementById('footer-credit').textContent = t.footerCredit;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        if (t[el.dataset.i18n]) el.textContent = t[el.dataset.i18n];
+      });
+      renderOverviewCharts();
+      renderScenarioChart();
+      renderAllContent();
+      renderSocial();
+    }
+
+    function openStudio() {
+      syncControls();
+      document.getElementById('drawer-backdrop').classList.add('open');
+      document.getElementById('studio-drawer').classList.add('open');
+      document.body.classList.add('drawer-locked');
+    }
+
+    function closeStudio() {
+      document.getElementById('drawer-backdrop').classList.remove('open');
+      document.getElementById('studio-drawer').classList.remove('open');
+      document.body.classList.remove('drawer-locked');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Top Underline Tabs
+      document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.dataset.panel !== target));
+          replayMotion();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Scenario Switcher
+      document.querySelectorAll('#scenario-pills [data-scen]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.scenario = btn.dataset.scen;
+          document.querySelectorAll('#scenario-pills [data-scen]').forEach(b => b.classList.toggle('active-seg', b === btn));
+          renderScenarioChart();
+        });
+      });
+
+      // Risk Matrix Filter
+      document.querySelectorAll('#risk-filters [data-rfilter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.riskFilter = btn.dataset.rfilter;
+          document.querySelectorAll('#risk-filters [data-rfilter]').forEach(b => b.classList.toggle('active-seg', b === btn));
+          renderRiskTable();
+        });
+      });
+
+      document.getElementById('btn-open-studio').addEventListener('click', openStudio);
+      document.getElementById('btn-close-studio').addEventListener('click', closeStudio);
+      document.getElementById('drawer-backdrop').addEventListener('click', closeStudio);
+      document.getElementById('btn-replay').addEventListener('click', replayMotion);
+      document.getElementById('btn-copy-vars').addEventListener('click', copyRootCss);
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+      document.getElementById('btn-lang').addEventListener('click', () => {
+        state.lang = state.lang === 'ar' ? 'en' : 'ar';
+        applyLang();
+      });
+
+      document.querySelectorAll('.color-input[data-var]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const k = inp.dataset.var, v = inp.value.toUpperCase();
+          document.documentElement.style.setProperty(k, v);
+          if (k === '--bg-canvas') {
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', v);
+          }
+          syncControls(); savePalette();
+        });
+      });
+
+      document.getElementById('inp-speed').addEventListener('input', e => {
+        document.documentElement.style.setProperty('--motion-speed', Number(e.target.value).toFixed(1));
+        syncControls(); savePalette();
+      });
+
+      document.querySelectorAll('[data-kmode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = btn.dataset.kmode;
+          document.documentElement.setAttribute('data-kashida', m);
+          try { localStorage.setItem('altalla_dm_marsa_kashida', m); } catch (e) {}
+          syncControls();
+        });
+      });
+
+      document.getElementById('btn-reset-vars').addEventListener('click', () => {
+        Object.keys(DEFAULTS).forEach(k => document.documentElement.style.setProperty(k, DEFAULTS[k]));
+        document.documentElement.setAttribute('data-kashida', 'justify');
+        try { localStorage.removeItem('altalla_dm_marsa_palette'); localStorage.removeItem('altalla_dm_marsa_kashida'); } catch (e) {}
+        syncControls();
+        showToast(state.lang === 'ar' ? 'تمت إعادة الضبط الافتراضي' : 'Defaults restored');
+      });
+
+      window.addEventListener('keydown', e => { if (e.key === 'Escape') closeStudio(); });
+      applyLang();
+      syncControls();
+    });
+  </script>
+</body>
+</html>
