@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#141726" />
+  <title>بايثونيا | منصة تعلم بايثون التفاعلية</title>
+
+  <!-- Google Fonts: IBM Plex Sans Arabic & Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Pyodide (Async CPython in Browser) -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js" async></script>
+
+  <style>
+    :root {
+      --bg-canvas: #141726;
+      --bg-shell: #1B1F33;
+      --bg-card: #22273E;
+      --bg-elevated: #2A304C;
+      --bg-code: #101320;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --accent: #6C84F5;
+      --accent-hover: #7F95FF;
+      --accent-soft: rgba(108, 132, 245, 0.14);
+      --success: #34D399;
+      --warning: #FBBF24;
+      --error: #F87171;
+      --light-card: #F4F6FC;
+      --light-text: #1B1F33;
+      --text-primary: #F8FAFC;
+      --text-secondary: #9BA3C2;
+      --text-muted: #6E7799;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+
+    .font-code {
+      font-family: 'Fira Code', monospace;
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+    }
+
+    .font-num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Surfaces */
+    .surface-shell {
+      background-color: var(--bg-shell);
+      border-color: var(--border-hairline);
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+    }
+
+    .surface-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+    }
+
+    .surface-light {
+      background-color: var(--light-card);
+      color: var(--light-text);
+      border-radius: 18px;
+    }
+
+    .code-box {
+      background-color: var(--bg-code);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      color: #E2E8F0;
+      direction: ltr;
+      text-align: left;
+      font-family: 'Fira Code', monospace;
+    }
+
+    /* Sidebar Navigation */
+    .nav-item {
+      position: relative;
+      color: var(--text-secondary);
+      border-radius: 14px;
+      min-height: 44px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-item:hover {
+      color: #FFFFFF;
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+    .nav-item.active {
+      color: #FFFFFF;
+      background-color: var(--bg-elevated);
+    }
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      right: -12px;
+      top: 22%;
+      bottom: 22%;
+      width: 4px;
+      border-radius: 4px 0 0 4px;
+      background-color: var(--accent);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+      border-radius: 14px;
+      min-height: 44px;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-elevated);
+      color: #F8FAFC;
+      font-weight: 500;
+      border-radius: 14px;
+      min-height: 44px;
+      border: 1px solid var(--border-hairline);
+      transition: background-color 0.15s ease;
+    }
+    .btn-secondary:hover {
+      background-color: #353D60;
+    }
+
+    /* Guided Roadmap Nodes */
+    .roadmap-node {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .roadmap-node.completed {
+      background-color: rgba(52, 211, 153, 0.16);
+      color: var(--success);
+      border: 1.5px solid rgba(52, 211, 153, 0.45);
+    }
+    .roadmap-node.current {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 0 0 6px rgba(108, 132, 245, 0.24);
+      animation: nodePulse 2.4s infinite;
+    }
+    .roadmap-node.available {
+      background-color: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+    }
+    @keyframes nodePulse {
+      0%, 100% { box-shadow: 0 0 0 5px rgba(108, 132, 245, 0.22); }
+      50% { box-shadow: 0 0 0 10px rgba(108, 132, 245, 0.08); }
+    }
+
+    /* Tap-to-Code Tokens */
+    .code-token {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: 'Fira Code', monospace;
+      background-color: var(--bg-elevated);
+      color: #FFFFFF;
+      border: 1.5px solid #444D74;
+      border-radius: 12px;
+      min-height: 44px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+    .code-token:hover:not(:disabled) {
+      border-color: var(--accent);
+      background-color: #363F64;
+    }
+    .code-token:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+    .code-token.is-used {
+      opacity: 0.28;
+      border-style: dashed;
+      cursor: default;
+    }
+    .code-token.is-placed {
+      background-color: rgba(108, 132, 245, 0.2);
+      border-color: var(--accent);
+    }
+
+    /* Mobile Symbol Toolbar */
+    .symbol-key {
+      direction: ltr;
+      font-family: 'Fira Code', monospace;
+      background-color: var(--bg-elevated);
+      color: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      min-width: 40px;
+      min-height: 38px;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .symbol-key:active {
+      background-color: var(--accent);
+    }
+
+    /* Bug Hunter Lines */
+    .bug-line {
+      direction: ltr;
+      font-family: 'Fira Code', monospace;
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .bug-line:hover {
+      background-color: rgba(108, 132, 245, 0.12);
+    }
+    .bug-line.selected {
+      background-color: rgba(248, 113, 113, 0.16);
+      border-color: var(--error);
+    }
+
+    /* Mobile Safe Area & Fullscreen Lesson */
+    .mobile-bottom-nav {
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
+    }
+    .main-scroll-area {
+      padding-bottom: 96px;
+    }
+    @media (min-width: 1024px) {
+      .main-scroll-area {
+        padding-bottom: 32px;
+      }
+    }
+    .lesson-overlay {
+      height: 100dvh;
+      max-height: 100dvh;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #343C5E; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    @media print {
+      body * { visibility: hidden; }
+      #certificateModal, #certificateModal * { visibility: visible; }
+      #certificateModal { position: fixed; inset: 0; background: #FFFFFF !important; padding: 24px; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== MOBILE TOP BAR (< 1024px) ==================== -->
+  <header class="lg:hidden sticky top-0 z-30 surface-shell border-b px-4 py-3 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background: var(--accent);">
+        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <div class="truncate">
+        <div class="font-bold text-sm text-white leading-none">بايثونيا</div>
+        <div class="text-[11px] text-[#9BA3C2] mt-0.5 truncate">الموسم الأول — بايثون</div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 shrink-0">
+      <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-num font-semibold" style="background: var(--bg-card); color: var(--warning);">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        <span class="js-streak">1</span>
+      </div>
+      <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-num font-semibold" style="background: var(--bg-card); color: var(--accent);">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span class="js-xp">0</span>
+      </div>
+      <button onclick="openAuthModal()" class="w-9 h-9 rounded-xl flex items-center justify-center text-white" style="background: var(--bg-card);" aria-label="حسابي">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== DESKTOP & APP SHELL ==================== -->
+  <div class="flex-1 flex min-h-0">
+
+    <!-- FIXED RIGHT SIDEBAR (Desktop >= 1024px) -->
+    <aside class="hidden lg:flex flex-col w-[260px] shrink-0 surface-shell border-l p-5 justify-between sticky top-0 h-screen">
+      <div>
+        <!-- Brand -->
+        <div class="flex items-center gap-3 px-2 mb-8">
+          <div class="w-10 h-10 rounded-2xl flex items-center justify-center" style="background: var(--accent);">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div>
+            <h1 class="text-base font-bold text-white leading-tight">بايثونيا</h1>
+            <p class="text-[11px] text-[#9BA3C2]">منصة تعلم بايثون</p>
+          </div>
+        </div>
+
+        <!-- 5 Focused Navigation Items -->
+        <nav class="space-y-1.5" id="desktopNav">
+          <button onclick="switchTab('season1')" data-tab="season1" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+            <span>مسار الموسم الأول</span>
+          </button>
+
+          <button onclick="switchTab('roadmaps')" data-tab="roadmaps" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+            <span>خرائط المواسم</span>
+          </button>
+
+          <button onclick="switchTab('playground')" data-tab="playground" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <span>المختبر الحر</span>
+          </button>
+
+          <button onclick="switchTab('review')" data-tab="review" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 text-sm font-medium">
+            <span class="flex items-center gap-3">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+              <span>مراجعة الأخطاء</span>
+            </span>
+            <span id="sidebarMistakeBadge" class="hidden px-2 py-0.5 text-[11px] font-num font-bold rounded-full bg-[#F87171]/20 text-[#F87171]">0</span>
+          </button>
+
+          <!-- TEMP_EXAM_PREP Sidebar Nav -->
+          <button id="navExamDesktop" onclick="switchTab('exam')" data-tab="exam" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 text-sm font-medium">
+            <span class="flex items-center gap-3">
+              <svg class="w-5 h-5 shrink-0 text-[#FBBF24]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>التجهيز للفحص</span>
+            </span>
+            <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-[#FBBF24]/15 text-[#FBBF24]">مؤقت</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Engine & Account Status -->
+      <div class="space-y-3 pt-4 border-t" style="border-color: var(--border-hairline);">
+        <div class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs" style="background: var(--bg-card); color: var(--text-secondary);">
+          <span id="pyodideDot" class="w-2 h-2 rounded-full bg-[#34D399] shrink-0"></span>
+          <span id="pyodideText" class="truncate">محرك بايثون جاهز</span>
+        </div>
+        <button onclick="openAuthModal()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-[#9BA3C2] hover:text-white hover:bg-white/5 transition">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="js-account-btn-label">حفظ التقدم</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- DESKTOP TOP BAR -->
+      <header class="hidden lg:flex items-center justify-between gap-4 px-8 py-4 surface-shell border-b sticky top-0 z-20">
+        <!-- Live Lesson Search -->
+        <div class="relative w-full max-w-md">
+          <svg class="w-4 h-4 text-[#6E7799] absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="globalSearchInput" type="text" oninput="handleSearch(this.value)" placeholder="ابحث في دروس الموسم الأول..." class="w-full pr-11 pl-4 py-2.5 rounded-full text-sm text-white placeholder-[#6E7799] focus:outline-none focus:ring-2 focus:ring-[#6C84F5]/60 transition" style="background: var(--bg-card); border: 1px solid var(--border-hairline);" />
+          <div id="searchResultsBox" class="hidden absolute right-0 left-0 top-12 z-40 rounded-2xl p-2 shadow-2xl space-y-1" style="background: var(--bg-elevated); border: 1px solid var(--border-hairline);"></div>
+        </div>
+
+        <!-- Status & Account -->
+        <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-num font-semibold" style="background: var(--bg-card); color: var(--warning);" title="أيام المتابعة">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            <span class="js-streak">1</span>
+          </div>
+
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-num font-semibold" style="background: var(--bg-card); color: var(--accent);" title="نقاط الخبرة">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span class="js-xp">0</span>
+            <span>XP</span>
+          </div>
+
+          <button onclick="toggleFreeMode()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-num font-semibold hover:brightness-110 transition" style="background: var(--bg-card); color: var(--error);" title="تبديل الوضع الحر">
+            <span class="js-hearts-icon flex items-center"></span>
+            <span class="js-hearts-text">5</span>
+          </button>
+
+          <button onclick="openAuthModal()" class="flex items-center gap-2.5 pr-1.5 pl-3.5 py-1 rounded-full hover:brightness-110 transition" style="background: var(--bg-card); border: 1px solid var(--border-hairline);">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background: var(--accent);">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div class="text-right">
+              <div class="text-xs font-semibold text-white leading-tight js-username">طالب زائر</div>
+              <div class="text-[10px] text-[#9BA3C2] js-account-status">انقر لحفظ التقدم</div>
+            </div>
+          </button>
+        </div>
+      </header>
+
+      <!-- ==================== MAIN VIEWS ==================== -->
+      <main class="main-scroll-area flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto">
+
+        <!-- ==================== VIEW 1: GUIDED SEASON 1 ROADMAP ==================== -->
+        <section id="view-season1" class="tab-view space-y-7">
+
+          <!-- Action-First Hero Card -->
+          <div class="surface-light p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xl">
+            <div class="space-y-2.5 flex-1">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold" style="background: rgba(108, 132, 245, 0.14); color: #4A63E0;">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>الموسم الأول — المسار التأسيسي</span>
+              </div>
+              <h2 id="heroCurrentStepTitle" class="text-xl sm:text-2xl font-bold leading-snug">
+                أنت هنا: الدرس 1 — لماذا نتعلم بايثون وبيئة العمل
+              </h2>
+              <div class="flex items-center gap-3 pt-1">
+                <div class="flex-1 max-w-xs h-2.5 rounded-full overflow-hidden" style="background: #DCE2F2;">
+                  <div id="heroProgressBar" class="h-full rounded-full transition-all duration-500" style="background: var(--accent); width: 0%;"></div>
+                </div>
+                <span id="heroProgressLabel" class="text-xs font-num font-bold text-[#4B5563]">0 / 10 دروس مكتملة</span>
+              </div>
+            </div>
+
+            <button onclick="startCurrentActiveLesson()" class="btn-primary px-6 py-3.5 text-sm flex items-center justify-center gap-2 shrink-0 w-full sm:w-auto shadow-lg">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              <span>متابعة التعلم</span>
+            </button>
+          </div>
+
+          <!-- TEMP_EXAM_PREP Compact Banner -->
+          <div id="examQuickBanner" class="surface-card p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4" style="border-color: rgba(251, 191, 36, 0.35);">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0" style="background: rgba(251, 191, 36, 0.15); color: var(--warning);">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-sm font-bold text-white">التجهيز للفحص غداً</h3>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#FBBF24]/15 text-[#FBBF24]">مؤقت</span>
+                </div>
+                <p class="text-xs text-[#9BA3C2] mt-0.5">بطاقات الأفخاخ الامتحانية للمحاضرات الـ 10 + محاكي فحص من 20 سؤالاً مع تقرير تشخيصي.</p>
+              </div>
+            </div>
+            <button onclick="switchTab('exam')" class="px-4 py-2.5 rounded-xl text-xs font-bold shrink-0 w-full sm:w-auto min-h-[44px]" style="background: var(--warning); color: #141726;">
+              فتح التجهيز للفحص
+            </button>
+          </div>
+
+          <!-- 4-Phase Guided Visual Roadmap -->
+          <div id="season1RoadmapContainer" class="space-y-6"></div>
+
+          <!-- End of Season Milestone Card -->
+          <div class="surface-card p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background: var(--accent-soft); color: var(--accent);">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white">ختام الموسم الأول والشهادة</h3>
+                <p id="certMilestoneStatus" class="text-xs text-[#9BA3C2] mt-0.5">أكمل الدروس الـ 10 لإصدار شهادة إتمام قابلة للطباعة باسمك.</p>
+              </div>
+            </div>
+            <button onclick="handleCertificateClick()" class="btn-secondary px-5 py-2.5 text-xs shrink-0 w-full sm:w-auto">عرض الشهادة</button>
+          </div>
+
+        </section>
+
+        <!-- ==================== VIEW 2: MULTI-SEASON ROADMAPS ==================== -->
+        <section id="view-roadmaps" class="tab-view hidden space-y-6">
+          <div>
+            <h2 class="text-2xl font-bold text-white">خرائط المواسم</h2>
+            <p class="text-sm text-[#9BA3C2] mt-1">مسار التطور الكامل في بايثونيا من الأساسيات حتى بناء الأنظمة والمشاريع الحقيقية.</p>
+          </div>
+
+          <!-- Season Selector Cards -->
+          <div id="seasonsSelectorGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+
+          <!-- Selected Season Detailed Roadmap -->
+          <div id="selectedSeasonDetail" class="surface-card p-6 space-y-6"></div>
+        </section>
+
+        <!-- ==================== VIEW 3: STANDALONE PLAYGROUND ==================== -->
+        <section id="view-playground" class="tab-view hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-bold text-white">المختبر الحر</h2>
+              <p class="text-xs text-[#9BA3C2] mt-1">مساحة لتجربة شيفرات بايثون مباشرة مع شرح واضح للأخطاء بالعربية.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="loadPlaygroundTemplate('strings')" class="btn-secondary px-3 py-2 text-xs">النصوص</button>
+              <button onclick="loadPlaygroundTemplate('lists')" class="btn-secondary px-3 py-2 text-xs">القوائم</button>
+              <button onclick="loadPlaygroundTemplate('dict')" class="btn-secondary px-3 py-2 text-xs">القواميس</button>
+              <button onclick="loadPlaygroundTemplate('oop')" class="btn-secondary px-3 py-2 text-xs">الكلاسات</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="surface-card overflow-hidden flex flex-col">
+              <div class="px-4 py-3 flex items-center justify-between border-b" style="border-color: var(--border-hairline);">
+                <span class="text-xs font-code text-[#9BA3C2]">main.py</span>
+                <div class="flex items-center gap-2">
+                  <button onclick="clearPlayground()" class="text-xs text-[#9BA3C2] hover:text-white px-2.5 py-1.5 rounded-lg">مسح</button>
+                  <button onclick="runPlaygroundCode()" class="btn-primary px-4 py-1.5 text-xs flex items-center gap-1.5 min-h-[38px]">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                    <span>تشغيل</span>
+                  </button>
+                </div>
+              </div>
+              <!-- Symbol Toolbar -->
+              <div class="px-3 py-2 flex items-center gap-1.5 overflow-x-auto border-b" style="background: var(--bg-shell); border-color: var(--border-hairline);" dir="ltr">
+                <button type="button" onclick="insertSymbol('playgroundEditor', '()')" class="symbol-key">()</button>
+                <button type="button" onclick="insertSymbol('playgroundEditor', '&quot;&quot;')" class="symbol-key">""</button>
+                <button type="button" onclick="insertSymbol('playgroundEditor', '\'\'')" class="symbol-key">''</button>
+                <button type="button" onclick="insertSymbol('playgroundEditor', ':')" class="symbol-key">:</button>
+                <button type="button" onclick="insertSymbol('playgroundEditor', '=')" class="symbol-key">=</button>
+                <button type="button" onclick="insertSymbol('playgroundEditor', '[]')" class="symbol-key">[]</button>
+                <button type="button" onclick="insertSymbol('playgroundEditor', '{}')" class="symbol-key">{}</button>
+                <button type="button" onclick="insertSymbol('playgroundEditor', '    ')" class="symbol-key">Tab</button>
+                <button type="button" onclick="insertSymbol('playgroundEditor', '\n')" class="symbol-key">Enter</button>
+              </div>
+              <textarea id="playgroundEditor" spellcheck="false" class="code-box w-full h-72 p-4 text-sm leading-relaxed focus:outline-none border-0 rounded-none resize-none">student = {"name": "Nour", "grade": 92}
+print(student.get("name"))
+print(student.get("age", "غير محدد"))</textarea>
+            </div>
+
+            <div class="surface-card overflow-hidden flex flex-col">
+              <div class="px-4 py-3 flex items-center justify-between border-b" style="border-color: var(--border-hairline);">
+                <span class="text-xs font-semibold text-[#9BA3C2]">المخرجات</span>
+                <span class="text-[11px] text-[#34D399]">جاهز</span>
+              </div>
+              <div id="playgroundOutput" class="code-box flex-1 min-h-[200px] p-4 text-sm whitespace-pre-wrap border-0 rounded-none"># اضغط "تشغيل" لعرض النتيجة...</div>
+              <div id="playgroundErrorExplain" class="hidden p-4 border-t text-xs leading-relaxed" style="background: rgba(248, 113, 113, 0.1); border-color: rgba(248, 113, 113, 0.25); color: #FECACA;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: SMART REVIEW ==================== -->
+        <section id="view-review" class="tab-view hidden space-y-5">
+          <div class="surface-card p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-bold text-white">مراجعة الأخطاء</h2>
+              <p class="text-xs text-[#9BA3C2] mt-1">تُجمع هنا تلقائياً جميع الأسئلة التي أخطأت فيها أثناء الدروس أو محاكي الفحص لإعادة التدرب عليها.</p>
+            </div>
+            <button id="startReviewSessionBtn" onclick="startReviewSession()" class="btn-primary px-5 py-2.5 text-xs shrink-0 disabled:opacity-40 disabled:pointer-events-none">بدء جلسة المراجعة</button>
+          </div>
+          <div id="reviewMistakesList" class="space-y-3"></div>
+        </section>
+
+        <!-- ==================== VIEW 5: TEMP EXAM PREP ==================== -->
+        <section id="view-exam" class="tab-view hidden space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h2 class="text-2xl font-bold text-white">التجهيز للفحص غداً</h2>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FBBF24]/15 text-[#FBBF24]">وضع مؤقت</span>
+              </div>
+              <p class="text-xs text-[#9BA3C2] mt-1">مراجعة مركزة لأفخاخ المحاضرات الـ 10 + محاكي فحص جامعي من 20 سؤالاً.</p>
+            </div>
+
+            <div class="flex items-center gap-1.5 p-1 rounded-2xl w-full sm:w-auto" style="background: var(--bg-card); border: 1px solid var(--border-hairline);">
+              <button onclick="switchExamSubTab('cards')" data-examtab="cards" class="exam-subtab flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-semibold bg-[#6C84F5] text-white transition">بطاقات الأفخاخ</button>
+              <button onclick="switchExamSubTab('simulator')" data-examtab="simulator" class="exam-subtab flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-semibold text-[#9BA3C2] hover:text-white transition">محاكي الفحص (20 سؤالاً)</button>
+            </div>
+          </div>
+
+          <div id="exam-sub-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+          <div id="exam-sub-simulator" class="hidden space-y-5">
+            <div class="surface-card p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div>
+                <h3 class="text-base font-bold text-white">محاكي الفحص الشامل</h3>
+                <p class="text-xs text-[#9BA3C2] mt-0.5">20 سؤالاً تغطي جميع المحاضرات الـ 10 مع مؤقت اختياري وتقرير تشخيصي لكل محاضرة.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+                <label class="flex items-center gap-2 text-xs text-[#9BA3C2] cursor-pointer">
+                  <input id="examTimerCheck" type="checkbox" checked class="accent-[#6C84F5]" />
+                  <span>مؤقت 20 دقيقة</span>
+                </label>
+                <button onclick="startFullExamSimulator()" class="btn-primary px-5 py-2.5 text-xs w-full sm:w-auto">بدء المحاكي</button>
+              </div>
+            </div>
+            <div id="examSimulatorWorkspace"></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE FIXED BOTTOM NAV (< 1024px) ==================== -->
+  <nav id="mobileNav" class="mobile-bottom-nav lg:hidden fixed bottom-0 inset-x-0 z-30 surface-shell border-t px-2 pt-2 grid grid-cols-5 gap-1">
+    <button onclick="switchTab('season1')" data-tab="season1" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] font-medium text-[#6C84F5] min-h-[48px]">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+      <span>المسار</span>
+    </button>
+    <button onclick="switchTab('roadmaps')" data-tab="roadmaps" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] font-medium text-[#9BA3C2] min-h-[48px]">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+      <span>المواسم</span>
+    </button>
+    <button onclick="switchTab('playground')" data-tab="playground" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] font-medium text-[#9BA3C2] min-h-[48px]">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      <span>المختبر</span>
+    </button>
+    <button onclick="switchTab('review')" data-tab="review" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] font-medium text-[#9BA3C2] min-h-[48px]">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+      <span>المراجعة</span>
+    </button>
+    <button id="navExamMobile" onclick="switchTab('exam')" data-tab="exam" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] font-medium text-[#FBBF24] min-h-[48px]">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>الفحص</span>
+    </button>
+  </nav>
+
+  <!-- ==================== FULLSCREEN 4-TAB LESSON WORKSPACE ==================== -->
+  <div id="lessonWorkspaceModal" class="lesson-overlay fixed inset-0 z-50 hidden flex-col" style="background: var(--bg-canvas);">
+    <!-- Top Header -->
+    <div class="px-4 sm:px-7 py-3.5 surface-shell border-b flex items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="closeLessonWorkspace()" class="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-white/10 text-[#9BA3C2] hover:text-white transition shrink-0" aria-label="إغلاق">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <div class="min-w-0">
+          <div id="wsLessonPhase" class="text-[11px] text-[#6C84F5] font-semibold truncate">المرحلة 1</div>
+          <h2 id="wsLessonTitle" class="text-sm sm:text-base font-bold text-white truncate">عنوان الدرس</h2>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="toggleFreeMode()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-num font-semibold" style="background: var(--bg-card); color: var(--error);">
+          <span class="js-hearts-icon flex items-center"></span>
+          <span class="js-hearts-text">5</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4-Tab Bar -->
+    <div class="px-4 sm:px-7 py-2.5 surface-shell border-b shrink-0 overflow-x-auto">
+      <div class="max-w-4xl mx-auto flex items-center gap-2 min-w-max">
+        <button onclick="switchLessonTab('explain')" data-ltab="explain" class="lesson-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#6C84F5] text-white transition min-h-[40px]">1. الشرح المركّز</button>
+        <button onclick="switchLessonTab('examples')" data-ltab="examples" class="lesson-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-[#9BA3C2] hover:text-white transition min-h-[40px]">2. أمثلة عملية</button>
+        <button onclick="switchLessonTab('pitfalls')" data-ltab="pitfalls" class="lesson-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-[#9BA3C2] hover:text-white transition min-h-[40px]">3. الأخطاء والملخص</button>
+        <button onclick="switchLessonTab('exercises')" data-ltab="exercises" class="lesson-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-[#9BA3C2] hover:text-white transition min-h-[40px]">4. التمارين التفاعلية</button>
+      </div>
+    </div>
+
+    <!-- Scrollable Lesson Body -->
+    <div id="wsLessonBody" class="flex-1 overflow-y-auto p-4 sm:p-7">
+      <div id="wsLessonInner" class="max-w-4xl mx-auto"></div>
+    </div>
+
+    <!-- Sticky Bottom Action Bar (Shown in Exercises Tab) -->
+    <div id="wsExerciseFooter" class="hidden px-4 sm:px-7 py-3.5 surface-shell border-t shrink-0" style="padding-bottom: max(14px, env(safe-area-inset-bottom));">
+      <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div id="wsFeedbackArea" class="flex items-center gap-2 text-xs sm:text-sm min-h-[24px] w-full sm:w-auto text-[#9BA3C2]">
+          أجب عن التمرين ثم اضغط «تحقق من النتيجة».
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <button id="wsCheckBtn" onclick="checkActiveExercise()" class="btn-primary flex-1 sm:flex-none px-7 py-2.5 text-sm">تحقق من النتيجة</button>
+          <button id="wsNextBtn" onclick="nextActiveExercise()" class="hidden btn-primary flex-1 sm:flex-none px-7 py-2.5 text-sm">التمرين التالي</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SIMPLE ACCOUNT MODAL ==================== -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="surface-card w-full max-w-md p-6 relative space-y-5">
+      <button onclick="closeAuthModal()" class="absolute top-4 left-4 w-9 h-9 rounded-lg flex items-center justify-center text-[#9BA3C2] hover:text-white hover:bg-white/10">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div>
+        <h3 class="text-lg font-bold text-white">حفظ التقدم</h3>
+        <p class="text-xs text-[#9BA3C2] mt-1">أدخل اسم مستخدم وكلمة مرور لحفظ تقدمك ونقاطك ومزامنتها.</p>
+      </div>
+      <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-[#9BA3C2] mb-1.5">اسم المستخدم</label>
+          <input id="authUsername" type="text" required minlength="2" maxlength="24" placeholder="مثال: ahmad_cs" class="w-full px-4 py-2.5 rounded-xl text-sm text-white placeholder-[#6E7799] focus:outline-none focus:ring-2 focus:ring-[#6C84F5]" style="background: var(--bg-code); border: 1px solid var(--border-hairline);" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-[#9BA3C2] mb-1.5">كلمة المرور</label>
+          <input id="authPassword" type="password" required minlength="4" placeholder="4 أحرف على الأقل" class="w-full px-4 py-2.5 rounded-xl text-sm text-white placeholder-[#6E7799] focus:outline-none focus:ring-2 focus:ring-[#6C84F5]" style="background: var(--bg-code); border: 1px solid var(--border-hairline);" />
+        </div>
+        <button type="submit" class="btn-primary w-full py-3 text-sm">حفظ الحساب</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CERTIFICATE MODAL ==================== -->
+  <div id="certificateModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-2xl rounded-3xl p-8 text-center space-y-5 relative" style="background: #F4F6FC; color: #1B1F33; border: 5px solid #6C84F5;">
+      <button onclick="closeCertificateModal()" class="no-print absolute top-4 left-4 w-9 h-9 rounded-lg flex items-center justify-center text-[#5A647E] hover:bg-black/10">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="text-xs font-bold tracking-wider text-[#4A63E0]">شهادة إتمام — منصة بايثونيا</div>
+      <h3 class="text-2xl sm:text-3xl font-bold">الموسم الأول: التأسيس المتين في بايثون</h3>
+      <p class="text-sm text-[#5A647E]">تُمنح هذه الشهادة للطالب:</p>
+      <div id="certUserName" class="text-2xl font-bold text-[#4A63E0]">طالب زائر</div>
+      <p class="text-sm text-[#5A647E] max-w-md mx-auto">لإتمامه جميع الدروس العشر والتطبيقات العملية من الأساسيات حتى البرمجة الكائنية والملفات.</p>
+      <div id="certDate" class="text-xs text-[#5A647E] font-num"></div>
+      <div class="no-print pt-2 flex items-center justify-center gap-3">
+        <button onclick="window.print()" class="btn-primary px-6 py-2.5 text-sm">طباعة / حفظ PDF</button>
+        <button onclick="closeCertificateModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#DCE2F2] text-[#1B1F33] min-h-[44px]">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastBox" class="fixed bottom-24 lg:bottom-6 left-4 right-4 sm:right-auto sm:left-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-medium text-white" style="background: var(--bg-elevated); border: 1px solid var(--accent);">
+    <span id="toastIcon" class="shrink-0"></span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // FEATURE FLAGS — Set TEMP_EXAM_PREP to false to cleanly remove Exam Prep
+    // =========================================================================
+    const FEATURES = {
+      TEMP_EXAM_PREP: true
+    };
+
+    // ==================== INLINE SVG ICONS (ZERO EMOJIS) ====================
+    const ICONS = {
+      heart: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+      infinity: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg>`,
+      check: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+      play: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>`,
+      code: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+      alert: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
+      copy: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+      undo: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>`,
+      trash: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>`,
+      x: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`
+    };
+
+    // ==================== SEASON 1: 4 PHASES, 10 LESSONS ====================
+    const PHASES = [
+      { id: 'p1', num: 1, title: 'المرحلة 1: التأسيس والبيانات الأساسية', lessonIds: ['l1', 'l2', 'l3'] },
+      { id: 'p2', num: 2, title: 'المرحلة 2: هياكل البيانات', lessonIds: ['l4', 'l5'] },
+      { id: 'p3', num: 3, title: 'المرحلة 3: المنطق والتحكم بالتدفق', lessonIds: ['l6', 'l7'] },
+      { id: 'p4', num: 4, title: 'المرحلة 4: الهيكلة والبرمجة المتقدمة', lessonIds: ['l8', 'l9', 'l10'] }
+    ];
+
+    const LESSONS = [
+      {
+        id: 'l1', num: 1, phaseId: 'p1', phaseLabel: 'المرحلة 1: التأسيس والبيانات الأساسية',
+        title: 'لماذا نتعلم بايثون وبيئة العمل', duration: '5 دقائق', xp: 30,
+        summary: 'المفسر، قواعد الصياغة الأساسية، التعليقات، وأول مخرج.',
+        explain: [
+          { h: 'كيف يعمل مفسر بايثون (Interpreter)', p: 'تُنفّذ بايثون الشيفرة سطراً بسطر عبر المفسر دون الحاجة لمرحلة ترجمة منفصلة. إذا وُجد خطأ صياغي في سطر ما يتوقف التنفيذ وتُعرض رسالة تحدد نوع الخطأ ومكانه.' },
+          { h: 'قواعد الصياغة والتعليقات', p: 'بايثون لغة حساسة لحالة الأحرف (Print تختلف عن print). نستخدم الرمز # لكتابة تعليق يوضّح الشيفرة ويتجاهله المفسر أثناء التشغيل.' }
+        ],
+        examples: [
+          { title: 'أول مخرج وتعليق', code: '# طباعة رسالة ترحيب\nprint("Hello Python")\nprint(2026)', explain: 'السطر الأول تعليق لا يُنفّذ، والسطران التاليان يطبعان نصاً ثم عدداً صحيحاً.', output: 'Hello Python\n2026' },
+          { title: 'العمليات الحسابية المباشرة', code: 'print(10 + 5)\nprint(7 / 2)\nprint(7 // 2)', explain: 'القسمة / تعيد عدداً عشرياً دائماً، بينما // تعيد القسمة الصحيحة.', output: '15\n3.5\n3' }
+        ],
+        pitfalls: [
+          { wrong: 'Print("Hello")', right: 'print("Hello")', note: 'بايثون حساسة لحالة الأحرف؛ الدالة الصحيحة تبدأ بحرف صغير.' },
+          { wrong: 'print("Hello)', right: 'print("Hello")', note: 'يجب إغلاق علامة التنصيص المطابقة في نهاية السلسلة النصية.' }
+        ],
+        cheatSheet: [
+          { cmd: 'print(x)', desc: 'طباعة القيمة x في المخرجات' },
+          { cmd: '# comment', desc: 'تعليق من سطر واحد يتجاهله المفسر' },
+          { cmd: 'a // b', desc: 'القسمة الصحيحة بدون باقٍ عشري' },
+          { cmd: 'a ** b', desc: 'الرفع للأس (القوة)' }
+        ],
+        exercises: [
+          { id: 'l1e1', type: 'tap', prompt: 'ركّب الشيفرة لطباعة النص "Hello":', tokens: ['print', '(', '"Hello"', ')'], answer: 'print("Hello")', hint: 'ابدأ بـ print ثم القوس المفتوح ثم "Hello" ثم القوس المغلق.' },
+          { id: 'l1e2', type: 'predict', prompt: 'ما ناتج تنفيذ الشيفرة التالية؟', code: 'print(6 / 2)', options: ['3', '3.0', '6/2', 'SyntaxError'], correctIndex: 1, explain: 'معامل القسمة العادية / يُرجع دائماً float.' },
+          { id: 'l1e3', type: 'bug', prompt: 'حدد السطر الخاطئ واختر التصحيح:', lines: ['# برنامج بسيط', 'Print("Hi")', 'print(10)'], bugLineIndex: 1, fixOptions: ['print("Hi")', 'PRINT("Hi")', 'print "Hi"'], correctFixIndex: 0 },
+          { id: 'l1e4', type: 'code', prompt: 'اطبع الكلمة Python بالضبط:', starterCode: '# اكتب أمر الطباعة هنا\n', expectedOutput: 'Python', hint: 'استخدم print("Python")' }
+        ]
+      },
+      {
+        id: 'l2', num: 2, phaseId: 'p1', phaseLabel: 'المرحلة 1: التأسيس والبيانات الأساسية',
+        title: 'المتغيرات والإدخال والإخراج', duration: '6 دقائق', xp: 30,
+        summary: 'المتغيرات، print مع sep و end، الدالة input، والأنواع int/float/str/bool.',
+        explain: [
+          { h: 'المتغيرات وأنواع البيانات', p: 'المتغير اسم يشير إلى قيمة في الذاكرة ويُنشأ بمجرد الإسناد (=). الأنواع الأساسية هي: int للأعداد الصحيحة، float للعشرية، str للنصوص، و bool للقيم المنطقية True/False.' },
+          { h: 'تنسيق الإخراج وتحويل الأنواع', p: 'تدعم print المعاملين sep لتحديد الفاصل بين القيم و end لتحديد نهاية السطر. أما الدالة input() فتُرجع دائماً نصاً (str)، لذا نستخدم int() أو float() عند الحاجة لعمليات حسابية.' }
+        ],
+        examples: [
+          { title: 'المتغيرات و sep / end', code: 'name = "Sara"\nage = 20\nprint(name, age, sep=" - ")', explain: 'المعامل sep يضع " - " بين القيم المطبوعة بدلاً من المسافة الافتراضية.', output: 'Sara - 20' },
+          { title: 'تحويل الأنواع (Casting)', code: 'raw = "15"\nnum = int(raw)\nprint(num + 5)', explain: 'تحويل السلسلة "15" إلى عدد صحيح يسمح بإجراء الجمع الحسابي.', output: '20' }
+        ],
+        pitfalls: [
+          { wrong: '1user = "Ali"', right: 'user1 = "Ali"', note: 'لا يجوز أن يبدأ اسم المتغير برقم.' },
+          { wrong: '"5" + 3', right: 'int("5") + 3', note: 'لا يمكن جمع نص مع عدد مباشرة؛ يجب تحويل النوع أولاً.' }
+        ],
+        cheatSheet: [
+          { cmd: 'type(x)', desc: 'معرفة نوع البيانات للمتغير x' },
+          { cmd: 'int(x) / float(x)', desc: 'التحويل إلى عدد صحيح أو عشري' },
+          { cmd: 'str(x) / bool(x)', desc: 'التحويل إلى نص أو قيمة منطقية' },
+          { cmd: 'print(a, b, sep="-")', desc: 'تحديد الفاصل بين القيم المطبوعة' }
+        ],
+        exercises: [
+          { id: 'l2e1', type: 'tap', prompt: 'أنشئ متغيراً باسم age وقيمته 21:', tokens: ['age', '=', '21'], answer: 'age=21', hint: 'اسم المتغير ثم = ثم القيمة.' },
+          { id: 'l2e2', type: 'predict', prompt: 'ما ناتج الشيفرة التالية؟', code: 'print(bool("False"), bool(""))', options: ['False False', 'True False', 'True True', 'False True'], correctIndex: 1, explain: 'أي نص غير فارغ قيمته المنطقية True، والنص الفارغ "" فقط False.' },
+          { id: 'l2e3', type: 'fill', prompt: 'أكمل الدالة لتحويل النص إلى عدد صحيح:', codeBefore: 'n = ', codeAfter: '("42")\nprint(n + 8)', answer: 'int', chips: ['int', 'str', 'bool', 'len'] },
+          { id: 'l2e4', type: 'code', prompt: 'أنشئ متغيراً score بقيمة 95 ثم اطبعه:', starterCode: 'score = 95\n', expectedOutput: '95', hint: 'أضف print(score)' }
+        ]
+      },
+      {
+        id: 'l3', num: 3, phaseId: 'p1', phaseLabel: 'المرحلة 1: التأسيس والبيانات الأساسية',
+        title: 'أسرار النصوص Strings', duration: '6 دقائق', xp: 35,
+        summary: 'الفهرسة الإيجابية والسلبية، التقطيع Slicing، الدوال النصية، و f-strings.',
+        explain: [
+          { h: 'الفهرسة والتقطيع (Indexing & Slicing)', p: 'تبدأ الفهرسة من 0 للحرف الأول، و -1 للحرف الأخير. الصيغة s[start:stop:step] تقتطع جزءاً من النص يشمل start ولا يشمل stop، ولعكس النص نستخدم s[::-1].' },
+          { h: 'عدم القابلية للتعديل والتوابع النصية', p: 'السلاسل النصية في بايثون غير قابلة للتعديل (Immutable)؛ أي تابع مثل upper() أو strip() أو replace() يُرجع سلسلة جديدة دون تغيير الأصل ما لم نُسنده.' }
+        ],
+        examples: [
+          { title: 'التقطيع والعكس', code: 's = "Python"\nprint(s[0], s[-1])\nprint(s[1:4])\nprint(s[::-1])', explain: 'استخراج الحرف الأول والأخير، ثم مقطع من الفهرس 1 حتى 3، ثم عكس النص.', output: 'P n\nyth\nnohtyP' },
+          { title: 'التنسيق بـ f-strings', code: 'lang = "Python"\nver = 3\nprint(f"{lang} {ver}")', explain: 'تسمح f-strings بدمج المتغيرات مباشرة داخل النص بوضوح وسرعة.', output: 'Python 3' }
+        ],
+        pitfalls: [
+          { wrong: 's = "hi"\ns.upper()\nprint(s)', right: 's = "hi"\ns = s.upper()\nprint(s)', note: 'التابع upper() لا يعدّل s في مكانه بل يعيد نصاً جديداً.' },
+          { wrong: 's = "abc"\ns[0] = "z"', right: 's = "z" + s[1:]', note: 'لا يمكن تعديل حرف واحد مباشرة لأن السلاسل Immutable.' }
+        ],
+        cheatSheet: [
+          { cmd: 's[a:b]', desc: 'تقطيع من الفهرس a حتى b-1' },
+          { cmd: 's.strip()', desc: 'إزالة الفراغات من البداية والنهاية' },
+          { cmd: 's.split(",")', desc: 'تقسيم النص إلى قائمة حسب الفاصل' },
+          { cmd: '"-".join(lst)', desc: 'دمج عناصر القائمة في نص واحد' }
+        ],
+        exercises: [
+          { id: 'l3e1', type: 'tap', prompt: 'ركّب طباعة آخر حرف في السلسلة word:', tokens: ['print', '(', 'word[-1]', ')'], answer: 'print(word[-1])', hint: 'الفهرس -1 يعيد الحرف الأخير.' },
+          { id: 'l3e2', type: 'predict', prompt: 'ما ناتج التقطيع التالي؟', code: 's = "ABCDEF"\nprint(s[1:4])', options: ['ABC', 'BCD', 'BCDE', 'CDE'], correctIndex: 1, explain: 'يشمل الفهرس 1 (B) و 2 (C) و 3 (D) ويتوقف قبل 4.' },
+          { id: 'l3e3', type: 'fill', prompt: 'أكمل الدالة لمعرفة طول السلسلة:', codeBefore: 'print(', codeAfter: '("Code"))', answer: 'len', chips: ['len', 'size', 'count', 'str'] },
+          { id: 'l3e4', type: 'code', prompt: 'اطبع طول السلسلة text:', starterCode: 'text = "Python"\n', expectedOutput: '6', hint: 'اكتب print(len(text))' }
+        ]
+      },
+      {
+        id: 'l4', num: 4, phaseId: 'p2', phaseLabel: 'المرحلة 2: هياكل البيانات',
+        title: 'القوائم والصفوف Lists & Tuples', duration: '6 دقائق', xp: 40,
+        summary: 'الإنشاء، التعديل، append/pop/sort، والفرق الجوهري بين List و Tuple.',
+        explain: [
+          { h: 'القوائم (Lists)', p: 'القائمة بنية مرتبة وقابلة للتعديل (Mutable) تُكتب داخل [ ]. يمكن إضافة عناصر بـ append() أو insert()، وحذفها بـ pop() أو remove()، وترتيبها بـ sort().' },
+          { h: 'الصفوف (Tuples) والنسخ بالمرجع', p: 'الصف (Tuple) يُكتب داخل ( ) وهو غير قابل للتعديل (Immutable)، مما يجعله مناسباً للبيانات الثابتة. انتبه: إسناد قائمة لأخرى (b = a) ينشئ مرجعاً لنفس القائمة وليس نسخة مستقلة.' }
+        ],
+        examples: [
+          { title: 'عمليات القوائم', code: 'nums = [10, 20]\nnums.append(30)\nprint(nums)\nprint(len(nums))', explain: 'append تضيف 30 في نهاية القائمة، و len تعيد عدد العناصر.', output: '[10, 20, 30]\n3' },
+          { title: 'النسخ المستقل vs المرجع', code: 'a = [1, 2]\nb = a.copy()\nb.append(3)\nprint(a)', explain: 'استخدام copy() يحمي القائمة الأصلية a من التعديلات على b.', output: '[1, 2]' }
+        ],
+        pitfalls: [
+          { wrong: 't = (1, 2)\nt[0] = 9', right: 'lst = [1, 2]\nlst[0] = 9', note: 'الصف Tuple غير قابل للتعديل ويرفع TypeError.' },
+          { wrong: 'b = a  # لنسخ قائمة', right: 'b = a.copy()', note: 'b = a يجعل المتغيرين يشيران لنفس القائمة في الذاكرة.' }
+        ],
+        cheatSheet: [
+          { cmd: 'lst.append(x)', desc: 'إضافة العنصر x في نهاية القائمة' },
+          { cmd: 'lst.pop()', desc: 'حذف وإرجاع آخر عنصر في القائمة' },
+          { cmd: 'lst.sort()', desc: 'ترتيب القائمة تصاعدياً في مكانها' },
+          { cmd: 'lst.copy()', desc: 'إنشاء نسخة مستقلة من القائمة' }
+        ],
+        exercises: [
+          { id: 'l4e1', type: 'tap', prompt: 'أنشئ قائمة باسم nums تحتوي 1, 2, 3:', tokens: ['nums', '=', '[', '1, 2, 3', ']'], answer: 'nums=[1, 2, 3]', hint: 'تُكتب القوائم داخل قوسين مربعين [ ].' },
+          { id: 'l4e2', type: 'predict', prompt: 'ما ناتج طباعة القائمة a؟', code: 'a = [1, 2]\nb = a\nb.append(3)\nprint(a)', options: ['[1, 2]', '[1, 2, 3]', '[3]', 'TypeError'], correctIndex: 1, explain: 'لأن b = a نسخ بالمرجع، فالتعديل على b ينعكس على a.' },
+          { id: 'l4e3', type: 'bug', prompt: 'حدد السطر الذي يسبب TypeError:', lines: ['t = (5, 6, 7)', 't[0] = 10', 'print(t)'], bugLineIndex: 1, fixOptions: ['t = (10, 6, 7)', 't.append(10)', 't[0] == 10'], correctFixIndex: 0 },
+          { id: 'l4e4', type: 'code', prompt: 'اطبع العنصر الأول في القائمة items:', starterCode: 'items = ["A", "B", "C"]\n', expectedOutput: 'A', hint: 'اكتب print(items[0])' }
+        ]
+      },
+      {
+        id: 'l5', num: 5, phaseId: 'p2', phaseLabel: 'المرحلة 2: هياكل البيانات',
+        title: 'القواميس Dictionaries', duration: '6 دقائق', xp: 40,
+        summary: 'أزواج المفتاح والقيمة، الوصول الآمن عبر .get()، التعديل، و keys/values/items.',
+        explain: [
+          { h: 'بنية القاموس', p: 'يُخزّن القاموس البيانات كأزواج مفتاح:قيمة داخل { }. المفاتيح يجب أن تكون فريدة وغير قابلة للتعديل (مثل النصوص أو الأعداد).' },
+          { h: 'الوصول الآمن عبر get()', p: 'الوصول عبر d["key"] يرفع KeyError إذا لم يكن المفتاح موجوداً، بينما d.get("key", default) يُرجع القيمة الافتراضية بأمان دون توقف البرنامج.' }
+        ],
+        examples: [
+          { title: 'إنشاء القاموس والوصول الآمن', code: 'user = {"name": "Ali", "id": 10}\nprint(user["name"])\nprint(user.get("age", 0))', explain: 'المفتاح age غير موجود لذا أعادت get() القيمة الافتراضية 0.', output: 'Ali\n0' },
+          { title: 'التعديل والإضافة', code: 'd = {"a": 1}\nd["b"] = 2\nprint(len(d))', explain: 'إسناد قيمة لمفتاح جديد يضيفه تلقائياً إلى القاموس.', output: '2' }
+        ],
+        pitfalls: [
+          { wrong: 'd = {"a": 1}\nprint(d["z"])', right: 'd = {"a": 1}\nprint(d.get("z"))', note: 'استخدام [] لمفتاح غير موجود يوقف البرنامج بـ KeyError.' },
+          { wrong: 'd = {[1, 2]: "x"}', right: 'd = {(1, 2): "x"}', note: 'لا يمكن استخدام List كمفتاح لأنها قابلة للتعديل؛ استخدم Tuple.' }
+        ],
+        cheatSheet: [
+          { cmd: 'd.get(k, def)', desc: 'جلب قيمة المفتاح بأمان مع قيمة افتراضية' },
+          { cmd: 'd.keys()', desc: 'عرض جميع مفاتيح القاموس' },
+          { cmd: 'd.values()', desc: 'عرض جميع القيم في القاموس' },
+          { cmd: 'd.items()', desc: 'عرض أزواج (المفتاح، القيمة)' }
+        ],
+        exercises: [
+          { id: 'l5e1', type: 'tap', prompt: 'ركّب استخراج قيمة المفتاح "id" من user:', tokens: ['print', '(', 'user["id"]', ')'], answer: 'print(user["id"])' },
+          { id: 'l5e2', type: 'predict', prompt: 'ماذا تطبع الشيفرة التالية؟', code: 'd = {"x": 5}\nprint(d.get("y", 99))', options: ['None', '5', '99', 'KeyError'], correctIndex: 2, explain: 'المفتاح y غير موجود فتعيد get() القيمة الافتراضية 99.' },
+          { id: 'l5e3', type: 'fill', prompt: 'أكمل المفتاح للوصول إلى الاسم:', codeBefore: 's = {"name": "Lina"}\nprint(s[', codeAfter: '])', answer: '"name"', chips: ['"name"', '0', 'name', '"Lina"'] },
+          { id: 'l5e4', type: 'code', prompt: 'اطبع قيمة المفتاح "id" من القاموس student:', starterCode: 'student = {"id": 101}\n', expectedOutput: '101', hint: 'اكتب print(student["id"])' }
+        ]
+      },
+      {
+        id: 'l6', num: 6, phaseId: 'p3', phaseLabel: 'المرحلة 3: المنطق والتحكم بالتدفق',
+        title: 'اتخاذ القرارات if / elif / else', duration: '6 دقائق', xp: 40,
+        summary: 'معاملات المقارنة والمنطق and/or/not، المسافة البادئة، والشروط المتداخلة.',
+        explain: [
+          { h: 'المقارنة والمسافة البادئة', p: 'تُستخدم == للمقارنة بين قيمتين، بينما = للإسناد. تعتمد بايثون على المسافة البادئة (4 مسافات) لتحديد الشيفرة التابعة لكل شرط، وتنتهي كل جملة شرطية بـ :.' },
+          { h: 'سلسلة if / elif / else', p: 'يفحص المفسر الشروط بالترتيب وينفّذ أول فرع يتحقق شرطه فقط، ثم يتجاوز بقية الفروع.' }
+        ],
+        examples: [
+          { title: 'تقييم الدرجة', code: 'mark = 82\nif mark >= 90:\n    print("A")\nelif mark >= 80:\n    print("B")\nelse:\n    print("C")', explain: 'الشرط الأول غير محقق، والثاني محقق فيطبع B ويتجاوز else.', output: 'B' },
+          { title: 'المعاملات المنطقية', code: 'age = 20\nhas_id = True\nif age >= 18 and has_id:\n    print("Allowed")', explain: 'المعامل and يتطلب تحقق كلا الشرطين معاً.', output: 'Allowed' }
+        ],
+        pitfalls: [
+          { wrong: 'if x = 5:', right: 'if x == 5:', note: '= للإسناد فقط، أما المساواة فتُكتب ==.' },
+          { wrong: 'if x > 0\n    print(x)', right: 'if x > 0:\n    print(x)', note: 'نسيان النقطتين الرأسيتين : يسبب SyntaxError.' }
+        ],
+        cheatSheet: [
+          { cmd: '== / !=', desc: 'يساوي / لا يساوي' },
+          { cmd: 'and / or / not', desc: 'الربط المنطقي (و / أو / نفي)' },
+          { cmd: 'if / elif / else', desc: 'التفرع الشرطي المتعدد' }
+        ],
+        exercises: [
+          { id: 'l6e1', type: 'tap', prompt: 'ركّب شرطاً يتحقق أن x أكبر من 10:', tokens: ['if', 'x', '>', '10', ':'], answer: 'if x>10:' },
+          { id: 'l6e2', type: 'predict', prompt: 'ما ناتج الشيفرة التالية؟', code: 'x = 12\nif x > 5:\n    print("A")\nelif x > 10:\n    print("B")', options: ['A ثم B', 'A فقط', 'B فقط', 'لا شيء'], correctIndex: 1, explain: 'بمجرد تحقق الشرط الأول if يتم تنفيذه وتُتجاوز elif.' },
+          { id: 'l6e3', type: 'bug', prompt: 'حدد السطر الخاطئ واختر التصحيح:', lines: ['x = 5', 'if x = 5:', '    print("OK")'], bugLineIndex: 1, fixOptions: ['if x == 5:', 'if x === 5:', 'if (x = 5):'], correctFixIndex: 0 },
+          { id: 'l6e4', type: 'code', prompt: 'أكمل الشيفرة لطباعة "Pass":', starterCode: 'mark = 75\nif mark >= 60:\n    ', expectedOutput: 'Pass', hint: 'اكتب print("Pass")' }
+        ]
+      },
+      {
+        id: 'l7', num: 7, phaseId: 'p3', phaseLabel: 'المرحلة 3: المنطق والتحكم بالتدفق',
+        title: 'التكرار الذكي for و while', duration: '7 دقائق', xp: 45,
+        summary: 'دالة range، التكرار على القوائم والنصوص، break و continue، وتجنب الحلقات اللانهائية.',
+        explain: [
+          { h: 'حلقة for ودالة range()', p: 'تُستخدم for للتكرار على عناصر قائمة أو نص أو مجال عددي عبر range(start, stop, step) الذي يتوقف دائماً قبل stop.' },
+          { h: 'حلقة while و break / continue', p: 'تستمر while طالما الشرط محقق، لذا يجب تحديث العداد بداخلها لتجنب التكرار اللانهائي. break تُنهي الحلقة فوراً، بينما continue تتخطى الدورة الحالية فقط.' }
+        ],
+        examples: [
+          { title: 'حلقة for مع range', code: 'for i in range(1, 4):\n    print(i)', explain: 'تطبع الأعداد 1 و 2 و 3 وتتوقف قبل 4.', output: '1\n2\n3' },
+          { title: 'تخطي قيمة باستخدام continue', code: 'for i in range(4):\n    if i == 2:\n        continue\n    print(i)', explain: 'تتخطى القيمة 2 وتكمل طباعة 0 و 1 و 3.', output: '0\n1\n3' }
+        ],
+        pitfalls: [
+          { wrong: 'range(5, 1)', right: 'range(5, 1, -1)', note: 'للعدّ التنازلي يجب تحديد خطوة سالبة -1 وإلا يكون المجال فارغاً.' },
+          { wrong: 'n = 1\nwhile n < 5:\n    print(n)', right: 'n = 1\nwhile n < 5:\n    print(n)\n    n += 1', note: 'نسيان تحديث المتغير n يسبب حلقة لا نهائية.' }
+        ],
+        cheatSheet: [
+          { cmd: 'range(n)', desc: 'أعداد من 0 إلى n-1' },
+          { cmd: 'break', desc: 'إيقاف الحلقة والخروج منها فوراً' },
+          { cmd: 'continue', desc: 'تخطي الدورة الحالية للانتقال للتالية' },
+          { cmd: 'enumerate(lst)', desc: 'التكرار مع الحصول على الفهرس والقيمة' }
+        ],
+        exercises: [
+          { id: 'l7e1', type: 'tap', prompt: 'ركّب رأس حلقة for تتكرر 3 مرات:', tokens: ['for', 'i', 'in', 'range(3)', ':'], answer: 'for i in range(3):' },
+          { id: 'l7e2', type: 'predict', prompt: 'ما آخر رقم يُطبع في الشيفرة التالية؟', code: 'for i in range(5):\n    if i == 2:\n        break\n    print(i)', options: ['0', '1', '2', '4'], correctIndex: 1, explain: 'عند i == 2 تتوقف الحلقة قبل الطباعة، فيكون آخر رقم مطبوع هو 1.' },
+          { id: 'l7e3', type: 'fill', prompt: 'أكمل الكلمة المفتاحية لبدء الحلقة:', codeBefore: 'n = 1\n', codeAfter: ' n <= 2:\n    print(n)\n    n += 1', answer: 'while', chips: ['while', 'for', 'loop', 'if'] },
+          { id: 'l7e4', type: 'code', prompt: 'أكمل الحلقة لطباعة قيمة i:', starterCode: 'for i in range(2):\n    ', expectedOutput: '0\n1', hint: 'اكتب print(i)' }
+        ]
+      },
+      {
+        id: 'l8', num: 8, phaseId: 'p4', phaseLabel: 'المرحلة 4: الهيكلة والبرمجة المتقدمة',
+        title: 'الدوال والوحدات Functions & Modules', duration: '7 دقائق', xp: 45,
+        summary: 'تعريف def، القيم الافتراضية، الفرق بين return و print، النطاق Scope، واستيراد الوحدات.',
+        explain: [
+          { h: 'تعريف الدوال والفرق بين return و print', p: 'تُعرّف الدالة بالكلمة def. الفرق الحاسم: print تعرض القيمة على الشاشة فقط، بينما return تُعيد النتيجة إلى موضع الاستدعاء لتخزينها أو استخدامها لاحقاً. الدالة بدون return تُعيد None.' },
+          { h: 'المعاملات الافتراضية والوحدات', p: 'تُكتب المعاملات الافتراضية بعد المعاملات الإجبارية. كما يمكن استيراد مكتبات قياسية مثل import math للاستفادة من دوال جاهزة مثل math.sqrt().' }
+        ],
+        examples: [
+          { title: 'دالة مع قيمة افتراضية و return', code: 'def add(a, b=5):\n    return a + b\n\nprint(add(3))\nprint(add(3, 7))', explain: 'عند عدم تمرير b تُستخدم القيمة الافتراضية 5.', output: '8\n10' },
+          { title: 'غياب return يعيد None', code: 'def show():\n    x = 10\nprint(show())', explain: 'الدالة لا تحتوي return فتعيد None تلقائياً.', output: 'None' }
+        ],
+        pitfalls: [
+          { wrong: 'def f(a=1, b):', right: 'def f(b, a=1):', note: 'المعامل ذو القيمة الافتراضية يجب أن يأتي بعد المعاملات الإجبارية.' },
+          { wrong: 'def f(): print(5)\nx = f() + 1', right: 'def f(): return 5\nx = f() + 1', note: 'print تعيد None ولا يمكن جمعها مع عدد؛ استخدم return.' }
+        ],
+        cheatSheet: [
+          { cmd: 'def name(p):', desc: 'تعريف دالة جديدة' },
+          { cmd: 'return val', desc: 'إرجاع قيمة وإنهاء تنفيذ الدالة' },
+          { cmd: 'import math', desc: 'استيراد وحدة الرياضيات القياسية' }
+        ],
+        exercises: [
+          { id: 'l8e1', type: 'tap', prompt: 'ركّب سطر إرجاع مربع العدد x:', tokens: ['return', 'x', '*', 'x'], answer: 'return x*x' },
+          { id: 'l8e2', type: 'predict', prompt: 'ما ناتج الشيفرة التالية؟', code: 'def f(a, b=4):\n    return a + b\nprint(f(6))', options: ['6', '10', 'None', 'TypeError'], correctIndex: 1, explain: 'تُجمع 6 مع القيمة الافتراضية 4 ليكون الناتج 10.' },
+          { id: 'l8e3', type: 'bug', prompt: 'حدد السطر الخاطئ واختر التصحيح:', lines: ['def greet()', '    print("Hi")', 'greet()'], bugLineIndex: 0, fixOptions: ['def greet():', 'def greet;', 'function greet():'], correctFixIndex: 0 },
+          { id: 'l8e4', type: 'code', prompt: 'استدعِ الدالة double(6) واطبع الناتج 12:', starterCode: 'def double(n):\n    return n * 2\n\n', expectedOutput: '12', hint: 'اكتب print(double(6))' }
+        ]
+      },
+      {
+        id: 'l9', num: 9, phaseId: 'p4', phaseLabel: 'المرحلة 4: الهيكلة والبرمجة المتقدمة',
+        title: 'البرمجة الكائنية OOP', duration: '7 دقائق', xp: 50,
+        summary: 'الأصناف class والكائنات، الباني __init__، معامل self، التوابع، ومبدأ الوراثة.',
+        explain: [
+          { h: 'الأصناف والكائنات والدالة البانية', p: 'الصنف (class) هو القالب الذي نُنشئ منه كائنات (Objects). الدالة البانية __init__(self, ...) تُستدعى تلقائياً عند إنشاء الكائن لتهيئة خصائصه، ويشير self إلى الكائن الحالي.' },
+          { h: 'الوراثة (Inheritance)', p: 'تسمح الوراثة class Child(Parent): للصنف الابن بوراثة خصائص وتوابع الصنف الأب، مع إمكانية استدعاء باني الأب عبر super().__init__().' }
+        ],
+        examples: [
+          { title: 'تعريف كلاس وإنشاء كائن', code: 'class Student:\n    def __init__(self, name):\n        self.name = name\n\ns = Student("Omar")\nprint(s.name)', explain: 'عند تنفيذ Student("Omar") تعمل __init__ وتُخزّن الاسم في self.name.', output: 'Omar' },
+          { title: 'الوراثة بين الأصناف', code: 'class Animal:\n    def speak(self):\n        print("Sound")\n\nclass Dog(Animal):\n    pass\n\nDog().speak()', explain: 'الصنف Dog ورث التابع speak() من Animal مباشرة.', output: 'Sound' }
+        ],
+        pitfalls: [
+          { wrong: 'class A:\n    def show():\n        print("Hi")', right: 'class A:\n    def show(self):\n        print("Hi")', note: 'نسيان معامل self في توابع الكائن يسبب TypeError.' },
+          { wrong: 'def _init_(self):', right: 'def __init__(self):', note: 'الدالة البانية تكتب بشرطتين سفليتين قبل وبعد init.' }
+        ],
+        cheatSheet: [
+          { cmd: 'class Name:', desc: 'تعريف صنف جديد' },
+          { cmd: 'def __init__(self):', desc: 'الدالة البانية لتهيئة الكائن' },
+          { cmd: 'class B(A):', desc: 'وراثة الصنف B من الصنف A' },
+          { cmd: 'super().__init__()', desc: 'استدعاء باني الصنف الأب' }
+        ],
+        exercises: [
+          { id: 'l9e1', type: 'tap', prompt: 'ركّب تعريف صنف باسم Car:', tokens: ['class', 'Car', ':'], answer: 'class Car:' },
+          { id: 'l9e2', type: 'predict', prompt: 'متى تُنفّذ الدالة __init__؟', code: 'class Box:\n    def __init__(self):\n        print("Created")', options: ['عند تعريف الكلاس', 'تلقائياً عند إنشاء كائن جديد', 'عند حذف الكائن', 'لا تعمل تلقائياً'], correctIndex: 1, explain: '__init__ هي الباني وتُستدعى تلقائياً لحظة إنشاء كل كائن.' },
+          { id: 'l9e3', type: 'fill', prompt: 'أكمل المعامل الأول الإجباري في التابع:', codeBefore: 'class A:\n    def hi(', codeAfter: '):\n        print("Hi")', answer: 'self', chips: ['self', 'this', 'cls', 'obj'] },
+          { id: 'l9e4', type: 'code', prompt: 'أنشئ كائناً من Student باسم "Ali" واطبع اسمه:', starterCode: 'class Student:\n    def __init__(self, name):\n        self.name = name\n\n', expectedOutput: 'Ali', hint: 's = Student("Ali") ثم print(s.name)' }
+        ]
+      },
+      {
+        id: 'l10', num: 10, phaseId: 'p4', phaseLabel: 'المرحلة 4: الهيكلة والبرمجة المتقدمة',
+        title: 'حفظ البيانات والتعامل مع الملفات Files', duration: '7 دقائق', xp: 50,
+        summary: 'فتح الملفات بأمان عبر with open، الأوضاع r/w/a، القراءة والكتابة، ومعالجة الاستثناءات try/except.',
+        explain: [
+          { h: 'فتح الملفات بأمان عبر with open', p: 'استخدام with open("data.txt", "r") as f: يضمن إغلاق الملف تلقائياً بعد الانتهاء. الوضع "r" للقراءة، "w" للكتابة مع مسح المحتوى السابق، و "a" للإضافة في نهاية الملف.' },
+          { h: 'معالجة الاستثناءات (try / except / finally)', p: 'تُستخدم try لاحتواء الشيفرة المعرّضة للخطأ، و except لالتقاط الخطأ ومنع توقف البرنامج، و finally لتنفيذ شيفرة تعمل دائماً سواء وقع خطأ أم لا.' }
+        ],
+        examples: [
+          { title: 'الكتابة والقراءة الآمنة', code: '# معالجة الاستثناء عند القسمة\ntry:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print("Cannot divide by zero")\nfinally:\n    print("Done")', explain: 'يُلتقط خطأ القسمة على صفر، ثم تعمل finally دائماً.', output: 'Cannot divide by zero\nDone' },
+          { title: 'أوضاع الملفات القياسية', code: '# صيغة فتح ملف للإضافة الآمنة\n# with open("log.txt", "a") as f:\n#     f.write("Entry\\n")\nprint("Mode a appends safely")', explain: 'الوضع "a" يضيف سطراً جديداً دون مسح البيانات السابقة.', output: 'Mode a appends safely' }
+        ],
+        pitfalls: [
+          { wrong: 'open("f.txt", "w")  # للإضافة', right: 'open("f.txt", "a")', note: 'الوضع "w" يمسح كامل محتوى الملف الموجود مسبقاً.' },
+          { wrong: 'f = open("a.txt")\n# نسيان f.close()', right: 'with open("a.txt") as f:', note: 'جملة with تغلق الملف تلقائياً حتى لو حدث خطأ.' }
+        ],
+        cheatSheet: [
+          { cmd: 'with open(p, "r") as f:', desc: 'فتح ملف للقراءة وإغلاقه تلقائياً' },
+          { cmd: '"w" vs "a"', desc: 'w يمسح ويكتب من جديد، a يضيف في النهاية' },
+          { cmd: 'f.read() / f.readlines()', desc: 'قراءة كامل الملف أو قراءته كقائمة أسطر' },
+          { cmd: 'try / except / finally', desc: 'معالجة الأخطاء بأمان أثناء التشغيل' }
+        ],
+        exercises: [
+          { id: 'l10e1', type: 'tap', prompt: 'ركّب فتح ملف "a.txt" للقراءة باستخدام with:', tokens: ['with', 'open("a.txt", "r")', 'as', 'f', ':'], answer: 'with open("a.txt", "r") as f:' },
+          { id: 'l10e2', type: 'predict', prompt: 'ماذا يفعل الوضع "w" عند فتح ملف موجود مسبقاً؟', code: 'with open("notes.txt", "w") as f:\n    f.write("New")', options: ['يضيف في نهاية الملف', 'يمسح المحتوى القديم ويكتب الجديد', 'يرفع خطأ FileExistsError', 'يقرأ الملف فقط'], correctIndex: 1, explain: 'الوضع "w" يفرغ الملف الموجود قبل الكتابة.' },
+          { id: 'l10e3', type: 'fill', prompt: 'أكمل الكتلة التي تعمل دائماً سواء حدث خطأ أم لا:', codeBefore: 'try:\n    x = 1\nexcept:\n    print("Err")\n', codeAfter: ':\n    print("End")', answer: 'finally', chips: ['finally', 'else', 'always', 'end'] },
+          { id: 'l10e4', type: 'code', prompt: 'شغّل كتلة try/except لتطبع "Safe":', starterCode: 'try:\n    x = 5 / 0\nexcept ZeroDivisionError:\n    print("Safe")', expectedOutput: 'Safe' }
+        ]
+      }
+    ];
+
+    // ==================== MULTI-SEASON ROADMAPS (MODULAR) ====================
+    const SEASONS_DATA = [
+      {
+        id: 's1', num: 1, status: 'متاح بالكامل', available: true,
+        title: 'الموسم الأول: التأسيس المتين في بايثون',
+        subtitle: '10 دروس متكاملة من الصفر حتى البرمجة الكائنية والملفات.',
+        prereq: 'لا يتطلب خبرة برمجية مسبقة.',
+        outcomes: ['كتابة برامج بايثون نظيفة ومهيكلة', 'التعامل مع القوائم والقواميس والنصوص', 'تصميم أصناف OOP ومعالجة الملفات والاستثناءات'],
+        nodes: LESSONS.map(l => `الدرس ${l.num}: ${l.title}`)
+      },
+      {
+        id: 's2', num: 2, status: 'المرحلة التالية', available: false,
+        title: 'الموسم الثاني: تطوير الويب بـ Flask',
+        subtitle: 'بناء تطبيقات ويب متكاملة باستخدام بايثون و Flask.',
+        prereq: 'إتمام الموسم الأول (الدوال، القواميس، OOP).',
+        outcomes: ['إعداد خادم Flask وإدارة المسارات Routes', 'تصميم قوالب ديناميكية عبر Jinja2', 'إدارة النماذج والجلسات وربط قواعد البيانات'],
+        nodes: ['إعداد بيئة Flask وأول مسار', 'المسارات الديناميكية وطلبات HTTP', 'محرك القوالب Jinja2 والوراثة', 'معالجة النماذج والجلسات Sessions', 'ربط قاعدة بيانات SQLite عبر SQLAlchemy', 'مشروع تطبيق ويب متكامل']
+      },
+      {
+        id: 's3', num: 3, status: 'متقدم', available: false,
+        title: 'الموسم الثالث: بناء واجهات APIs بـ FastAPI',
+        subtitle: 'تصميم خدمات خلفية عالية الأداء وموثّقة تلقائياً.',
+        prereq: 'إتمام الموسم الأول والثاني.',
+        outcomes: ['تصميم RESTful APIs قياسية', 'التحقق من البيانات عبر Pydantic', 'تأمين نقاط النهاية عبر JWT وربط PostgreSQL'],
+        nodes: ['معمارية REST وإعداد FastAPI', 'التحقق من المدخلات عبر Pydantic', 'البرمجة غير المتزامنة Async/Await', 'المصادقة والتفويض عبر JWT', 'ربط PostgreSQL و Migrations', 'نشر الخدمة واختبارها']
+      },
+      {
+        id: 's4', num: 4, status: 'احترافي', available: false,
+        title: 'الموسم الرابع: هياكل البيانات والمشاريع التطبيقية',
+        subtitle: 'رفع الكفاءة الخوارزمية وبناء مشاريع إنتاجية حقيقية.',
+        prereq: 'إتمام المواسم السابقة.',
+        outcomes: ['تحليل التعقيد الزمني والمكاني Big-O', 'تطبيق هياكل البيانات والخوارزميات الأساسية', 'أتمتة المهام وهيكلة مشاريع قابلة للاختبار'],
+        nodes: ['التعقيد الزمني Big-O', 'المكدسات والأرتال والقوائم المتصلة', 'الأشجار والبحث الثنائي', 'أتمتة الملفات والويب', 'الاختبارات الآلية Pytest', 'مشروع التخرج التطبيقي']
+      }
+    ];
+
+    /* === [TEMP_EXAM_PREP_START] === */
+    const EXAM_TRAPS = [
+      { lec: 1, title: 'القسمة / و // و bool', trap: 'القسمة 6 / 2 تعيد 3.0 (float) دائماً. السلسلة "False" قيمتها المنطقية True لأنها غير فارغة.' },
+      { lec: 2, title: 'input() وتحويل الأنواع', trap: 'الدالة input() تُرجع دائماً str؛ جمعها مع int دون int() يرفع TypeError.' },
+      { lec: 3, title: 'النصوص Immutable والتقطيع', trap: 's.upper() لا يعدّل s بل يعيد نسخة جديدة. وفي s[start:stop] الحد stop غير مشمول.' },
+      { lec: 4, title: 'النسخ بالمرجع و Tuple', trap: 'b = a ينسخ المرجع وليس القائمة (استخدم a.copy()). وتعديل Tuple يرفع TypeError.' },
+      { lec: 5, title: 'الوصول للقاموس get vs []', trap: 'd["missing"] يرفع KeyError، بينما d.get("missing") يُرجع None بأمان.' },
+      { lec: 6, title: '= مقابل == وسلسلة elif', trap: '= للإسناد و == للمقارنة. في if/elif يُنفّذ أول شرط محقق فقط وتُتجاوز البقية.' },
+      { lec: 7, title: 'range التنازلي و break', trap: 'range(5, 1) فارغ بدون خطوة -1. و break توقف الحلقة الداخلية فقط.' },
+      { lec: 8, title: 'return مقابل print', trap: 'الدالة التي تستخدم print بدون return تُرجع None ولا يمكن استخدام ناتجها حسابياً.' },
+      { lec: 9, title: 'معامل self و __init__', trap: 'نسيان self كأول معامل في توابع الكلاس يرفع TypeError. الباني يكتب بشرطتين __init__.' },
+      { lec: 10, title: 'أوضاع الملفات w vs a', trap: 'الوضع "w" يمسح كامل محتوى الملف السابق؛ استخدم "a" للإضافة، و finally تعمل دائماً.' }
+    ];
+
+    const EXAM_QUESTIONS = [
+      { id: 'q1', lec: 1, prompt: 'ما ناتج تنفيذ print(8 / 2)؟', code: 'print(8 / 2)', options: ['4', '4.0', '8/2', 'TypeError'], correct: 1, explain: 'القسمة العادية / تعيد float دائماً.' },
+      { id: 'q2', lec: 1, prompt: 'ما ناتج أولوية العمليات التالية؟', code: 'print(2 + 3 * 2 ** 2)', options: ['20', '14', '38', '100'], correct: 1, explain: 'الأس أولاً (4) ثم الضرب (12) ثم الجمع (14).' },
+      { id: 'q3', lec: 2, prompt: 'ما نوع القيمة التي تُرجعها الدالة input() دائماً؟', code: 'x = input("Age: ")', options: ['int', 'str', 'float', 'حسب المدخل'], correct: 1, explain: 'input() تعيد دائماً سلسلة نصية str.' },
+      { id: 'q4', lec: 2, prompt: 'ما ناتج print(bool("False"), bool(""))؟', code: 'print(bool("False"), bool(""))', options: ['False False', 'True False', 'True True', 'False True'], correct: 1, explain: 'أي نص غير فارغ هو True.' },
+      { id: 'q5', lec: 3, prompt: 'ما ناتج الشيفرة التالية؟', code: 's = "hello"\ns.upper()\nprint(s)', options: ['HELLO', 'hello', 'Hello', 'Error'], correct: 1, explain: 'السلاسل غير قابلة للتعديل؛ لم يتم إسناد النتيجة لـ s.' },
+      { id: 'q6', lec: 3, prompt: 'ما ناتج التقطيع s[1:5:2]؟', code: 's = "ABCDEF"\nprint(s[1:5:2])', options: ['BD', 'BCE', 'BDF', 'AC'], correct: 0, explain: 'يأخذ الفهرس 1 (B) ثم 3 (D) ويتوقف قبل 5.' },
+      { id: 'q7', lec: 4, prompt: 'ما ناتج طباعة القائمة a؟', code: 'a = [1, 2]\nb = a\nb.append(3)\nprint(a)', options: ['[1, 2]', '[1, 2, 3]', '[3]', 'Error'], correct: 1, explain: 'b = a نسخ بالمرجع لنفس القائمة.' },
+      { id: 'q8', lec: 4, prompt: 'ماذا يحدث عند محاولة تعديل عنصر في Tuple؟', code: 't = (1, 2)\nt[0] = 5', options: ['تصبح (5, 2)', 'يرفع TypeError', 'تُحذف القيمة', 'تتحول لقائمة'], correct: 1, explain: 'الصف Tuple غير قابل للتعديل.' },
+      { id: 'q9', lec: 5, prompt: 'ما ناتج استدعاء get لمفتاح غير موجود؟', code: 'd = {"a": 1}\nprint(d.get("b", 0))', options: ['None', 'KeyError', '0', '1'], correct: 2, explain: 'get تعيد القيمة الافتراضية 0 عند غياب المفتاح.' },
+      { id: 'q10', lec: 5, prompt: 'ما الخطأ عند الوصول لمفتاح غير موجود عبر []؟', code: 'd = {"a": 1}\nprint(d["z"])', options: ['IndexError', 'KeyError', 'ValueError', 'None'], correct: 1, explain: 'الوصول لمفتاح غير موجود بـ [] يرفع KeyError.' },
+      { id: 'q11', lec: 6, prompt: 'ما ناتج الجملة الشرطية التالية؟', code: 'x = 10\nif x > 5:\n    print("A")\nelif x > 8:\n    print("B")', options: ['A ثم B', 'A فقط', 'B فقط', 'لا شيء'], correct: 1, explain: 'يُنفّذ أول فرع محقق فقط وتُتجاوز elif.' },
+      { id: 'q12', lec: 6, prompt: 'أي تعبير يتحقق من المساواة في بايثون؟', code: '# مقارنة x مع 5', options: ['x = 5', 'x == 5', 'x === 5', 'x := 5'], correct: 1, explain: 'معامل المقارنة للمساواة هو ==.' },
+      { id: 'q13', lec: 7, prompt: 'كم مرة تُطبع كلمة Hi؟', code: 'for i in range(5, 1):\n    print("Hi")', options: ['4 مرات', '5 مرات', '0 مرات', 'خطأ'], correct: 2, explain: 'المجال فارغ لأن الخطوة الافتراضية +1.' },
+      { id: 'q14', lec: 7, prompt: 'ما ناتج المتغير s بعد الحلقة؟', code: 's = 0\nfor i in range(1, 5):\n    if i == 3:\n        continue\n    s += i\nprint(s)', options: ['10', '7', '3', '6'], correct: 1, explain: '1 + 2 + 4 = 7 لأن continue تتخطى 3.' },
+      { id: 'q15', lec: 8, prompt: 'ما ناتج طباعة دالة لا تحتوي على return؟', code: 'def f():\n    x = 5\nprint(f())', options: ['5', 'None', '0', 'Error'], correct: 1, explain: 'الدالة بدون return تُعيد None تلقائياً.' },
+      { id: 'q16', lec: 8, prompt: 'ما ناتج استدعاء f(3)؟', code: 'def f(a, b=5):\n    return a + b\nprint(f(3))', options: ['3', '8', 'None', 'TypeError'], correct: 1, explain: 'تُستخدم القيمة الافتراضية b=5 فيكون الناتج 8.' },
+      { id: 'q17', lec: 9, prompt: 'متى تُستدعى الدالة __init__؟', code: 'class User:\n    def __init__(self):\n        pass', options: ['عند تعريف الكلاس', 'تلقائياً عند إنشاء كائن جديد', 'عند حذف الكائن', 'يدوياً فقط'], correct: 1, explain: '__init__ هي الباني وتعمل لحظة إنشاء الكائن.' },
+      { id: 'q18', lec: 9, prompt: 'ما الخطأ في التابع التالي داخل الكلاس؟', code: 'class A:\n    def show():\n        print("Hi")\nA().show()', options: ['اسم الكلاس قصير', 'نسيان معامل self', 'استخدام print', 'لا يوجد خطأ'], correct: 1, explain: 'يجب تمرير self كأول معامل لأي تابع كائن.' },
+      { id: 'q19', lec: 10, prompt: 'ماذا يفعل الوضع "w" عند فتح ملف موجود؟', code: 'with open("f.txt", "w") as f:\n    f.write("Hi")', options: ['يضيف في النهاية', 'يمسح المحتوى القديم ويكتب من جديد', 'يرفع خطأ', 'يقرأ فقط'], correct: 1, explain: 'الوضع "w" يفرغ الملف الموجود قبل الكتابة.' },
+      { id: 'q20', lec: 10, prompt: 'ما ناتج كتلة try / except / finally التالية؟', code: 'try:\n    x = 5 / 0\nexcept ZeroDivisionError:\n    print("A")\nfinally:\n    print("B")', options: ['A فقط', 'B فقط', 'A ثم B', 'يتوقف بخطأ'], correct: 2, explain: 'يُلتقط الخطأ فيطبع A، ثم تعمل finally دائماً فتطبع B.' }
+    ];
+
+    let examSim = null;
+    let examTimerId = null;
+
+    window.switchExamSubTab = function(sub) {
+      ['cards', 'simulator'].forEach(t => {
+        const el = document.getElementById(`exam-sub-${t}`);
+        if (el) el.classList.toggle('hidden', t !== sub);
+      });
+      document.querySelectorAll('.exam-subtab').forEach(btn => {
+        const active = btn.dataset.examtab === sub;
+        btn.style.background = active ? 'var(--accent)' : 'transparent';
+        btn.style.color = active ? '#FFFFFF' : '#9BA3C2';
+      });
+    };
+
+    function renderExamTrapCards() {
+      const box = document.getElementById('exam-sub-cards');
+      if (!box) return;
+      box.innerHTML = EXAM_TRAPS.map(t => `
+        <div class="surface-card p-5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[#6C84F5]">المحاضرة ${t.lec}</span>
+            <button onclick="openLessonWorkspace('l${t.lec}')" class="text-[11px] text-[#9BA3C2] hover:text-white transition">فتح الدرس</button>
+          </div>
+          <h3 class="text-sm font-bold text-white">${t.title}</h3>
+          <p class="text-xs text-[#CBD5E1] leading-relaxed">${t.trap}</p>
+        </div>
+      `).join('');
+    }
+
+    window.startFullExamSimulator = function() {
+      clearInterval(examTimerId);
+      const useTimer = document.getElementById('examTimerCheck').checked;
+      examSim = {
+        questions: EXAM_QUESTIONS,
+        idx: 0,
+        answers: {},
+        finished: false,
+        secondsLeft: useTimer ? 1200 : null
+      };
+
+      if (useTimer) {
+        examTimerId = setInterval(() => {
+          if (!examSim || examSim.finished) { clearInterval(examTimerId); return; }
+          examSim.secondsLeft -= 1;
+          const el = document.getElementById('simTimerEl');
+          if (el) {
+            const m = Math.floor(examSim.secondsLeft / 60);
+            const s = String(examSim.secondsLeft % 60).padStart(2, '0');
+            el.textContent = `${m}:${s}`;
+          }
+          if (examSim.secondsLeft <= 0) {
+            finishExamSimulator();
+          }
+        }, 1000);
+      }
+
+      renderExamSimulator();
+    };
+
+    function renderExamSimulator() {
+      const ws = document.getElementById('examSimulatorWorkspace');
+      if (!ws || !examSim) return;
+
+      if (examSim.finished) {
+        renderExamReport(ws);
+        return;
+      }
+
+      const q = examSim.questions[examSim.idx];
+      const sel = examSim.answers[q.id];
+
+      const navStrip = examSim.questions.map((item, i) => {
+        const isCur = i === examSim.idx;
+        const isAns = examSim.answers[item.id] !== undefined;
+        return `<button onclick="jumpExamQuestion(${i})" class="w-8 h-8 rounded-lg text-xs font-num font-bold shrink-0 transition" style="background: ${isCur ? 'var(--accent)' : (isAns ? 'rgba(52,211,153,0.2)' : 'var(--bg-elevated)')}; color: ${isCur ? '#FFF' : (isAns ? '#34D399' : '#9BA3C2')};">${i + 1}</button>`;
+      }).join('');
+
+      ws.innerHTML = `
+        <div class="surface-card p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[#9BA3C2]">السؤال ${examSim.idx + 1} من ${examSim.questions.length} (المحاضرة ${q.lec})</span>
+            ${examSim.secondsLeft !== null ? `<span id="simTimerEl" class="text-sm font-num font-bold text-[#FBBF24]">${Math.floor(examSim.secondsLeft / 60)}:${String(examSim.secondsLeft % 60).padStart(2, '0')}</span>` : ''}
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1">${navStrip}</div>
+
+          <h4 class="text-base font-bold text-white">${q.prompt}</h4>
+          <pre class="code-box p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed">${q.code}</pre>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${q.options.map((opt, i) => `
+              <button onclick="selectExamAnswer('${q.id}', ${i})" class="surface-elevated p-4 text-right text-sm font-medium text-white transition min-h-[48px]" style="border-color: ${sel === i ? 'var(--accent)' : 'var(--border-hairline)'}; background: ${sel === i ? 'rgba(108,132,245,0.2)' : 'var(--bg-elevated)'};">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <button onclick="jumpExamQuestion(${Math.max(0, examSim.idx - 1)})" class="btn-secondary px-4 py-2 text-xs" ${examSim.idx === 0 ? 'disabled' : ''}>السابق</button>
+            <div class="flex items-center gap-2">
+              ${examSim.idx < examSim.questions.length - 1
+                ? `<button onclick="jumpExamQuestion(${examSim.idx + 1})" class="btn-primary px-5 py-2 text-xs">التالي</button>`
+                : `<button onclick="finishExamSimulator()" class="btn-primary px-6 py-2 text-xs" style="background: var(--success); color: #0B251B;">إنهاء وتصحيح الفحص</button>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.jumpExamQuestion = function(i) {
+      if (!examSim) return;
+      examSim.idx = i;
+      renderExamSimulator();
+    };
+
+    window.selectExamAnswer = function(qId, optIdx) {
+      if (!examSim) return;
+      examSim.answers[qId] = optIdx;
+      renderExamSimulator();
+    };
+
+    window.finishExamSimulator = function() {
+      if (!examSim) return;
+      clearInterval(examTimerId);
+      examSim.finished = true;
+      examSim.questions.forEach(q => {
+        if (examSim.answers[q.id] !== q.correct) {
+          if (!state.mistakesQueue.some(m => m.id === q.id)) {
+            state.mistakesQueue.push({
+              id: q.id, type: 'predict', prompt: q.prompt, code: q.code,
+              options: q.options, correctIndex: q.correct, explain: q.explain,
+              lessonTitle: `فحص — المحاضرة ${q.lec}`
+            });
+          }
+        }
+      });
+      saveState();
+      renderReviewView();
+      renderExamSimulator();
+    };
+
+    function renderExamReport(ws) {
+      let score = 0;
+      const perLec = {};
+      examSim.questions.forEach(q => {
+        if (!perLec[q.lec]) perLec[q.lec] = { total: 0, correct: 0 };
+        perLec[q.lec].total += 1;
+        if (examSim.answers[q.id] === q.correct) {
+          score += 1;
+          perLec[q.lec].correct += 1;
+        }
+      });
+      const pct = Math.round((score / examSim.questions.length) * 100);
+
+      const rows = Object.entries(perLec).map(([lec, st]) => {
+        const lp = Math.round((st.correct / st.total) * 100);
+        return `
+          <div class="p-3.5 rounded-xl flex items-center justify-between gap-3" style="background: var(--bg-elevated);">
+            <span class="text-xs font-semibold text-white">المحاضرة ${lec}</span>
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-num font-bold ${lp >= 70 ? 'text-[#34D399]' : 'text-[#F87171]'}">${st.correct}/${st.total} (${lp}%)</span>
+              ${lp < 100 ? `<button onclick="openLessonWorkspace('l${lec}')" class="text-[11px] text-[#6C84F5] hover:underline">مراجعة الدرس</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      ws.innerHTML = `
+        <div class="surface-card p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-white">التقرير التشخيصي للفحص</h3>
+              <p class="text-xs text-[#9BA3C2] mt-1">النتيجة: ${score} من ${examSim.questions.length} — تم نقل الأسئلة الخاطئة إلى «مراجعة الأخطاء».</p>
+            </div>
+            <span class="text-3xl font-bold font-num ${pct >= 70 ? 'text-[#34D399]' : 'text-[#FBBF24]'}">${pct}%</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${rows}</div>
+          <button onclick="startFullExamSimulator()" class="btn-primary px-5 py-2.5 text-sm">إعادة المحاكي</button>
+        </div>
+      `;
+    }
+
+    function applyExamFeatureFlag() {
+      if (!FEATURES.TEMP_EXAM_PREP) {
+        ['navExamDesktop', 'navExamMobile', 'examQuickBanner', 'view-exam'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.remove();
+        });
+        const mNav = document.getElementById('mobileNav');
+        if (mNav) {
+          mNav.classList.remove('grid-cols-5');
+          mNav.classList.add('grid-cols-4');
+        }
+      }
+    }
+    /* === [TEMP_EXAM_PREP_END] === */
+
+    // ==================== STATE & CLOUD SYNC ====================
+    const DEFAULT_STATE = {
+      username: 'طالب زائر',
+      isRegistered: false,
+      xp: 0,
+      streak: 1,
+      hearts: 5,
+      freeMode: false,
+      completedLessons: [],
+      mistakesQueue: []
+    };
+
+    let state = { ...DEFAULT_STATE };
+    let db = null, auth = null, firebaseUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'pythonia-v3';
+
+    async function initCloudBackend() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const app = initializeApp(JSON.parse(__firebase_config));
+          auth = getAuth(app);
+          db = getFirestore(app);
+          const cred = (typeof __initial_auth_token !== 'undefined' && __initial_auth_token)
+            ? await signInWithCustomToken(auth, __initial_auth_token)
+            : await signInAnonymously(auth);
+          firebaseUser = cred.user;
+          if (firebaseUser) {
+            const snap = await getDoc(doc(db, 'artifacts', appId, 'users', firebaseUser.uid, 'profile', 'progress'));
+            if (snap.exists()) {
+              state = { ...DEFAULT_STATE, ...snap.data() };
+              renderAll();
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function saveState() {
+      try {
+        if (db && firebaseUser) {
+          await setDoc(doc(db, 'artifacts', appId, 'users', firebaseUser.uid, 'profile', 'progress'), state, { merge: true });
+        }
+      } catch (e) {}
+    }
+
+    // ==================== PYTHON RUNNER (PYODIDE + INSTANT FALLBACK) ====================
+    let pyodideInstance = null;
+
+    async function initPyodideEngine() {
+      try {
+        if (typeof loadPyodide === 'function') {
+          pyodideInstance = await loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.25.1/full/" });
+          const txt = document.getElementById('pyodideText');
+          if (txt) txt.textContent = 'Python 3.11 نشط';
+        }
+      } catch (e) {}
+    }
+
+    function runInstantPythonFallback(code) {
+      const outputs = [];
+      const env = {};
+      const funcs = {};
+      const classes = {};
+      const lines = code.replace(/\r\n/g, '\n').split('\n');
+
+      const evalExpr = (expr) => {
+        expr = expr.trim();
+        if (!expr) return '';
+        if ((expr.startsWith('"') && expr.endsWith('"')) || (expr.startsWith("'") && expr.endsWith("'"))) return expr.slice(1, -1);
+        const lenM = expr.match(/^len\((.+)\)$/);
+        if (lenM) return evalExpr(lenM[1]).length;
+        const getM = expr.match(/^([a-zA-Z_]\w*)\.get\((.+)\)$/);
+        if (getM && env[getM[1]]) {
+          const args = getM[2].split(',').map(a => evalExpr(a));
+          return env[getM[1]][args[0]] !== undefined ? env[getM[1]][args[0]] : (args[1] !== undefined ? args[1] : 'None');
+        }
+        const propM = expr.match(/^([a-zA-Z_]\w*)\.([a-zA-Z_]\w*)$/);
+        if (propM && env[propM[1]]) return env[propM[1]][propM[2]];
+        if (expr.startsWith('[') && expr.endsWith(']')) {
+          const inner = expr.slice(1, -1).trim();
+          return inner ? inner.split(',').map(s => evalExpr(s.trim())) : [];
+        }
+        if (expr.startsWith('{') && expr.endsWith('}')) {
+          try { return JSON.parse(expr.replace(/'/g, '"')); } catch (e) {}
+        }
+        const idxM = expr.match(/^([a-zA-Z_]\w*)\[(.+)\]$/);
+        if (idxM && env[idxM[1]] !== undefined) {
+          const k = evalExpr(idxM[2]);
+          const target = env[idxM[1]];
+          return typeof k === 'number' && k < 0 ? target[target.length + k] : target[k];
+        }
+        const callM = expr.match(/^([a-zA-Z_]\w*)\((.*)\)$/);
+        if (callM) {
+          const name = callM[1];
+          const argVals = callM[2].trim() ? callM[2].split(',').map(a => evalExpr(a)) : [];
+          if (classes[name]) {
+            const inst = {};
+            const cls = classes[name];
+            if (cls.initParams) cls.initParams.forEach((p, idx) => { inst[p] = argVals[idx]; });
+            return inst;
+          }
+          if (funcs[name]) {
+            const fn = funcs[name];
+            const prev = { ...env };
+            fn.params.forEach((p, idx) => { env[p] = argVals[idx]; });
+            const ret = execBlock(fn.body);
+            Object.assign(env, prev);
+            return ret !== undefined ? ret : 'None';
+          }
+        }
+        if (Object.prototype.hasOwnProperty.call(env, expr)) return env[expr];
+        let jsExpr = expr;
+        for (const [k, v] of Object.entries(env)) {
+          jsExpr = jsExpr.replace(new RegExp(`\\b${k}\\b`, 'g'), JSON.stringify(v));
+        }
+        return Function(`"use strict"; return (${jsExpr});`)();
+      };
+
+      const execBlock = (blockLines) => {
+        let i = 0;
+        while (i < blockLines.length) {
+          const t = blockLines[i].trim();
+          if (!t || t.startsWith('#')) { i++; continue; }
+          if ((t.match(/"/g) || []).length % 2 !== 0 || (t.match(/'/g) || []).length % 2 !== 0) {
+            throw new Error('SyntaxError: unterminated string literal');
+          }
+          if (t.startsWith('return ')) return evalExpr(t.slice(7));
+          if (t === 'try:') {
+            const tryBody = [], exceptBody = [];
+            i++;
+            while (i < blockLines.length && (blockLines[i].startsWith(' ') || blockLines[i].startsWith('\t'))) {
+              tryBody.push(blockLines[i].replace(/^(\s{1,4}|\t)/, '')); i++;
+            }
+            if (i < blockLines.length && blockLines[i].trim().startsWith('except')) {
+              i++;
+              while (i < blockLines.length && (blockLines[i].startsWith(' ') || blockLines[i].startsWith('\t'))) {
+                exceptBody.push(blockLines[i].replace(/^(\s{1,4}|\t)/, '')); i++;
+              }
+            }
+            try {
+              const hasDivZero = tryBody.some(l => /\/\s*0\b/.test(l));
+              if (hasDivZero) throw new Error('ZeroDivisionError');
+              execBlock(tryBody);
+            } catch (e) {
+              execBlock(exceptBody);
+            }
+            continue;
+          }
+          const clsM = t.match(/^class\s+([a-zA-Z_]\w*):$/);
+          if (clsM) {
+            const initParams = [];
+            i++;
+            while (i < blockLines.length && (blockLines[i].startsWith(' ') || blockLines[i].startsWith('\t') || !blockLines[i].trim())) {
+              const m = blockLines[i].trim().match(/^def\s+__init__\(self\s*,?\s*(.*)\):$/);
+              if (m && m[1]) m[1].split(',').forEach(p => initParams.push(p.trim()));
+              i++;
+            }
+            classes[clsM[1]] = { initParams };
+            continue;
+          }
+          const defM = t.match(/^def\s+([a-zA-Z_]\w*)\((.*)\):$/);
+          if (defM) {
+            const params = defM[2].trim() ? defM[2].split(',').map(p => p.trim()) : [];
+            const body = [];
+            i++;
+            while (i < blockLines.length && (blockLines[i].startsWith(' ') || blockLines[i].startsWith('\t') || !blockLines[i].trim())) {
+              if (blockLines[i].trim()) body.push(blockLines[i].replace(/^(\s{1,4}|\t)/, ''));
+              i++;
+            }
+            funcs[defM[1]] = { params, body };
+            continue;
+          }
+          const forR = t.match(/^for\s+([a-zA-Z_]\w*)\s+in\s+range\((.+)\):$/);
+          if (forR) {
+            const args = forR[2].split(',').map(a => Number(evalExpr(a)));
+            const start = args.length === 1 ? 0 : args[0], end = args.length === 1 ? args[0] : args[1];
+            const body = [];
+            i++;
+            while (i < blockLines.length && (blockLines[i].startsWith(' ') || blockLines[i].startsWith('\t'))) {
+              body.push(blockLines[i].replace(/^(\s{1,4}|\t)/, '')); i++;
+            }
+            for (let v = start; v < end; v++) { env[forR[1]] = v; execBlock(body); }
+            continue;
+          }
+          const ifM = t.match(/^if\s+(.+):$/);
+          if (ifM) {
+            const ifB = [];
+            i++;
+            while (i < blockLines.length && (blockLines[i].startsWith(' ') || blockLines[i].startsWith('\t'))) {
+              ifB.push(blockLines[i].replace(/^(\s{1,4}|\t)/, '')); i++;
+            }
+            if (evalExpr(ifM[1])) execBlock(ifB);
+            continue;
+          }
+          const printM = t.match(/^print\((.*)\)$/);
+          if (printM) {
+            const inner = printM[1].trim();
+            if (!inner) outputs.push('');
+            else {
+              const parts = [];
+              let cur = '', inQ = false, qC = '', depth = 0;
+              for (const c of inner) {
+                if ((c === '"' || c === "'") && !inQ) { inQ = true; qC = c; cur += c; }
+                else if (c === qC && inQ) { inQ = false; cur += c; }
+                else if (!inQ && (c === '(' || c === '[')) { depth++; cur += c; }
+                else if (!inQ && (c === ')' || c === ']')) { depth--; cur += c; }
+                else if (c === ',' && !inQ && depth === 0) { parts.push(cur.trim()); cur = ''; }
+                else cur += c;
+              }
+              if (cur.trim()) parts.push(cur.trim());
+              outputs.push(parts.map(p => String(evalExpr(p))).join(' '));
+            }
+            i++; continue;
+          }
+          const assign = t.match(/^([a-zA-Z_]\w*)\s*=\s*(.+)$/);
+          if (assign) { env[assign[1]] = evalExpr(assign[2]); i++; continue; }
+          throw new Error(`SyntaxError: invalid syntax near "${t}"`);
+        }
+      };
+
+      execBlock(lines);
+      return outputs.join('\n');
+    }
+
+    async function executePython(code) {
+      if (pyodideInstance) {
+        try {
+          pyodideInstance.runPython(`import sys, io\nsys.stdout = io.StringIO()\nsys.stderr = io.StringIO()`);
+          await pyodideInstance.runPythonAsync(code);
+          const out = pyodideInstance.runPython("sys.stdout.getvalue()");
+          const err = pyodideInstance.runPython("sys.stderr.getvalue()");
+          return err ? { ok: false, output: '', error: err } : { ok: true, output: out.trimEnd(), error: null };
+        } catch (err) {
+          return { ok: false, output: '', error: String(err.message || err) };
+        }
+      }
+      try {
+        return { ok: true, output: runInstantPythonFallback(code).trimEnd(), error: null };
+      } catch (err) {
+        return { ok: false, output: '', error: String(err.message || err) };
+      }
+    }
+
+    function explainPythonError(errMsg) {
+      const e = String(errMsg || '');
+      if (e.includes('unterminated string')) return 'خطأ في علامات التنصيص: لم يتم إغلاق علامة التنصيص (" أو \') في نهاية النص.';
+      if (e.includes('IndentationError')) return 'خطأ في المسافة البادئة (IndentationError): التزم بترك 4 مسافات داخل كتل if و for و def.';
+      if (e.includes('NameError')) return 'خطأ في الاسم (NameError): تم استخدام متغير أو دالة غير معرّفة أو بحالة أحرف مختلفة.';
+      if (e.includes('TypeError')) return 'خطأ في النوع (TypeError): محاولة تنفيذ عملية بين نوعين غير متوافقين.';
+      if (e.includes('KeyError')) return 'خطأ في المفتاح (KeyError): المفتاح غير موجود في القاموس؛ استخدم .get() للوصول الآمن.';
+      if (e.includes('IndexError')) return 'خطأ في الفهرس (IndexError): الفهرس المطلوب خارج حدود القائمة أو النص.';
+      if (e.includes('ZeroDivisionError')) return 'خطأ رياضي (ZeroDivisionError): لا يمكن القسمة على صفر.';
+      if (e.includes('SyntaxError')) return 'خطأ في الصياغة (SyntaxError): راجع الأقواس () والنقطتين الرأسيتين :.';
+      return 'حدث خطأ أثناء التنفيذ. راجع الشيفرة وحاول مرة أخرى.';
+    }
+
+    // ==================== NAVIGATION & RENDERING ====================
+    window.switchTab = function(tabName) {
+      if (tabName === 'exam' && !FEATURES.TEMP_EXAM_PREP) return;
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
+      const target = document.getElementById(`view-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('#desktopNav .nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
+      document.querySelectorAll('#mobileNav .mobile-nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.style.color = isActive ? '#6C84F5' : (btn.dataset.tab === 'exam' ? '#FBBF24' : '#9BA3C2');
+      });
+    };
+
+    window.handleSearch = function(query) {
+      const box = document.getElementById('searchResultsBox');
+      const q = query.trim().toLowerCase();
+      if (!q) { box.classList.add('hidden'); return; }
+      const matches = LESSONS.filter(l => l.title.toLowerCase().includes(q) || l.summary.toLowerCase().includes(q));
+      box.innerHTML = matches.length
+        ? matches.map(l => `<button onclick="openLessonWorkspace('${l.id}'); document.getElementById('searchResultsBox').classList.add('hidden');" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-white/5 flex items-center justify-between text-xs"><span class="font-semibold text-white">الدرس ${l.num}: ${l.title}</span><span class="text-[#6C84F5]">فتح</span></button>`).join('')
+        : `<div class="p-3 text-xs text-[#9BA3C2] text-center">لا توجد نتائج مطابقة</div>`;
+      box.classList.remove('hidden');
+    };
+
+    function getCurrentActiveLesson() {
+      return LESSONS.find(l => !state.completedLessons.includes(l.id)) || LESSONS[LESSONS.length - 1];
+    }
+
+    window.startCurrentActiveLesson = () => openLessonWorkspace(getCurrentActiveLesson().id);
+
+    function renderAll() {
+      document.querySelectorAll('.js-streak').forEach(el => el.textContent = state.streak);
+      document.querySelectorAll('.js-xp').forEach(el => el.textContent = state.xp);
+      document.querySelectorAll('.js-username').forEach(el => el.textContent = state.username);
+      document.querySelectorAll('.js-account-status').forEach(el => el.textContent = state.isRegistered ? 'الحساب محفوظ' : 'انقر لحفظ التقدم');
+      document.querySelectorAll('.js-account-btn-label').forEach(el => el.textContent = state.isRegistered ? state.username : 'حفظ التقدم');
+      document.querySelectorAll('.js-hearts-icon').forEach(el => el.innerHTML = state.freeMode ? ICONS.infinity : ICONS.heart);
+      document.querySelectorAll('.js-hearts-text').forEach(el => el.textContent = state.freeMode ? 'حر' : state.hearts);
+
+      const mBadge = document.getElementById('sidebarMistakeBadge');
+      if (mBadge) {
+        mBadge.textContent = state.mistakesQueue.length;
+        mBadge.classList.toggle('hidden', state.mistakesQueue.length === 0);
+      }
+
+      renderSeason1Roadmap();
+      renderSeasonsView();
+      renderReviewView();
+      if (FEATURES.TEMP_EXAM_PREP) renderExamTrapCards();
+    }
+
+    function renderSeason1Roadmap() {
+      const activeL = getCurrentActiveLesson();
+      const doneCount = state.completedLessons.length;
+      const pct = Math.round((doneCount / LESSONS.length) * 100);
+
+      document.getElementById('heroCurrentStepTitle').textContent =
+        doneCount === LESSONS.length
+          ? 'أكملت جميع دروس الموسم الأول بنجاح'
+          : `أنت هنا: الدرس ${activeL.num} — ${activeL.title}`;
+      document.getElementById('heroProgressBar').style.width = `${pct}%`;
+      document.getElementById('heroProgressLabel').textContent = `${doneCount} / ${LESSONS.length} دروس مكتملة`;
+      document.getElementById('certMilestoneStatus').textContent =
+        doneCount === LESSONS.length
+          ? 'شهادتك جاهزة للعرض والطباعة.'
+          : `متبقي ${LESSONS.length - doneCount} دروس لإصدار شهادة الموسم الأول.`;
+
+      const container = document.getElementById('season1RoadmapContainer');
+      container.innerHTML = PHASES.map(phase => {
+        const phaseLessons = phase.lessonIds.map(id => LESSONS.find(l => l.id === id));
+        const pDone = phaseLessons.filter(l => state.completedLessons.includes(l.id)).length;
+
+        return `
+          <div class="surface-card p-5 sm:p-6 space-y-5">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b" style="border-color: var(--border-hairline);">
+              <h3 class="text-sm sm:text-base font-bold text-white">${phase.title}</h3>
+              <span class="px-3 py-1 rounded-full text-xs font-num font-semibold" style="background: var(--bg-elevated); color: ${pDone === phaseLessons.length ? 'var(--success)' : '#9BA3C2'};">${pDone} / ${phaseLessons.length}</span>
+            </div>
+
+            <div class="relative space-y-4">
+              ${phaseLessons.map((l, idx) => {
+                const isDone = state.completedLessons.includes(l.id);
+                const isCur = l.id === activeL.id && !isDone;
+                const nodeClass = isDone ? 'completed' : (isCur ? 'current' : 'available');
+                const isLast = idx === phaseLessons.length - 1;
+
+                return `
+                  <div class="relative flex items-start gap-4">
+                    ${!isLast ? `<div class="absolute right-[27px] top-[56px] bottom-[-18px] w-[2px]" style="background: ${isDone ? 'rgba(52,211,153,0.4)' : 'rgba(255,255,255,0.08)'};"></div>` : ''}
+                    <button onclick="openLessonWorkspace('${l.id}')" class="roadmap-node ${nodeClass}" aria-label="${l.title}">
+                      ${isDone ? ICONS.check : (isCur ? ICONS.play : `<span class="text-sm font-num font-bold">${l.num}</span>`)}
+                    </button>
+                    <div onclick="openLessonWorkspace('${l.id}')" class="flex-1 p-4 rounded-2xl cursor-pointer transition hover:brightness-110 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background: ${isCur ? 'rgba(108, 132, 245, 0.12)' : 'var(--bg-elevated)'}; border: 1px solid ${isCur ? 'rgba(108, 132, 245, 0.45)' : 'var(--border-hairline)'};">
+                      <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="text-sm font-bold text-white">الدرس ${l.num}: ${l.title}</span>
+                          ${isCur ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#6C84F5] text-white">الخطوة الحالية</span>` : ''}
+                          ${isDone ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#34D399]/15 text-[#34D399]">مكتمل</span>` : ''}
+                        </div>
+                        <p class="text-xs text-[#9BA3C2]">${l.summary}</p>
+                      </div>
+                      <div class="flex items-center gap-3 shrink-0 text-xs text-[#9BA3C2]">
+                        <span>${l.duration}</span>
+                        <span class="font-num font-semibold text-[#6C84F5]">+${l.xp} XP</span>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== MULTI-SEASON ROADMAPS VIEW ====================
+    let selectedSeasonId = 's1';
+
+    window.selectSeason = function(id) {
+      selectedSeasonId = id;
+      renderSeasonsView();
+    };
+
+    function renderSeasonsView() {
+      const grid = document.getElementById('seasonsSelectorGrid');
+      const detail = document.getElementById('selectedSeasonDetail');
+      if (!grid || !detail) return;
+
+      grid.innerHTML = SEASONS_DATA.map(s => {
+        const active = s.id === selectedSeasonId;
+        return `
+          <button onclick="selectSeason('${s.id}')" class="surface-card p-4 text-right space-y-2 transition" style="border-color: ${active ? 'var(--accent)' : 'var(--border-hairline)'}; background: ${active ? 'rgba(108, 132, 245, 0.12)' : 'var(--bg-card)'};">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-num font-bold text-[#6C84F5]">الموسم ${s.num}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background: ${s.available ? 'rgba(52,211,153,0.16)' : 'var(--bg-elevated)'}; color: ${s.available ? 'var(--success)' : '#9BA3C2'};">${s.status}</span>
+            </div>
+            <div class="text-sm font-bold text-white leading-snug">${s.title.replace(/^الموسم [^:]+:\s*/, '')}</div>
+          </button>
+        `;
+      }).join('');
+
+      const s = SEASONS_DATA.find(x => x.id === selectedSeasonId) || SEASONS_DATA[0];
+      detail.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b" style="border-color: var(--border-hairline);">
+          <div>
+            <h3 class="text-lg font-bold text-white">${s.title}</h3>
+            <p class="text-xs text-[#9BA3C2] mt-1">${s.subtitle}</p>
+          </div>
+          ${s.available
+            ? `<button onclick="switchTab('season1')" class="btn-primary px-5 py-2.5 text-xs shrink-0">الانتقال لمسار الموسم الأول</button>`
+            : `<span class="px-4 py-2 rounded-xl text-xs font-semibold text-[#9BA3C2]" style="background: var(--bg-elevated);">قيد التجهيز للمرحلة القادمة</span>`}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-3">
+            <h4 class="text-xs font-bold text-[#6C84F5]">المتطلبات السابقة</h4>
+            <p class="text-xs text-[#CBD5E1] leading-relaxed">${s.prereq}</p>
+            <h4 class="text-xs font-bold text-[#6C84F5] pt-2">مخرجات التعلم</h4>
+            <ul class="space-y-1.5 text-xs text-[#CBD5E1] list-disc pr-4">
+              ${s.outcomes.map(o => `<li>${o}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="space-y-2.5">
+            <h4 class="text-xs font-bold text-[#6C84F5]">خريطة المحاور</h4>
+            <div class="space-y-2">
+              ${s.nodes.map((n, i) => `
+                <div class="p-3 rounded-xl flex items-center gap-3 text-xs" style="background: var(--bg-elevated);">
+                  <span class="w-6 h-6 rounded-lg flex items-center justify-center font-num font-bold shrink-0" style="background: var(--accent-soft); color: var(--accent);">${i + 1}</span>
+                  <span class="text-white font-medium">${n}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== 4-TAB LESSON WORKSPACE ====================
+    let ws = null;
+
+    window.openLessonWorkspace = function(lessonId) {
+      const lesson = LESSONS.find(l => l.id === lessonId);
+      if (!lesson) return;
+      ws = {
+        mode: 'lesson',
+        lesson,
+        tab: 'explain',
+        exercises: lesson.exercises,
+        exIdx: 0,
+        tapTokens: [],
+        selectedTokenIds: [],
+        selectedOption: null,
+        selectedBugLine: null,
+        selectedBugFix: null
+      };
+      document.getElementById('wsLessonPhase').textContent = lesson.phaseLabel;
+      document.getElementById('wsLessonTitle').textContent = `الدرس ${lesson.num}: ${lesson.title}`;
+      document.getElementById('lessonWorkspaceModal').classList.remove('hidden');
+      document.getElementById('lessonWorkspaceModal').classList.add('flex');
+      switchLessonTab('explain');
+    };
+
+    window.startReviewSession = function() {
+      if (!state.mistakesQueue.length) return;
+      ws = {
+        mode: 'review',
+        lesson: { id: 'review', num: 0, phaseLabel: 'جلسة مراجعة الأخطاء', title: 'مراجعة الأسئلة الخاطئة', xp: 20 },
+        tab: 'exercises',
+        exercises: [...state.mistakesQueue],
+        exIdx: 0,
+        tapTokens: [],
+        selectedTokenIds: [],
+        selectedOption: null,
+        selectedBugLine: null,
+        selectedBugFix: null
+      };
+      document.getElementById('wsLessonPhase').textContent = ws.lesson.phaseLabel;
+      document.getElementById('wsLessonTitle').textContent = ws.lesson.title;
+      document.getElementById('lessonWorkspaceModal').classList.remove('hidden');
+      document.getElementById('lessonWorkspaceModal').classList.add('flex');
+      switchLessonTab('exercises');
+    };
+
+    window.closeLessonWorkspace = function() {
+      document.getElementById('lessonWorkspaceModal').classList.add('hidden');
+      document.getElementById('lessonWorkspaceModal').classList.remove('flex');
+      ws = null;
+      renderAll();
+    };
+
+    window.switchLessonTab = function(tab) {
+      if (!ws) return;
+      if (ws.mode === 'review' && tab !== 'exercises') return;
+      ws.tab = tab;
+
+      document.querySelectorAll('.lesson-tab-btn').forEach(btn => {
+        const active = btn.dataset.ltab === tab;
+        btn.style.background = active ? 'var(--accent)' : 'transparent';
+        btn.style.color = active ? '#FFFFFF' : '#9BA3C2';
+        btn.classList.toggle('hidden', ws.mode === 'review' && btn.dataset.ltab !== 'exercises');
+      });
+
+      const footer = document.getElementById('wsExerciseFooter');
+      footer.classList.toggle('hidden', tab !== 'exercises');
+
+      if (tab === 'explain') renderExplainTab();
+      else if (tab === 'examples') renderExamplesTab();
+      else if (tab === 'pitfalls') renderPitfallsTab();
+      else if (tab === 'exercises') renderActiveExercise();
+    };
+
+    function renderExplainTab() {
+      const inner = document.getElementById('wsLessonInner');
+      inner.innerHTML = `
+        <div class="space-y-5">
+          ${ws.lesson.explain.map(sec => `
+            <div class="surface-card p-6 space-y-2.5">
+              <h3 class="text-base font-bold text-white">${sec.h}</h3>
+              <p class="text-sm text-[#CBD5E1] leading-loose">${sec.p}</p>
+            </div>
+          `).join('')}
+          <div class="flex justify-end pt-2">
+            <button onclick="switchLessonTab('examples')" class="btn-primary px-6 py-2.5 text-sm">التالي: أمثلة عملية</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExamplesTab() {
+      const inner = document.getElementById('wsLessonInner');
+      inner.innerHTML = `
+        <div class="space-y-5">
+          ${ws.lesson.examples.map((ex, i) => `
+            <div class="surface-card p-5 space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm font-bold text-white">${ex.title}</h3>
+                <div class="flex items-center gap-2">
+                  <button onclick="copyExampleCode(${i})" class="btn-secondary px-3 py-1.5 text-xs flex items-center gap-1.5 min-h-[36px]">${ICONS.copy}<span>نسخ</span></button>
+                  <button onclick="tryExampleInPlayground(${i})" class="btn-primary px-3.5 py-1.5 text-xs flex items-center gap-1.5 min-h-[36px]">${ICONS.play}<span>تشغيل وتجربة</span></button>
+                </div>
+              </div>
+              <pre class="code-box p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed">${ex.code}</pre>
+              <p class="text-xs text-[#9BA3C2] leading-relaxed">${ex.explain}</p>
+              <div class="p-3 rounded-xl text-xs font-code text-[#34D399]" style="background: var(--bg-code);">Output:\n${ex.output}</div>
+            </div>
+          `).join('')}
+          <div class="flex justify-end pt-2">
+            <button onclick="switchLessonTab('pitfalls')" class="btn-primary px-6 py-2.5 text-sm">التالي: الأخطاء الشائعة والملخص</button>
+          </div>
+        </div>
+      `;
+    }
+
+    window.copyExampleCode = function(idx) {
+      if (!ws) return;
+      const code = ws.lesson.examples[idx].code;
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('تم نسخ الشيفرة', true);
+    };
+
+    window.tryExampleInPlayground = function(idx) {
+      if (!ws) return;
+      const code = ws.lesson.examples[idx].code;
+      closeLessonWorkspace();
+      switchTab('playground');
+      document.getElementById('playgroundEditor').value = code;
+      runPlaygroundCode();
+    };
+
+    function renderPitfallsTab() {
+      const inner = document.getElementById('wsLessonInner');
+      inner.innerHTML = `
+        <div class="space-y-6">
+          <div class="space-y-3">
+            <h3 class="text-base font-bold text-white">الأخطاء الشائعة وتصحيحها</h3>
+            ${ws.lesson.pitfalls.map(p => `
+              <div class="surface-card p-5 space-y-3">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div class="p-3.5 rounded-xl space-y-1.5" style="background: rgba(248, 113, 113, 0.08); border: 1px solid rgba(248, 113, 113, 0.25);">
+                    <div class="flex items-center gap-1.5 text-xs font-bold text-[#F87171]">${ICONS.x}<span>الخطأ الشائع</span></div>
+                    <pre class="font-code text-xs text-[#FECACA] whitespace-pre-wrap">${p.wrong}</pre>
+                  </div>
+                  <div class="p-3.5 rounded-xl space-y-1.5" style="background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.25);">
+                    <div class="flex items-center gap-1.5 text-xs font-bold text-[#34D399]">${ICONS.check}<span>الصيغة الصحيحة</span></div>
+                    <pre class="font-code text-xs text-[#A7F3D0] whitespace-pre-wrap">${p.right}</pre>
+                  </div>
+                </div>
+                <p class="text-xs text-[#9BA3C2]">${p.note}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="surface-card p-5 space-y-3">
+            <h3 class="text-base font-bold text-white">ملخص الأوامر السريع (Cheat Sheet)</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-right">
+                <tbody class="divide-y" style="border-color: var(--border-hairline);">
+                  ${ws.lesson.cheatSheet.map(row => `
+                    <tr>
+                      <td class="py-2.5 pl-4 font-code text-[#6C84F5] font-semibold whitespace-nowrap">${row.cmd}</td>
+                      <td class="py-2.5 text-[#CBD5E1]">${row.desc}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button onclick="switchLessonTab('exercises')" class="btn-primary px-6 py-2.5 text-sm">الانتقال إلى التمارين التفاعلية</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== FIXED TAP-TO-CODE & EXERCISES ====================
+    function renderTapTokensUI() {
+      const drop = document.getElementById('tapDropZone');
+      const pool = document.getElementById('tapTokenPool');
+      if (!drop || !pool || !ws) return;
+
+      drop.innerHTML = '';
+      if (!ws.selectedTokenIds.length) {
+        const ph = document.createElement('span');
+        ph.className = 'text-xs text-[#6E7799]';
+        ph.textContent = 'انقر على القطع بالأسفل لتركيب الشيفرة...';
+        drop.appendChild(ph);
+      } else {
+        ws.selectedTokenIds.forEach(tokenId => {
+          const obj = ws.tapTokens.find(t => t.id === tokenId);
+          if (!obj) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'code-token is-placed';
+          btn.dataset.tokenIndex = String(obj.id);
+          btn.textContent = obj.text;
+          btn.addEventListener('click', () => {
+            ws.selectedTokenIds = ws.selectedTokenIds.filter(id => id !== obj.id);
+            renderTapTokensUI();
+          });
+          drop.appendChild(btn);
+        });
+      }
+
+      pool.innerHTML = '';
+      ws.tapTokens.forEach(obj => {
+        const used = ws.selectedTokenIds.includes(obj.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = used ? 'code-token is-used' : 'code-token';
+        btn.dataset.tokenIndex = String(obj.id);
+        btn.disabled = used;
+        btn.textContent = obj.text;
+        if (!used) {
+          btn.addEventListener('click', () => {
+            if (!ws.selectedTokenIds.includes(obj.id)) {
+              ws.selectedTokenIds.push(obj.id);
+              renderTapTokensUI();
+            }
+          });
+        }
+        pool.appendChild(btn);
+      });
+    }
+
+    window.undoLastTapToken = () => { if (ws && ws.selectedTokenIds.length) { ws.selectedTokenIds.pop(); renderTapTokensUI(); } };
+    window.clearAllTapTokens = () => { if (ws) { ws.selectedTokenIds = []; renderTapTokensUI(); } };
+
+    function renderActiveExercise() {
+      const ex = ws.exercises[ws.exIdx];
+      const total = ws.exercises.length;
+      const inner = document.getElementById('wsLessonInner');
+
+      document.getElementById('wsCheckBtn').classList.remove('hidden');
+      document.getElementById('wsNextBtn').classList.add('hidden');
+      document.getElementById('wsNextBtn').textContent = ws.exIdx + 1 < total ? 'التمرين التالي' : 'إنهاء الدرس';
+      document.getElementById('wsFeedbackArea').innerHTML = `<span class="text-[#9BA3C2]">التمرين ${ws.exIdx + 1} من ${total} — أجب ثم اضغط «تحقق من النتيجة».</span>`;
+
+      ws.selectedOption = null;
+      ws.selectedBugLine = null;
+      ws.selectedBugFix = null;
+
+      if (ex.type === 'tap') {
+        ws.tapTokens = ex.tokens.map((text, idx) => ({ id: idx, text })).sort(() => Math.random() - 0.5);
+        ws.selectedTokenIds = [];
+        inner.innerHTML = `
+          <div class="max-w-2xl mx-auto space-y-5">
+            <div class="surface-card p-5 space-y-2">
+              <span class="text-xs font-bold text-[#6C84F5]">تركيب الشيفرة (${ws.exIdx + 1}/${total})</span>
+              <h3 class="text-base font-bold text-white">${ex.prompt}</h3>
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-[#9BA3C2]">سطر الشيفرة</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="undoLastTapToken()" class="btn-secondary px-3 py-1.5 text-xs flex items-center gap-1.5 min-h-[36px]">${ICONS.undo}<span>تراجع عن آخر قطعة</span></button>
+                  <button type="button" onclick="clearAllTapTokens()" class="btn-secondary px-3 py-1.5 text-xs flex items-center gap-1.5 min-h-[36px]">${ICONS.trash}<span>مسح السطر</span></button>
+                </div>
+              </div>
+              <div id="tapDropZone" dir="ltr" class="code-box min-h-[76px] p-3.5 flex flex-wrap items-center gap-2"></div>
+            </div>
+            <div id="tapTokenPool" dir="ltr" class="flex flex-wrap gap-2.5 justify-center pt-2"></div>
+          </div>
+        `;
+        renderTapTokensUI();
+      } else if (ex.type === 'predict') {
+        inner.innerHTML = `
+          <div class="max-w-2xl mx-auto space-y-5">
+            <div class="surface-card p-5 space-y-2">
+              <span class="text-xs font-bold text-[#6C84F5]">توقع المخرج (${ws.exIdx + 1}/${total})</span>
+              <h3 class="text-base font-bold text-white">${ex.prompt}</h3>
+            </div>
+            <pre class="code-box p-4 text-sm overflow-x-auto leading-relaxed">${ex.code}</pre>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="wsPredictGrid">
+              ${ex.options.map((opt, i) => `<button onclick="selectWsOption(${i})" data-opt="${i}" class="surface-card p-4 text-right text-sm font-semibold text-white transition min-h-[48px]">${opt}</button>`).join('')}
+            </div>
+          </div>
+        `;
+      } else if (ex.type === 'fill') {
+        inner.innerHTML = `
+          <div class="max-w-2xl mx-auto space-y-5">
+            <div class="surface-card p-5 space-y-2">
+              <span class="text-xs font-bold text-[#6C84F5]">ملء الفراغ (${ws.exIdx + 1}/${total})</span>
+              <h3 class="text-base font-bold text-white">${ex.prompt}</h3>
+            </div>
+            <div class="code-box p-5 text-sm leading-loose whitespace-pre-wrap">${ex.codeBefore}<input id="wsFillInput" type="text" autocomplete="off" spellcheck="false" class="inline-block w-24 mx-1 px-2 py-1 rounded-lg bg-[#2A304C] text-[#6C84F5] font-bold border border-[#6C84F5] focus:outline-none text-center" />${ex.codeAfter}</div>
+            <div id="wsFillChips" dir="ltr" class="flex flex-wrap gap-2 justify-center"></div>
+          </div>
+        `;
+        const pool = document.getElementById('wsFillChips');
+        ex.chips.forEach(ch => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'code-token';
+          b.textContent = ch;
+          b.addEventListener('click', () => { document.getElementById('wsFillInput').value = ch; });
+          pool.appendChild(b);
+        });
+      } else if (ex.type === 'bug') {
+        inner.innerHTML = `
+          <div class="max-w-2xl mx-auto space-y-5">
+            <div class="surface-card p-5 space-y-2">
+              <span class="text-xs font-bold text-[#F87171]">صائد الأخطاء (${ws.exIdx + 1}/${total})</span>
+              <h3 class="text-base font-bold text-white">${ex.prompt}</h3>
+            </div>
+            <div class="code-box p-3 space-y-1.5" id="wsBugLines">
+              ${ex.lines.map((ln, i) => `<div onclick="selectWsBugLine(${i})" data-line="${i}" class="bug-line px-3 py-2.5 rounded-xl border border-transparent flex items-center gap-3 text-sm"><span class="text-xs text-[#6E7799] w-4">${i + 1}</span><span>${ln}</span></div>`).join('')}
+            </div>
+            <div id="wsBugFixBox" class="hidden space-y-2">
+              <div class="text-xs font-semibold text-[#9BA3C2]">اختر التصحيح الصحيح:</div>
+              <div class="grid grid-cols-1 gap-2" dir="ltr">
+                ${ex.fixOptions.map((opt, i) => `<button onclick="selectWsBugFix(${i})" data-fix="${i}" class="surface-card p-3.5 text-left font-code text-sm text-white transition min-h-[44px]">${opt}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (ex.type === 'code') {
+        inner.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="surface-card p-5 space-y-3">
+              <span class="text-xs font-bold text-[#34D399]">تحدي المحرر الحي (${ws.exIdx + 1}/${total})</span>
+              <h3 class="text-base font-bold text-white">${ex.prompt}</h3>
+              ${ex.hint ? `<div class="p-3 rounded-xl text-xs text-[#9BA3C2]" style="background: var(--bg-elevated);"><span class="text-[#6C84F5] font-bold">تلميح: </span>${ex.hint}</div>` : ''}
+              <div id="wsCodeErrBox" class="hidden p-3.5 rounded-xl text-xs leading-relaxed" style="background: rgba(248,113,113,0.12); color: #FECACA;"></div>
+            </div>
+
+            <div class="surface-card overflow-hidden flex flex-col">
+              <div class="px-4 py-2.5 flex items-center justify-between border-b" style="border-color: var(--border-hairline);">
+                <span class="text-xs font-code text-[#9BA3C2]">solution.py</span>
+                <button onclick="runWsCodePreview()" class="btn-secondary px-3 py-1 text-xs flex items-center gap-1.5 min-h-[36px]">${ICONS.play}<span>تشغيل</span></button>
+              </div>
+              <div class="px-3 py-2 flex items-center gap-1.5 overflow-x-auto border-b" style="background: var(--bg-shell); border-color: var(--border-hairline);" dir="ltr">
+                <button type="button" onclick="insertSymbol('wsCodeEditor', '()')" class="symbol-key">()</button>
+                <button type="button" onclick="insertSymbol('wsCodeEditor', '&quot;&quot;')" class="symbol-key">""</button>
+                <button type="button" onclick="insertSymbol('wsCodeEditor', '\'\'')" class="symbol-key">''</button>
+                <button type="button" onclick="insertSymbol('wsCodeEditor', ':')" class="symbol-key">:</button>
+                <button type="button" onclick="insertSymbol('wsCodeEditor', '=')" class="symbol-key">=</button>
+                <button type="button" onclick="insertSymbol('wsCodeEditor', '[]')" class="symbol-key">[]</button>
+                <button type="button" onclick="insertSymbol('wsCodeEditor', '{}')" class="symbol-key">{}</button>
+                <button type="button" onclick="insertSymbol('wsCodeEditor', '    ')" class="symbol-key">Tab</button>
+                <button type="button" onclick="insertSymbol('wsCodeEditor', '\n')" class="symbol-key">Enter</button>
+              </div>
+              <textarea id="wsCodeEditor" spellcheck="false" class="code-box w-full h-44 p-4 text-sm focus:outline-none border-0 rounded-none resize-none">${ex.starterCode}</textarea>
+              <div class="px-4 py-2 text-[11px] text-[#9BA3C2] border-t" style="border-color: var(--border-hairline);">المخرجات:</div>
+              <div id="wsCodeConsole" class="code-box min-h-[68px] p-3 text-xs text-[#34D399] border-0 rounded-none whitespace-pre-wrap"></div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    window.insertSymbol = function(id, text) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const s = el.selectionStart, e = el.selectionEnd;
+      el.value = el.value.slice(0, s) + text + el.value.slice(e);
+      const pos = ['()', '""', "''", '[]', '{}'].includes(text) ? s + 1 : s + text.length;
+      el.selectionStart = el.selectionEnd = pos;
+      el.focus();
+    };
+
+    window.selectWsOption = (i) => {
+      ws.selectedOption = i;
+      document.querySelectorAll('#wsPredictGrid button').forEach(b => {
+        const sel = Number(b.dataset.opt) === i;
+        b.style.borderColor = sel ? 'var(--accent)' : 'var(--border-hairline)';
+        b.style.background = sel ? 'rgba(108,132,245,0.18)' : 'var(--bg-card)';
+      });
+    };
+
+    window.selectWsBugLine = (i) => {
+      ws.selectedBugLine = i;
+      document.querySelectorAll('#wsBugLines .bug-line').forEach(el => el.classList.toggle('selected', Number(el.dataset.line) === i));
+      document.getElementById('wsBugFixBox').classList.remove('hidden');
+    };
+
+    window.selectWsBugFix = (i) => {
+      ws.selectedBugFix = i;
+      document.querySelectorAll('#wsBugFixBox button').forEach(b => {
+        const sel = Number(b.dataset.fix) === i;
+        b.style.borderColor = sel ? 'var(--accent)' : 'var(--border-hairline)';
+        b.style.background = sel ? 'rgba(108,132,245,0.18)' : 'var(--bg-card)';
+      });
+    };
+
+    window.runWsCodePreview = async () => {
+      const res = await executePython(document.getElementById('wsCodeEditor').value);
+      const cons = document.getElementById('wsCodeConsole');
+      const err = document.getElementById('wsCodeErrBox');
+      if (res.ok) {
+        cons.textContent = res.output || '(لا توجد مخرجات)';
+        cons.style.color = '#34D399';
+        err.classList.add('hidden');
+      } else {
+        cons.textContent = res.error;
+        cons.style.color = '#F87171';
+        err.textContent = explainPythonError(res.error);
+        err.classList.remove('hidden');
+      }
+    };
+
+    function normalizeLine(str) {
+      return str.replace(/\s+/g, ' ').replace(/\s*([()\[\],:=><+*/-])\s*/g, '$1').trim();
+    }
+
+    window.checkActiveExercise = async function() {
+      const ex = ws.exercises[ws.exIdx];
+      let ok = false;
+      let detail = '';
+
+      if (ex.type === 'tap') {
+        const built = ws.selectedTokenIds.map(id => ws.tapTokens.find(t => t.id === id)?.text || '').join(' ');
+        ok = normalizeLine(built) === normalizeLine(ex.answer);
+      } else if (ex.type === 'predict') {
+        ok = ws.selectedOption === ex.correctIndex;
+        detail = ex.explain || '';
+      } else if (ex.type === 'fill') {
+        ok = (document.getElementById('wsFillInput')?.value || '').trim() === ex.answer;
+      } else if (ex.type === 'bug') {
+        ok = ws.selectedBugLine === ex.bugLineIndex && ws.selectedBugFix === ex.correctFixIndex;
+      } else if (ex.type === 'code') {
+        const res = await executePython(document.getElementById('wsCodeEditor').value);
+        const cons = document.getElementById('wsCodeConsole');
+        const err = document.getElementById('wsCodeErrBox');
+        if (res.ok) {
+          cons.textContent = res.output || '(لا توجد مخرجات)';
+          cons.style.color = '#34D399';
+          err.classList.add('hidden');
+          ok = res.output.trim() === ex.expectedOutput.trim();
+          if (!ok) detail = `المخرج المتوقع: ${ex.expectedOutput}`;
+        } else {
+          cons.textContent = res.error;
+          cons.style.color = '#F87171';
+          err.textContent = explainPythonError(res.error);
+          err.classList.remove('hidden');
+        }
+      }
+
+      const fb = document.getElementById('wsFeedbackArea');
+      if (ok) {
+        if (ws.mode === 'review') state.mistakesQueue = state.mistakesQueue.filter(m => m.id !== ex.id);
+        fb.innerHTML = `<span class="text-[#34D399] flex items-center gap-2 font-bold">${ICONS.check} إجابة صحيحة. ${detail}</span>`;
+        document.getElementById('wsCheckBtn').classList.add('hidden');
+        document.getElementById('wsNextBtn').classList.remove('hidden');
+      } else {
+        if (!state.freeMode && state.hearts > 0) state.hearts -= 1;
+        if (!state.mistakesQueue.some(m => m.id === ex.id)) {
+          state.mistakesQueue.push({ ...ex, lessonTitle: ws.lesson.title });
+        }
+        fb.innerHTML = `<span class="text-[#F87171] flex items-center gap-2 font-semibold">${ICONS.alert} إجابة غير صحيحة. ${detail || ex.hint || ''}</span>`;
+      }
+      saveState();
+      renderAll();
+    };
+
+    window.nextActiveExercise = function() {
+      if (ws.exIdx + 1 < ws.exercises.length) {
+        ws.exIdx += 1;
+        renderActiveExercise();
+      } else {
+        if (ws.mode === 'lesson') {
+          if (!state.completedLessons.includes(ws.lesson.id)) {
+            state.completedLessons.push(ws.lesson.id);
+            state.xp += ws.lesson.xp;
+          }
+          showToast(`تم إكمال الدرس ${ws.lesson.num} (+${ws.lesson.xp} XP)`, true);
+        } else {
+          state.xp += 20;
+          showToast('تم إكمال جلسة مراجعة الأخطاء (+20 XP)', true);
+        }
+        saveState();
+        closeLessonWorkspace();
+      }
+    };
+
+    // ==================== REVIEW & PLAYGROUND ====================
+    function renderReviewView() {
+      const list = document.getElementById('reviewMistakesList');
+      const btn = document.getElementById('startReviewSessionBtn');
+      const count = state.mistakesQueue.length;
+      if (btn) btn.disabled = count === 0;
+      if (!list) return;
+      list.innerHTML = count === 0
+        ? `<div class="surface-card p-8 text-center text-xs text-[#9BA3C2]">لا توجد أخطاء مسجلة حالياً.</div>`
+        : state.mistakesQueue.map(m => `
+          <div class="surface-card p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-semibold text-white">${m.prompt}</div>
+              <div class="text-xs text-[#9BA3C2] mt-0.5">${m.lessonTitle || 'تمرين'}</div>
+            </div>
+            <span class="text-xs font-semibold text-[#6C84F5] shrink-0">جاهز</span>
+          </div>
+        `).join('');
+    }
+
+    const PLAYGROUND_TEMPLATES = {
+      strings: `s = "Python"\nprint(s[1:4])\nprint(s[::-1])`,
+      lists: `nums = [10, 20]\nnums.append(30)\nprint(nums)\nprint(len(nums))`,
+      dict: `user = {"name": "Nour", "id": 101}\nprint(user.get("name"))\nprint(user.get("age", "غير محدد"))`,
+      oop: `class Student:\n    def __init__(self, name):\n        self.name = name\ns = Student("Omar")\nprint(s.name)`
+    };
+
+    window.loadPlaygroundTemplate = (k) => { document.getElementById('playgroundEditor').value = PLAYGROUND_TEMPLATES[k] || ''; };
+    window.clearPlayground = () => {
+      document.getElementById('playgroundEditor').value = '';
+      document.getElementById('playgroundOutput').textContent = '';
+      document.getElementById('playgroundErrorExplain').classList.add('hidden');
+    };
+    window.runPlaygroundCode = async () => {
+      const res = await executePython(document.getElementById('playgroundEditor').value);
+      const out = document.getElementById('playgroundOutput');
+      const err = document.getElementById('playgroundErrorExplain');
+      if (res.ok) {
+        out.textContent = res.output || '(تم التنفيذ دون مخرجات)';
+        out.style.color = '#34D399';
+        err.classList.add('hidden');
+      } else {
+        out.textContent = res.error;
+        out.style.color = '#F87171';
+        err.textContent = explainPythonError(res.error);
+        err.classList.remove('hidden');
+      }
+    };
+
+    // ==================== MODALS & TOAST ====================
+    window.toggleFreeMode = () => {
+      state.freeMode = !state.freeMode;
+      if (!state.freeMode && state.hearts === 0) state.hearts = 5;
+      saveState(); renderAll();
+      showToast(state.freeMode ? 'تم تفعيل الوضع الحر' : 'تم تفعيل نظام المحاولات', true);
+    };
+    window.openAuthModal = () => { document.getElementById('authModal').classList.remove('hidden'); document.getElementById('authModal').classList.add('flex'); };
+    window.closeAuthModal = () => { document.getElementById('authModal').classList.add('hidden'); document.getElementById('authModal').classList.remove('flex'); };
+    window.handleAuthSubmit = async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('authUsername').value.trim();
+      const pass = document.getElementById('authPassword').value.trim();
+      if (name.length < 2 || pass.length < 4) return;
+      state.username = name; state.isRegistered = true;
+      await saveState(); closeAuthModal(); renderAll();
+      showToast(`تم حفظ الحساب باسم ${name}`, true);
+    };
+    window.handleCertificateClick = () => {
+      if (state.completedLessons.length < LESSONS.length) {
+        showToast(`أكمل الدروس الـ ${LESSONS.length} لفتح الشهادة`, false); return;
+      }
+      document.getElementById('certUserName').textContent = state.username;
+      document.getElementById('certDate').textContent = new Date().toLocaleDateString('ar-SA');
+      document.getElementById('certificateModal').classList.remove('hidden');
+      document.getElementById('certificateModal').classList.add('flex');
+    };
+    window.closeCertificateModal = () => { document.getElementById('certificateModal').classList.add('hidden'); document.getElementById('certificateModal').classList.remove('flex'); };
+
+    let toastTimer = null;
+    window.showToast = function(msg, ok = true) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastIcon').innerHTML = ok ? ICONS.check : ICONS.alert;
+      document.getElementById('toastIcon').style.color = ok ? '#34D399' : '#F87171';
+      document.getElementById('toastMessage').textContent = msg;
+      box.classList.remove('hidden'); box.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { box.classList.add('hidden'); box.classList.remove('flex'); }, 3000);
+    };
+
+    // ==================== BOOTSTRAP ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      applyExamFeatureFlag();
+      renderAll();
+      initCloudBackend();
+      initPyodideEngine();
+    });
+  </script>
+</body>
+</html>
