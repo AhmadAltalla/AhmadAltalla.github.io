@@ -3431,6 +3431,568 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* =====================================================================
+       SECTION 04: PLANS & ACTIVE BUILDS (Roadmap Cards)
+       ===================================================================== */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    @media (min-width: 900px) {
+      .plans-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    }
+    .plan-card {
+      position: relative;
+      padding: 26px 24px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.032) 0%, rgba(18, 19, 23, 0.88) 100%);
+      border: 1px dashed var(--accent);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease, border-color 0.3s ease;
+    }
+    .plan-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42), inset 0 0 28px var(--accent-soft);
+    }
+    html[data-theme="light"] .plan-card {
+      background: linear-gradient(155deg, #FFFFFF 0%, #F5F4EE 100%);
+      box-shadow: 0 10px 28px rgba(20, 22, 27, 0.06);
+    }
+    .plan-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .plan-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: var(--font-code);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .plan-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent-glow);
+    }
+    .plan-stage {
+      font-family: var(--font-code);
+      font-size: 11px;
+      color: var(--ink-muted);
+      direction: ltr;
+    }
+    .plan-card h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .plan-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.75;
+    }
+    .plan-progress {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .plan-progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-code);
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+    .plan-progress-bar {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    html[data-theme="light"] .plan-progress-bar {
+      background: rgba(20, 22, 27, 0.1);
+    }
+    .plan-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    /* =====================================================================
+       SECTION 07: INTERACTIVE ATS-FRIENDLY CV / RESUME
+       ===================================================================== */
+    .cv-sheet {
+      background: rgba(18, 19, 23, 0.84);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 34px 32px;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.42);
+    }
+    html[data-theme="light"] .cv-sheet {
+      background: #FFFFFF;
+      box-shadow: 0 14px 40px rgba(20, 22, 27, 0.08);
+    }
+    .cv-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      padding-bottom: 22px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cv-name {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .cv-role {
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .cv-meta {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-family: var(--font-code);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      direction: ltr;
+    }
+    .cv-meta a:hover { color: var(--accent); text-decoration: underline; }
+    .cv-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    @media (min-width: 900px) {
+      .cv-grid { grid-template-columns: 1.35fr 0.95fr; gap: 38px; }
+    }
+    .cv-block { margin-bottom: 24px; }
+    .cv-block:last-child { margin-bottom: 0; }
+    .cv-block-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-code);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+    }
+    .cv-item { margin-bottom: 16px; }
+    .cv-item:last-child { margin-bottom: 0; }
+    .cv-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cv-item-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .cv-item-sub {
+      font-family: var(--font-code);
+      font-size: 11px;
+      color: var(--ink-muted);
+      direction: ltr;
+    }
+    .cv-list {
+      margin: 6px 0 0;
+      padding-inline-start: 18px;
+      color: var(--ink-soft);
+      font-size: 13.5px;
+      line-height: 1.75;
+    }
+    .cv-list li { margin-bottom: 5px; }
+    .cv-summary-text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.8;
+    }
+    @media (max-width: 767px) {
+      .cv-sheet { padding: 20px 16px; }
+    }
+
+    /* Clean ATS Print Mode (prints ONLY the CV sheet cleanly to PDF) */
+    @media print {
+      @page { margin: 14mm; }
+      body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        font-size: 12px !important;
+      }
+      .grain-layer, .travel-layer, .tour-dock, .scroll-progress-bar, .scroll-hud,
+      .dhikr-bar, .topbar, .drawer-backdrop, .drawer-panel, .hero, .marquee-band,
+      #about, #styles, #projects, #plans, #workflow, #stack, #contact, .footer,
+      .modal-backdrop, .toast, .section-header-row, .no-print {
+        display: none !important;
+      }
+      #cv {
+        display: block !important;
+        padding: 0 !important;
+        border: none !important;
+        background: #FFFFFF !important;
+      }
+      #cv .container { max-width: 100% !important; padding: 0 !important; }
+      .cv-sheet {
+        background: #FFFFFF !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        color: #111827 !important;
+      }
+      .cv-name, .cv-item-title { color: #111827 !important; }
+      .cv-role, .cv-block-title { color: #800020 !important; border-color: #E5E7EB !important; }
+      .cv-meta, .cv-item-sub, .cv-list, .cv-summary-text { color: #374151 !important; }
+      .cv-grid { grid-template-columns: 1.35fr 0.95fr !important; gap: 24px !important; }
+      a { color: #111827 !important; text-decoration: none !important; }
+    }
+
+      /* 2027 refined visual pass */
+      @media screen {
+        :root {
+          --radius-lg: 24px;
+          --radius-md: 16px;
+          --radius-sm: 12px;
+          --nav-h: 72px;
+        }
+
+        html {
+          scroll-padding-top: calc(var(--nav-h) + 24px);
+        }
+
+        body {
+          background:
+            radial-gradient(circle at 82% 8%, var(--accent-soft), transparent 24rem),
+            var(--bg-deep);
+        }
+
+        .topbar {
+          border-bottom: 1px solid transparent;
+          transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
+        }
+
+        .topbar.scrolled {
+          border-bottom-color: var(--border);
+          box-shadow: 0 12px 40px rgba(0, 0, 0, .12);
+          backdrop-filter: blur(18px) saturate(140%);
+          -webkit-backdrop-filter: blur(18px) saturate(140%);
+        }
+
+        .nav-links {
+          gap: 24px;
+        }
+
+        .nav-link {
+          font-size: 12px;
+          letter-spacing: .02em;
+        }
+
+        .nav-link::after {
+          height: 2px;
+          bottom: -17px;
+          border-radius: 99px;
+        }
+
+        .hero {
+          min-height: min(820px, calc(100svh - var(--dhikr-h)));
+        }
+
+        .hero-split-bg {
+          background: linear-gradient(135deg, var(--bg-left) 0 58%, var(--bg-right) 58% 100%);
+        }
+
+        .hero-split-left::after,
+        .hero-split-right::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background:
+            linear-gradient(90deg, transparent 24.9%, rgba(255,255,255,.035) 25%, transparent 25.1%);
+          opacity: .6;
+        }
+
+        .hero-container {
+          max-width: 1380px;
+        }
+
+        .hero-stage {
+          min-height: 470px;
+        }
+
+        .hero-kicker {
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          padding: 8px 12px;
+          background: var(--bg-panel);
+        }
+
+        .hero-kicker::before {
+          display: none;
+        }
+
+        .hero-h1 {
+          letter-spacing: -.055em;
+          line-height: .88;
+        }
+
+        .hero-h1 .outline-word {
+          color: transparent;
+          -webkit-text-stroke: 1.5px var(--ink);
+          opacity: .72;
+        }
+
+        .hero-subtitle {
+          max-width: 620px;
+          font-size: clamp(16px, 1.35vw, 20px);
+          line-height: 1.75;
+        }
+
+        .hero-panels {
+          gap: 12px;
+        }
+
+        .hero-panel {
+          border-radius: var(--radius-md);
+          background: linear-gradient(135deg, var(--bg-panel-hover), var(--bg-panel));
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+        }
+
+        .hero-panel:hover {
+          transform: translateY(-4px);
+          border-color: var(--border-strong);
+        }
+
+        .hero-bottom-bar {
+          border-top-color: var(--border);
+        }
+
+        .hero-cta-bar {
+          border-radius: 999px;
+          min-width: 176px;
+          justify-content: center;
+        }
+
+        .section {
+          position: relative;
+          overflow: clip;
+        }
+
+        .section::before {
+          content: "";
+          position: absolute;
+          width: 28rem;
+          height: 28rem;
+          left: -18rem;
+          top: 18%;
+          border-radius: 50%;
+          background: var(--accent-soft);
+          filter: blur(80px);
+          pointer-events: none;
+          opacity: .42;
+        }
+
+        html[dir="ltr"] .section::before {
+          left: auto;
+          right: -18rem;
+        }
+
+        .section-title {
+          letter-spacing: -.035em;
+        }
+
+        .section-eyebrow {
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          padding: 7px 10px;
+          background: var(--bg-panel);
+        }
+
+        .stat-box,
+        .style-card,
+        .project-card,
+        .plan-card,
+        .stack-card,
+        .cv-block,
+        .cv-item,
+        .soc-card,
+        .contact-form {
+          border-radius: var(--radius-lg);
+        }
+
+        .stat-box,
+        .style-card,
+        .project-card,
+        .plan-card,
+        .stack-card,
+        .cv-block,
+        .cv-item,
+        .soc-card,
+        .contact-form {
+          box-shadow: 0 18px 50px rgba(0, 0, 0, .08);
+        }
+
+        .style-card,
+        .project-card,
+        .plan-card,
+        .stack-card,
+        .soc-card,
+        .contact-form {
+          border-color: var(--border);
+        }
+
+        .style-card:hover,
+        .project-card:hover,
+        .plan-card:hover,
+        .stack-card:hover,
+        .soc-card:hover {
+          border-color: var(--border-strong);
+          box-shadow: 0 24px 60px rgba(0, 0, 0, .16);
+        }
+
+        .style-preview,
+        .project-preview {
+          border-radius: calc(var(--radius-lg) - 4px);
+          overflow: hidden;
+        }
+
+        .filter-btn,
+        .pill-btn,
+        .theme-btn,
+        .btn-primary,
+        .btn-ghost,
+        .proj-launch-btn,
+        .inspect-btn {
+          border-radius: 999px;
+        }
+
+        .btn-primary,
+        .proj-launch-btn,
+        .filter-btn.active {
+          box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .field input,
+        .field textarea,
+        .field select {
+          border-radius: var(--radius-md);
+          background: var(--bg-panel);
+        }
+
+        .field input:focus,
+        .field textarea:focus,
+        .field select:focus {
+          border-color: var(--accent);
+          box-shadow: 0 0 0 4px var(--accent-soft);
+        }
+
+        .footer {
+          border-radius: 28px 28px 0 0;
+          margin-top: 0;
+        }
+
+        @media (max-width: 767px) {
+          :root {
+            --nav-h: 64px;
+            --dhikr-h: 30px;
+          }
+
+          .hero {
+            min-height: calc(100svh - var(--dhikr-h));
+          }
+
+          .hero-split-bg {
+            background: linear-gradient(160deg, var(--bg-left) 0 68%, var(--bg-right) 68% 100%);
+          }
+
+          .hero-stage {
+            min-height: 430px;
+            padding-top: 28px;
+          }
+
+          .hero-h1 {
+            font-size: clamp(56px, 20vw, 88px);
+          }
+
+          .hero-subtitle {
+            max-width: 92%;
+            font-size: 15px;
+          }
+
+          .hero-panels {
+            gap: 8px;
+          }
+
+          .hero-panel {
+            border-radius: 14px;
+          }
+
+          .section::before {
+            width: 18rem;
+            height: 18rem;
+          }
+
+          .stat-box,
+          .style-card,
+          .project-card,
+          .plan-card,
+          .stack-card,
+          .cv-block,
+          .cv-item,
+          .soc-card,
+          .contact-form {
+            border-radius: 18px;
+          }
+        }
+      }
+
   </style>
 </head>
 <body>
@@ -3483,7 +4045,7 @@
     </button>
     <div class="tour-info">
       <div class="tour-meta-top">
-        <span id="tour-station-code">00 / 06</span>
+        <span id="tour-station-code">00 / 08</span>
         <span id="tour-state-lbl" data-i18n="tourReady">تشغيل</span>
       </div>
       <div id="tour-station-name" class="tour-station-name">الرئيسية</div>
@@ -3508,8 +4070,10 @@
       <button type="button" class="scroll-hud-dot" data-jump="#about" title="About"></button>
       <button type="button" class="scroll-hud-dot" data-jump="#styles" title="Styles"></button>
       <button type="button" class="scroll-hud-dot" data-jump="#projects" title="Projects"></button>
+      <button type="button" class="scroll-hud-dot" data-jump="#plans" title="Plans"></button>
       <button type="button" class="scroll-hud-dot" data-jump="#workflow" title="Workflow"></button>
       <button type="button" class="scroll-hud-dot" data-jump="#stack" title="Stack"></button>
+      <button type="button" class="scroll-hud-dot" data-jump="#cv" title="CV / Resume"></button>
       <button type="button" class="scroll-hud-dot" data-jump="#contact" title="Contact"></button>
     </div>
     <span id="scroll-hud-pct" class="scroll-hud-pct">00%</span>
@@ -3534,7 +4098,9 @@
         <a href="#about" class="nav-link" data-i18n="navAbout">عني</a>
         <a href="#styles" class="nav-link" data-i18n="navStyles">ستايلات المواقع</a>
         <a href="#projects" class="nav-link" data-i18n="navProjects">المشاريع</a>
+        <a href="#plans" class="nav-link" data-i18n="navPlans">الخطط</a>
         <a href="#workflow" class="nav-link" data-i18n="navWorkflow">المنهجية</a>
+        <a href="#cv" class="nav-link" data-i18n="navCv">السيرة الذاتية</a>
         <a href="#contact" class="nav-link" data-i18n="navContact">تواصل</a>
       </nav>
 
@@ -3571,8 +4137,10 @@
         <a href="#about" class="drawer-link"><span class="num">01</span><span data-i18n="navAbout">عني</span></a>
         <a href="#styles" class="drawer-link"><span class="num">02</span><span data-i18n="navStyles">ستايلات المواقع</span></a>
         <a href="#projects" class="drawer-link"><span class="num">03</span><span data-i18n="navProjects">المشاريع</span></a>
-        <a href="#workflow" class="drawer-link"><span class="num">04</span><span data-i18n="navWorkflow">المنهجية</span></a>
-        <a href="#contact" class="drawer-link"><span class="num">05</span><span data-i18n="navContact">تواصل</span></a>
+        <a href="#plans" class="drawer-link"><span class="num">04</span><span data-i18n="navPlans">الخطط القادمة</span></a>
+        <a href="#workflow" class="drawer-link"><span class="num">05</span><span data-i18n="navWorkflow">المنهجية</span></a>
+        <a href="#cv" class="drawer-link"><span class="num">07</span><span data-i18n="navCv">السيرة الذاتية (CV)</span></a>
+        <a href="#contact" class="drawer-link"><span class="num">08</span><span data-i18n="navContact">تواصل</span></a>
       </nav>
     </div>
     <div class="drawer-foot">
@@ -3666,7 +4234,7 @@
           </span>
           <span data-tour-btn-text data-i18n="heroPlayBtn">تشغيل العرض التلقائي</span>
         </button>
-        <div class="hero-credit">&lt;/ALTALLA SE&gt; · EDITION 2026</div>
+        <div class="hero-credit">&lt;/ALTALLA SE&gt; · EDITION 2027</div>
       </div>
     </div>
   </section>
@@ -3880,23 +4448,127 @@
   </section>
 
   <!-- =====================================================================
-       SECTION 04: SCROLL-LINKED WORKFLOW TIMELINE
+       SECTION 04: PLANS & ACTIVE BUILDS (Uncompleted / Roadmap Projects)
        ===================================================================== -->
-  <section id="workflow" class="section charcoal-bg">
-    <div class="ghost-num" data-parallax="y:-0.16,x:0.03">04</div>
+  <section id="plans" class="section alt-bg">
+    <div class="ghost-num" data-parallax="y:-0.17,x:0.03">04</div>
+    <div class="floating-ring" style="width:190px; height:190px; top:70px; inset-inline-start:-65px;" data-parallax="y:0.12,r:-0.1"></div>
+
     <div class="container">
       <div class="section-header-row flip">
         <div class="section-head reveal">
-          <span class="section-eyebrow"><span class="line"></span> 04 · PROCESS</span>
+          <span class="section-eyebrow"><span class="line"></span> 04 · PLANS &amp; ROADMAP</span>
+          <h2 class="section-title" data-i18n="plansTitle">الخطط والمشاريع قيد التطوير</h2>
+          <p class="section-desc" data-i18n="plansDesc">
+            مشاريع وأنظمة أعمل على بنائها حالياً ضمن خارطة الطريق القادمة — تُعرض هنا بشفافية لمتابعة التقدم حتى الإطلاق الرسمي.
+          </p>
+        </div>
+        <div class="dock-slot" id="dock-4" data-dock="4"
+             data-dock-name-ar="الخطط القادمة" data-dock-name-en="Plans & Roadmap"
+             data-scale="0.64" data-rot="4" data-rx="48" data-ry="28"
+             data-rs="0.74" data-rrot="240" data-spread="5" data-orbit="0.72">
+          <div class="dock-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <span class="dock-label">DOCK 04 // PLANS</span>
+          <div class="dock-center-mark" aria-hidden="true"></div>
+          <span class="dock-status"><i class="led"></i><span data-dock-state>STANDBY</span></span>
+        </div>
+      </div>
+
+      <div class="plans-grid">
+        <article class="plan-card reveal">
+          <div class="plan-top">
+            <span class="plan-badge" data-i18n="planBadgeDev">قيد التطوير</span>
+            <span class="plan-stage">ROADMAP · 01</span>
+          </div>
+          <h3>ALTALLA Antigravity</h3>
+          <p data-i18n="plan1Desc">
+            بيئة تطوير ووكيل ذكي محلي (Local-First Agentic IDE) يعمل عبر خادم Python FastAPI وقاعدة بيانات SQLite مع أدوات تنفيذ معزولة وواجهة PWA سريعة.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">Sandboxed Tools</span>
+            <span class="tag">PWA</span>
+          </div>
+          <div class="plan-progress">
+            <div class="plan-progress-head">
+              <span data-i18n="planProgLabel">نسبة الإنجاز</span>
+              <span>65%</span>
+            </div>
+            <div class="plan-progress-bar"><div class="plan-progress-fill" style="width:65%;"></div></div>
+          </div>
+        </article>
+
+        <article class="plan-card reveal reveal-delay-1">
+          <div class="plan-top">
+            <span class="plan-badge" data-i18n="planBadgeGrad">مشروع التخرج</span>
+            <span class="plan-stage">ROADMAP · 02</span>
+          </div>
+          <h3>RoadSOS</h3>
+          <p data-i18n="plan2Desc">
+            منصة مساعدة مركبات متكاملة على الطرق تربط السائقين بالمسعفين ومحطات الوقود عبر GPS وتحديد الموقع بأبراج الاتصالات مع دعم الدفع الإلكتروني عبر ShamCash.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Full-Stack</span>
+            <span class="tag">GPS / Cell-Tower</span>
+            <span class="tag">Leaflet</span>
+            <span class="tag">ShamCash</span>
+          </div>
+          <div class="plan-progress">
+            <div class="plan-progress-head">
+              <span data-i18n="planProgLabel">نسبة الإنجاز</span>
+              <span>75%</span>
+            </div>
+            <div class="plan-progress-bar"><div class="plan-progress-fill" style="width:75%;"></div></div>
+          </div>
+        </article>
+
+        <article class="plan-card reveal reveal-delay-2">
+          <div class="plan-top">
+            <span class="plan-badge" data-i18n="planBadgeBuild">جاري البناء</span>
+            <span class="plan-stage">ROADMAP · 03</span>
+          </div>
+          <h3 data-i18n="plan3Title">منصة تعلم Python التفاعلية</h3>
+          <p data-i18n="plan3Desc">
+            تطبيق ويب تعليمي تفاعلي مستوحى من أسلوب Duolingo لتعلم بايثون عبر تمارين تركيب الكود، مسارات مطابقة للمحاضرات الجامعية، ومؤثرات صوتية تفاعلية.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">Interactive Labs</span>
+            <span class="tag">Web Audio SFX</span>
+            <span class="tag">PWA</span>
+          </div>
+          <div class="plan-progress">
+            <div class="plan-progress-head">
+              <span data-i18n="planProgLabel">نسبة الإنجاز</span>
+              <span>50%</span>
+            </div>
+            <div class="plan-progress-bar"><div class="plan-progress-fill" style="width:50%;"></div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 04: SCROLL-LINKED WORKFLOW TIMELINE
+       ===================================================================== -->
+  <section id="workflow" class="section charcoal-bg">
+    <div class="ghost-num" data-parallax="y:-0.16,x:0.03">05</div>
+    <div class="container">
+      <div class="section-header-row flip">
+        <div class="section-head reveal">
+          <span class="section-eyebrow"><span class="line"></span> 05 · PROCESS</span>
           <h2 class="section-title" data-i18n="wfTitle">كيف أُنفّذ المشروع</h2>
           <p class="section-desc" data-i18n="wfDesc">منهجية واضحة من الفكرة الأولى وحتى تسليم واجهة سريعة ومستقرة تعمل بسلاسة على الجوال والحاسوب.</p>
         </div>
-        <div class="dock-slot" id="dock-4" data-dock="4"
+        <div class="dock-slot" id="dock-5" data-dock="5"
              data-dock-name-ar="منهجية التنفيذ" data-dock-name-en="Process"
              data-scale="0.62" data-rot="5" data-rx="52" data-ry="-38"
              data-rs="0.72" data-rrot="275" data-spread="6" data-orbit="0.7">
           <div class="dock-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <span class="dock-label">DOCK 04 // PROCESS</span>
+          <span class="dock-label">DOCK 05 // PROCESS</span>
           <div class="dock-center-mark" aria-hidden="true"></div>
           <span class="dock-status"><i class="led"></i><span data-dock-state>STANDBY</span></span>
         </div>
@@ -3937,16 +4609,16 @@
     <div class="container">
       <div class="section-header-row">
         <div class="section-head reveal">
-          <span class="section-eyebrow"><span class="line"></span> 05 · STACK</span>
+          <span class="section-eyebrow"><span class="line"></span> 06 · STACK</span>
           <h2 class="section-title" data-i18n="stackTitle">الأدوات والتقنيات</h2>
           <p class="section-desc" data-i18n="stackDesc">مجموعة التقنيات العملية التي أعتمد عليها في الواجهات، الخلفية، الخرائط، والأداء المستقر.</p>
         </div>
-        <div class="dock-slot" id="dock-5" data-dock="5"
+        <div class="dock-slot" id="dock-6" data-dock="6"
              data-dock-name-ar="التقنيات والأدوات" data-dock-name-en="Tech Stack"
              data-scale="0.62" data-rot="-4" data-rx="0" data-ry="-46"
              data-rs="0.76" data-rrot="330" data-spread="8" data-orbit="0.68">
           <div class="dock-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <span class="dock-label">DOCK 05 // STACK</span>
+          <span class="dock-label">DOCK 06 // STACK</span>
           <div class="dock-center-mark" aria-hidden="true"></div>
           <span class="dock-status"><i class="led"></i><span data-dock-state>STANDBY</span></span>
         </div>
@@ -4026,23 +4698,157 @@
   </section>
 
   <!-- =====================================================================
+       SECTION 07: INTERACTIVE ATS-FRIENDLY CV / RESUME
+       ===================================================================== -->
+  <section id="cv" class="section charcoal-bg">
+    <div class="ghost-num" data-parallax="y:-0.16,x:0.03">07</div>
+    <div class="container">
+      <div class="section-header-row flip no-print">
+        <div class="section-head reveal">
+          <span class="section-eyebrow"><span class="line"></span> 07 · CURRICULUM VITAE</span>
+          <h2 class="section-title" data-i18n="cvTitle">السيرة الذاتية (CV)</h2>
+          <p class="section-desc" data-i18n="cvDesc">
+            سيرة ذاتية منظمة ومتوافقة مع أنظمة فرز السير الذاتية (ATS) — يمكنك استعراضها هنا أو حفظها مباشرة كملف PDF نظيف بضغطة زر.
+          </p>
+        </div>
+        <div class="dock-slot" id="dock-7" data-dock="7"
+             data-dock-name-ar="السيرة الذاتية" data-dock-name-en="CV / Resume"
+             data-scale="0.64" data-rot="-3" data-rx="-42" data-ry="-32"
+             data-rs="0.76" data-rrot="345" data-spread="4" data-orbit="0.72">
+          <div class="dock-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <span class="dock-label">DOCK 07 // RESUME</span>
+          <div class="dock-center-mark" aria-hidden="true"></div>
+          <span class="dock-status"><i class="led"></i><span data-dock-state>STANDBY</span></span>
+        </div>
+      </div>
+
+      <div class="cv-sheet reveal">
+        <div class="cv-header">
+          <div>
+            <h3 class="cv-name" data-i18n="cvName">أحمد التلا — Ahmed Altalla</h3>
+            <div class="cv-role" data-i18n="cvRole">طالب علوم حاسوب ومطوّر برمجيات Full-Stack · &lt;/ALTALLA SE&gt;</div>
+            <div class="cv-meta">
+              <span>Homs, Syria</span>
+              <a href="mailto:ahtalahlo7@gmail.com">ahtalahlo7@gmail.com</a>
+              <a href="https://ahmadaltalla.github.io" target="_blank" rel="noopener noreferrer">ahmadaltalla.github.io</a>
+              <a href="https://github.com/AhmadAltalla" target="_blank" rel="noopener noreferrer">github.com/AhmadAltalla</a>
+              <a href="https://www.linkedin.com/in/ahmadaltalla" target="_blank" rel="noopener noreferrer">linkedin.com/in/ahmadaltalla</a>
+            </div>
+          </div>
+          <div class="cv-actions no-print">
+            <button type="button" class="proj-launch-btn" onclick="window.print()" data-i18n="cvPrintBtn">طباعة / حفظ كـ PDF</button>
+          </div>
+        </div>
+
+        <div class="cv-grid">
+          <div>
+            <div class="cv-block">
+              <h4 class="cv-block-title" data-i18n="cvSumTitle">الملخص المهني</h4>
+              <p class="cv-summary-text" data-i18n="cvSumText">
+                طالب علوم حاسوب ومطوّر برمجيات Full-Stack متخصص في Python وC# وPHP وبناء واجهات الويب الحديثة. أمتلك خبرة عملية في تطوير الأنظمة المعتمدة على قواعد البيانات الآمنة، تطبيقات الويب التي تعمل بدون إنترنت (Offline PWAs)، ومحاكيات الخوارزميات التفاعلية. أسعى لفرصة تدريب أو عمل تركز على تطوير المشاريع البرمجية وحل المشكلات.
+              </p>
+            </div>
+
+            <div class="cv-block">
+              <h4 class="cv-block-title" data-i18n="cvProjTitle">أبرز المشاريع البرمجية</h4>
+
+              <div class="cv-item">
+                <div class="cv-item-head">
+                  <span class="cv-item-title">Stadium Pro — Secure Booking System (PHP, MySQL)</span>
+                  <span class="cv-item-sub">github.com/AhmadAltalla/stadium-pro</span>
+                </div>
+                <ul class="cv-list">
+                  <li data-i18n="cvP1a">تطوير نظام حجوزات متكامل باستخدام PHP PDO Prepared Statements وتشفير كلمات المرور وحماية CSRF.</li>
+                  <li data-i18n="cvP1b">تطبيق أقفال معاملات قاعدة البيانات (Race-Condition Locks) لمنع الحجز المزدوج المتزامن داخل واجهة Monochrome Glass.</li>
+                </ul>
+              </div>
+
+              <div class="cv-item">
+                <div class="cv-item-head">
+                  <span class="cv-item-title">ALTALLA Studio — Offline Content Creator PWA (JavaScript)</span>
+                  <span class="cv-item-sub">github.com/AhmadAltalla/altalla-studio</span>
+                </div>
+                <ul class="cv-list">
+                  <li data-i18n="cvP2a">بناء استوديو تصميم يعمل أوفلاين بالكامل كـ PWA لتوليد وتصدير كاروسيل 4:5 وستوريز 9:16 بصيغة WebP بدون خادم.</li>
+                </ul>
+              </div>
+
+              <div class="cv-item">
+                <div class="cv-item-head">
+                  <span class="cv-item-title">RoadSOS — Roadside Assistance Platform (Graduation Project)</span>
+                  <span class="cv-item-sub">Active Build · Full-Stack</span>
+                </div>
+                <ul class="cv-list">
+                  <li data-i18n="cvP3a">تطوير منصة مساعدة على الطرق ضمن فريق من 4 مطورين بالاعتماد على GPS وتحديد الموقع بأبراج الاتصالات والدفع عبر ShamCash.</li>
+                </ul>
+              </div>
+
+              <div class="cv-item">
+                <div class="cv-item-head">
+                  <span class="cv-item-title">ALTALLA Antigravity — Local-First Agentic IDE</span>
+                  <span class="cv-item-sub">Python · FastAPI · SQLite · PWA</span>
+                </div>
+                <ul class="cv-list">
+                  <li data-i18n="cvP4a">تصميم خادم محلي بـ Python FastAPI مع تخزين SQLite وأدوات تنفيذ معزولة وواجهة قيادة PWA.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="cv-block">
+              <h4 class="cv-block-title" data-i18n="cvEduTitle">التعليم</h4>
+              <div class="cv-item">
+                <div class="cv-item-title" data-i18n="cvEduDeg">علوم الحاسوب وهندسة البرمجيات</div>
+                <div class="cv-item-sub" data-i18n="cvEduUni">جامعة حمص والمعهد التقاني للحاسوب</div>
+                <p class="cv-summary-text" style="margin-top:6px; font-size:13px;" data-i18n="cvEduCourses">
+                  المقررات الأساسية: الخوارزميات وهياكل البيانات، قواعد البيانات، تحليل النظم، البرمجة المتقدمة (Python)، والبرمجة غرضية التوجه (C#).
+                </p>
+              </div>
+            </div>
+
+            <div class="cv-block">
+              <h4 class="cv-block-title" data-i18n="cvSkillsTitle">المهارات التقنية</h4>
+              <ul class="cv-list">
+                <li><strong>Languages:</strong> Python, C#, PHP, JavaScript (ES6+), SQL, HTML5, CSS3</li>
+                <li><strong>Backend &amp; DB:</strong> FastAPI, Flask, PostgreSQL, MySQL, SQLite, PDO</li>
+                <li><strong>Frontend &amp; UI:</strong> Offline PWAs, GSAP, Three.js, Lenis, RTL/LTR Design Systems</li>
+                <li><strong>Tools &amp; Design:</strong> Git, GitHub, Affinity, Canva, FFmpeg, HyperFrames</li>
+              </ul>
+            </div>
+
+            <div class="cv-block">
+              <h4 class="cv-block-title" data-i18n="cvLeadTitle">القيادة والشهادات</h4>
+              <ul class="cv-list">
+                <li data-i18n="cvL1">المشاركة في تنظيم معرض مشاريع التخرج في المعهد التقاني للحاسوب (25 مشروعاً في أقسام البرمجيات والحواسيب والشبكات) وتصميم الهوية البصرية للمعرض.</li>
+                <li data-i18n="cvL2">تنظيم عرض طلابي تفاعلي في بهو كلية العلوم بجامعة حمص.</li>
+                <li data-i18n="cvL3">شهادة معتمدة من LinkedIn في التطوير المهني والبرمجي.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
        SECTION 06: CONTACT & MASTER FOOTER
        ===================================================================== -->
   <section id="contact" class="section alt-bg">
-    <div class="ghost-num" data-parallax="y:-0.15,x:-0.03">06</div>
+    <div class="ghost-num" data-parallax="y:-0.15,x:-0.03">08</div>
     <div class="container">
       <div class="section-header-row flip">
         <div class="section-head reveal">
-          <span class="section-eyebrow"><span class="line"></span> 06 · CONTACT</span>
+          <span class="section-eyebrow"><span class="line"></span> 08 · CONTACT</span>
           <h2 class="section-title" data-i18n="contactTitle">لنبنِ مشروعك القادم</h2>
           <p class="section-desc" data-i18n="contactDesc">اختر قناة التواصل المباشرة أو جهّز رسالتك هنا مع نوع الستايل المفضل لإرسالها عبر واتساب أو البريد الإلكتروني فوراً.</p>
         </div>
-        <div class="dock-slot" id="dock-6" data-dock="6"
+        <div class="dock-slot" id="dock-8" data-dock="8"
              data-dock-name-ar="التواصل المباشر" data-dock-name-en="Contact"
              data-scale="0.68" data-rot="0" data-rx="0" data-ry="0"
              data-rs="0.92" data-rrot="360" data-spread="0" data-orbit="0.85">
           <div class="dock-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <span class="dock-label">DOCK 06 // CONNECT</span>
+          <span class="dock-label">DOCK 08 // CONNECT</span>
           <div class="dock-center-mark" aria-hidden="true"></div>
           <span class="dock-status"><i class="led"></i><span data-dock-state>STANDBY</span></span>
         </div>
@@ -4146,7 +4952,7 @@
       <span class="sig-pill">&lt;/ALTALLA SE&gt;</span>
 
       <div style="font-size:12px; color:var(--ink-muted);" data-i18n="footerCopy">
-        تم التصميم والتطوير بواسطة المهندس أحمد التلا · 2026
+        تم التصميم والتطوير بواسطة المهندس أحمد التلا · 2027
       </div>
     </div>
   </footer>
@@ -4193,7 +4999,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- Centralized Projects Data (loads seamlessly on GitHub Pages; falls back inline if opened standalone) -->
-  <script src="./data/projects.js"></script>
   <script>
     (() => {
       const state = {
@@ -4344,160 +5149,207 @@
         }
       ];
 
-      const FALLBACK_PROJECTS = [
+      const UPDATED_PROJECTS = [
   {
-    id: 'roadsos',
+    id: 'stadium-pro',
     enabled: true,
-    liveUrl: './projects/roadsos.html',
-    repoUrl: 'https://github.com/AhmadAlTalla',
-    image: './assets/projects/roadsos.webp',
-    previewable: true,
+    liveUrl: 'https://github.com/AhmadAltalla/stadium-pro',
+    repoUrl: 'https://github.com/AhmadAltalla/stadium-pro',
+    image: './assets/projects/stadium-booking.webp',
+    previewable: false,
     idx: '01',
     cat: 'system',
-    catLabelAr: 'نظام متكامل',
+    catLabelAr: 'نظام حجز متكامل',
     catLabelEn: 'Full-Stack System',
-    titleAr: 'RoadSOS — منصة مساعدة المركبات في الطوارئ',
-    titleEn: 'RoadSOS — Roadside Emergency Platform',
-    sumAr: 'منصة ويب متكاملة تربط السائقين بجهات المساعدة الميدانية (أعطال ميكانيكية، وقود وإطارات، سحب مركبات) مع خرائط تفاعلية، مقارنة عروض الأسعار وزمن الوصول، دردشة داخلية وإشعارات فورية.',
-    sumEn: 'Full-stack roadside assistance platform connecting drivers with nearby service providers via interactive maps, price/ETA offer comparison, in-app chat, and instant notifications.',
-    tech: ['Python', 'FastAPI', 'SQLite', 'Leaflet Maps', 'Tailwind CSS'],
+    titleAr: 'Stadium Pro — نظام حجز الملاعب الآمن',
+    titleEn: 'Stadium Pro — Secure Booking System',
+    sumAr: 'نظام ويب متكامل لحجز الملاعب الرياضية مبني بـ PHP وMySQL مع تركيز عالٍ على الأمان: استعلامات PDO محضّرة، تشفير كلمات المرور، حماية CSRF، وأقفال قاعدة البيانات لمنع الحجز المزدوج (Race-Condition Locks) بواجهة Monochrome Glass.',
+    sumEn: 'Full-stack stadium booking platform built with PHP and MySQL featuring PDO prepared statements, password hashing, CSRF protection, and database-level race-condition locks inside a Monochrome Glass UI.',
+    tech: ['PHP', 'MySQL', 'PDO Security', 'CSRF & Locks', 'Monochrome Glass'],
     pointsAr: [
-      'نظام أدوار متعدد: سائق، جهة مساعدة، ومدير نظام مع حسابات تجريبية فورية.',
-      'حساب المسافات الجغرافية الفعلي عبر معادلة Haversine وتحديد المواقع على الخريطة (نطاق حمص وطريق النبك - دمشق).',
-      'إدارة دورة الطلب الكاملة: إنشاء طلب مع صورة ← تقديم عروض أسعار ← قبول العرض ← محادثة وتتبع الحالة.',
-      'لوحة إشعارات لحظية وتحديث الملف الشخصي وإدارة الطلبات.'
+      'استعلامات محمية بالكامل عبر PDO Prepared Statements لمنع هجمات SQL Injection.',
+      'تشفير كلمات المرور وحماية CSRF للطلبات وتأمين جلسات المستخدمين والمديرين.',
+      'أقفال معاملات قاعدة البيانات (Row-Level Locks) لمنع الحجز المزدوج عند تزامن الطلبات.',
+      'واجهة Monochrome Glass نظيفة ومتجاوبة مع لوحة تحكم للمدير ولوحة للمستخدم.'
     ],
     pointsEn: [
-      'Multi-role architecture: Driver, Service Provider, and System Admin.',
-      'Real geospatial distance calculation (Haversine) rendered on interactive Leaflet maps.',
-      'Complete request lifecycle: submit with photo, compare provider offers, live chat, and status updates.',
-      'Built-in notification feed and profile management backed by SQLite.'
+      'Native PHP PDO prepared statements eliminating SQL injection vectors.',
+      'Cryptographic password hashing and session-bound anti-CSRF token validation.',
+      'Atomic MySQL transactions and locking preventing concurrent double-bookings.',
+      'Responsive Monochrome Glass UI with dedicated admin and user dashboards.'
+    ]
+  },
+  {
+    id: 'altalla-studio',
+    enabled: true,
+    liveUrl: 'https://github.com/AhmadAltalla/altalla-studio',
+    repoUrl: 'https://github.com/AhmadAltalla/altalla-studio',
+    image: './assets/projects/altalla-studio.webp',
+    previewable: false,
+    idx: '02',
+    cat: 'design',
+    catLabelAr: 'استوديو تصميم PWA',
+    catLabelEn: 'Offline PWA Tool',
+    titleAr: 'ALTALLA Studio — استوديو محتوى إنستغرام',
+    titleEn: 'ALTALLA Studio — Instagram Creator PWA',
+    sumAr: 'استوديو تصميم يعمل أوفلاين بالكامل بملف واحد (Offline-First PWA) مخصص لهوية @1a.talla، يتيح تصميم وتصدير منشورات كاروسيل 4:5 وستوريز 9:16 بصيغة WebP عالية الجودة مباشرة من المتصفح.',
+    sumEn: 'Offline-first single-file PWA tailored for rapid Instagram content creation, exporting brand-consistent 4:5 carousels and 9:16 stories directly to WebP in the browser.',
+    tech: ['JavaScript', 'Offline PWA', 'WebP Export', '4:5 & 9:16 Canvas'],
+    pointsAr: [
+      'يعمل بدون إنترنت بالكامل وبدون الحاجة لاشتراكات أو خوادم تصدير خارجية.',
+      'تصدير مباشر بدقة عالية بصيغة WebP لمنشورات 4:5 وستوريز 9:16.',
+      'تطبيق تلقائي لألوان وخطوط وهوية حساب @1a.talla.'
+    ],
+    pointsEn: [
+      'Zero-server offline architecture running directly in any modern browser.',
+      'High-resolution client-side WebP export for 4:5 carousels and 9:16 stories.',
+      'Built-in brand presets matching the @1a.talla design language.'
+    ]
+  },
+  {
+    id: 'learning-platforms',
+    enabled: true,
+    liveUrl: 'https://github.com/AhmadAltalla/learningPlatforms',
+    repoUrl: 'https://github.com/AhmadAltalla/learningPlatforms',
+    image: './assets/projects/algorithms.webp',
+    previewable: false,
+    idx: '03',
+    cat: 'edu',
+    catLabelAr: 'تعليم تفاعلي',
+    catLabelEn: 'Interactive EdTech',
+    titleAr: 'Learning Platforms — مختبرات ALTALLA التعليمية',
+    titleEn: 'Learning Platforms — Offline Study Labs',
+    sumAr: 'منصات وتطبيقات ويب تعليمية تعمل أوفلاين بملف HTML واحد، تحوّل المحاضرات الجامعية إلى تجربة دراسية تفاعلية ثنائية اللغة مع اختبارات ذكية وحفظ التقدم محلياً.',
+    sumEn: 'Single-file offline-first HTML learning platforms turning university lectures into interactive bilingual study experiences with smart quizzes and local progress persistence.',
+    tech: ['HTML/CSS/JS', 'Offline PWA', 'LocalStorage', 'AR/EN RTL/LTR'],
+    pointsAr: [
+      'مستوى التأسيس: شرح عربي مبسط بمحاذاة المصطلح الإنجليزي مع حفظ التقدم محلياً.',
+      'مستوى الاختبار: تصفية حسب الوحدة، ترجمة فورية عند الطلب، وإعادة الأسئلة الخاطئة.',
+      'يعمل مباشرة على الهاتف والحاسوب دون الحاجة إلى خادم أو اتصال إنترنت.'
+    ],
+    pointsEn: [
+      'Foundation mode pairing Arabic explanations with original English terminology.',
+      'Exam mode with unit filtering, instant translation toggles, and missed-question drills.',
+      'Runs standalone on mobile and desktop with zero backend dependencies.'
+    ]
+  },
+  {
+    id: '8queens-visualizer',
+    enabled: true,
+    liveUrl: 'https://github.com/AhmadAltalla/8queensAlgo1',
+    repoUrl: 'https://github.com/AhmadAltalla/8queensAlgo1',
+    image: './assets/projects/8queens.webp',
+    previewable: false,
+    idx: '04',
+    cat: 'edu',
+    catLabelAr: 'خوارزميات تفاعلية',
+    catLabelEn: 'Algorithms Visualizer',
+    titleAr: '8-Queens — محاكي خوارزمية التراجع (Backtracking)',
+    titleEn: '8-Queens Algorithm Visualizer',
+    sumAr: 'محاكي بصري تفاعلي لمسألة الملكات الثماني (8-Queens) يعرض خطوة بخطوة استكشاف فضاء الحالات وكشف التعارضات والتراجع الخلفي لتسهيل فهم الخوارزميات.',
+    sumEn: 'Interactive backtracking visualizer for the classic 8-Queens problem illustrating step-by-step state exploration, conflict detection, and recursive backtracking.',
+    tech: ['Algorithms', 'Backtracking', 'HTML/JS', 'Interactive Visuals'],
+    pointsAr: [
+      'تصور بصري مباشر لكل خطوة وضع وتراجع على رقعة الشطرنج.',
+      'توضيح التعارضات في الصفوف والأعمدة والأقطار لحظياً.',
+      'مصمم كأداة تعليمية سريعة لطلاب علوم الحاسوب.'
+    ],
+    pointsEn: [
+      'Step-by-step visual trace of queen placements and backtracking steps.',
+      'Real-time conflict highlighting across rows, columns, and diagonals.',
+      'Lightweight interactive lab built for computer science students.'
     ]
   },
   {
     id: 'marsa',
     enabled: true,
     liveUrl: './projects/marsa-analysis.html',
-    repoUrl: 'https://github.com/AhmadAlTalla',
+    repoUrl: 'https://github.com/AhmadAltalla',
     image: './assets/projects/marsa.webp',
     previewable: true,
-    idx: '02',
+    idx: '05',
     cat: 'system',
     catLabelAr: 'تحليل وهندسة نظم',
     catLabelEn: 'Systems Architecture',
-    titleAr: 'Marsa Software — نظام إدارة الموانئ المتقدمة',
-    titleEn: 'Marsa Software — Smart Port Management',
-    sumAr: 'دراسة هندسية ومعمارية لنظام رقمي موحد لإدارة السفن والأرصفة والحاويات الخاصة والجمارك والرسوم، يعالج ثغرات الأنظمة المجزأة عبر الخدمات المصغرة والتنبيهات الاستباقية.',
-    sumEn: 'Architectural study and proposal for a unified port platform integrating vessels, berths, specialized containers, and customs/fees through microservices and proactive bottleneck alerts.',
-    tech: ['System Analysis', 'Microservices', 'REST APIs', 'Smart Containers'],
+    titleAr: 'Marsa Software — دراسة وتحليل نظام إدارة الموانئ',
+    titleEn: 'Marsa Software — Smart Port Architecture',
+    sumAr: 'مشروع تحليل نظم ودراسة جدوى لمشروع جامعي يقدّم معمارية موحدة لإدارة السفن والأرصفة والحاويات الخاصة والجمارك عبر الخدمات المصغرة والتنبيهات الاستباقية.',
+    sumEn: 'University systems analysis and feasibility study proposing a unified port platform for vessels, berths, specialized containers, and customs via microservices.',
+    tech: ['System Analysis', 'Microservices', 'REST APIs', 'Feasibility Study'],
     pointsAr: [
-      'توحيد العمليات التشغيلية والأنظمة المالية والجمارك ضمن قاعدة بيانات واحدة لمنع الفجوات والهدر.',
-      'متابعة استباقية لاحتياجات الحاويات الخاصة (المبردة، الخطرة، والحساسة) بدلاً من تسجيل الأخطاء بعد وقوعها.',
-      'تصميم قابل للتوسع عبر الخدمات المصغرة والربط عبر واجهات API مع الأنظمة الحكومية والمستشعرات.',
-      'دراسة جدوى فنية وتشغيلية واقتصادية تستهدف استمرارية تشغيل بنسبة 99.9% وعائداً سريعاً على الاستثمار.'
+      'توحيد العمليات التشغيلية والأنظمة المالية والجمارك ضمن طبقة بيانات موحدة.',
+      'متابعة استباقية لاحتياجات الحاويات الخاصة (المبردة والخطرة والحساسة).',
+      'دراسة جدوى فنية وتشغيلية واقتصادية متكاملة.'
     ],
     pointsEn: [
-      'Unifies vessel operations, customs, and fees in a single data layer to eliminate operational gaps.',
-      'Proactive tracking for refrigerated, hazardous, and sensitive containers.',
-      'Extensible microservices architecture with API hooks for government systems and IoT sensors.',
-      'Technical, operational, and economic feasibility targeting 99.9% uptime.'
-    ]
-  },
-  {
-    id: 'study-labs',
-    enabled: true,
-    liveUrl: './algorithms/',
-    repoUrl: 'https://github.com/AhmadAlTalla',
-    image: './assets/projects/algorithms.webp',
-    previewable: true,
-    idx: '03',
-    cat: 'edu',
-    catLabelAr: 'تعليم تفاعلي وخوارزميات',
-    catLabelEn: 'Interactive EdTech & Algorithms',
-    titleAr: 'مختبرات ALTALLA SE التعليمية والخوارزميات الأوفلاين',
-    titleEn: 'ALTALLA SE Offline Algorithms & Study Labs',
-    sumAr: 'منصات وتطبيقات ويب تعليمية وتصورية للخوارزميات تعمل بملف HTML واحد دون إنترنت، تحوّل المحاضرات وهياكل البيانات إلى تجربة دراسية تفاعلية ثنائية اللغة.',
-    sumEn: 'Single-file offline-first HTML learning & algorithm visualizers turning lectures and C# data structures into interactive bilingual study experiences.',
-    tech: ['Single-File PWA', 'C# Algorithms', 'LocalStorage', 'AR/EN RTL/LTR'],
-    pointsAr: [
-      'محاكيات بصرية تفاعلية لخوارزميات 8-Queens وKnight Tour وهياكل البيانات والترتيب والبحث.',
-      'مستوى التأسيس: شرح عربي مبسط بمحاذاة المصطلح الإنجليزي مع نطق صوتي وحفظ التقدم محلياً.',
-      'مستوى الاختبار: تصفية حسب الوحدة، ترجمة فورية عند الطلب، تلميحات، وإعادة الأسئلة الخاطئة فقط.',
-      'يعمل مباشرة من أي متصفح على الهاتف أو الحاسوب دون الحاجة إلى خادم أو اتصال إنترنت.'
-    ],
-    pointsEn: [
-      'Interactive visualizers for 8-Queens, Knight Tour, Stacks/Queues, Sorting, and Searching.',
-      'Level 1 Foundation: Arabic explanations alongside original English terms with speech pronunciation.',
-      'Level 2 Exam Mode: unit filters, on-demand Arabic translation toggle, hints, and retry-missed mode.',
-      'Runs anywhere straight from a single file with zero server or internet required.'
+      'Unifies vessel operations, customs, and fees into a single data layer.',
+      'Proactive tracking workflows for refrigerated, hazardous, and sensitive containers.',
+      'Comprehensive technical, operational, and economic feasibility study.'
     ]
   },
   {
     id: 'design-systems',
     enabled: true,
     liveUrl: './styles/',
-    repoUrl: 'https://github.com/AhmadAlTalla',
+    repoUrl: 'https://github.com/AhmadAltalla/AhmadAltalla.github.io',
     image: './assets/projects/styles.webp',
     previewable: true,
-    idx: '04',
+    idx: '06',
     cat: 'design',
     catLabelAr: 'أنظمة تصميم',
     catLabelEn: 'Design Systems',
     titleAr: 'مكتبة ستايلات وقوالب </ALTALLA SE>',
     titleEn: '</ALTALLA SE> Web Style Library',
     sumAr: 'أربعة أنظمة تصميم وهوية متكاملة وقابلة لإعادة الاستخدام الفوري لبناء المواقع والتطبيقات، مع دعم RTL/LTR، قوائم جانبية قابلة للطي، وحركات مدروسة عالية الأداء.',
-    sumEn: 'Four reusable production design systems and starter templates built for rapid bilingual web app delivery, collapsible navigation, and smooth hardware-accelerated motion.',
+    sumEn: 'Four reusable production design systems and starter templates built for rapid bilingual web app delivery, collapsible navigation, and hardware-accelerated motion.',
     tech: ['Split-Tone Obsidian', 'Liquid Glass', 'Mono Glass', 'Classic Navy'],
     pointsAr: [
-      'نظام Split-Tone Obsidian & Burnt Orange الجديد للبورتفوليو وصفحات الإطلاق الفخمة.',
-      'نظام Liquid Glass Workspace المزود بوضع Lite التكيفي لاكتشاف الأجهزة الضعيفة تلقائياً.',
-      'نظام Monochrome Glassmorphism الهادئ والمستوحى من iDraft لمنصات التركيز والإنتاجية.',
-      'نظام Classic Navy & Burgundy الرسمي لبرامج الهوية المؤسسية والتعليمية.'
+      'نظام Split-Tone Obsidian & Burnt Orange للبورتفوليو وصفحات الإطلاق الفخمة.',
+      'نظام Liquid Glass Workspace المزود بوضع Lite التكيفي للأجهزة الضعيفة.',
+      'نظام Monochrome Glassmorphism الهادئ ونظام Classic Navy & Burgundy الرسمي.'
     ],
     pointsEn: [
       'Split-Tone Obsidian & Burnt Orange for luxury portfolios and product launches.',
-      'Liquid Glass Workspace featuring automatic Adaptive Lite Mode for low-end devices.',
-      'Monochrome Glassmorphism inspired by iDraft for clean focus-oriented workspaces.',
-      'Classic Navy & Burgundy carrying the founding </ALTALLA SE> identity.'
-    ]
-  },
-  {
-    // Set enabled: true whenever you want Stadium Booking to appear in the portfolio grid
-    id: 'stadium-booking',
-    enabled: false,
-    liveUrl: './projects/stadium-booking.html',
-    repoUrl: 'https://github.com/AhmadAlTalla',
-    image: './assets/projects/stadium-booking.webp',
-    previewable: true,
-    idx: '05',
-    cat: 'system',
-    catLabelAr: 'نظام حجز متكامل',
-    catLabelEn: 'Full-Stack Booking System',
-    titleAr: 'نظام حجز الملاعب — PHP & MySQL',
-    titleEn: 'Stadium Booking System — PHP & MySQL',
-    sumAr: 'نظام ويب كامل لحجز الملاعب الرياضية وإدارة الأوقات والصلاحيات، مبني بـ PHP وMySQL مع حماية PDO وواجهة داكنة متجاوبة.',
-    sumEn: 'Full-stack sports stadium booking platform built with PHP and MySQL featuring PDO security, role-based access control, and a dark UI.',
-    tech: ['PHP', 'MySQL', 'PDO Security', 'Role Auth', 'Dark UI'],
-    pointsAr: [
-      'استعلامات محمية بالكامل عبر PDO لمنع حقن SQL.',
-      'إدارة الأدوار والصلاحيات للمستخدمين ومديري الملاعب.',
-      'متابعة المواعيد المتاحة والحجوزات عبر واجهة داكنة واضحة وسريعة.'
-    ],
-    pointsEn: [
-      'Prepared PDO database queries protecting against SQL injection.',
-      'Role-based authentication for players and facility administrators.',
-      'Clear scheduling and slot booking flow inside a responsive dark UI.'
+      'Liquid Glass Workspace featuring automatic Adaptive Lite Mode.',
+      'Monochrome Glassmorphism and founding Classic Navy & Burgundy templates.'
     ]
   }
 ];
-      const PROJECTS_DATA = (Array.isArray(window.ALTALLA_PROJECTS) && window.ALTALLA_PROJECTS.length
-        ? window.ALTALLA_PROJECTS
-        : FALLBACK_PROJECTS).filter(p => p.enabled !== false);
+      const PROJECTS_DATA = UPDATED_PROJECTS.filter(p => p.enabled !== false);
 
       const I18N = {
         ar: {
           dir: 'rtl', langBtn: 'EN',
-          navHome: 'الرئيسية', navAbout: 'عني', navStyles: 'ستايلات المواقع', navProjects: 'المشاريع', navWorkflow: 'المنهجية', navContact: 'تواصل',
+          navHome: 'الرئيسية', navAbout: 'عني', navStyles: 'ستايلات المواقع', navProjects: 'المشاريع', navPlans: 'الخطط', navWorkflow: 'المنهجية', navCv: 'السيرة الذاتية', navContact: 'تواصل',
+          plansTitle: 'الخطط والمشاريع قيد التطوير',
+          plansDesc: 'مشاريع وأنظمة أعمل على بنائها حالياً ضمن خارطة الطريق القادمة — تُعرض هنا بشفافية لمتابعة التقدم حتى الإطلاق الرسمي.',
+          planBadgeDev: 'قيد التطوير', planBadgeGrad: 'مشروع التخرج', planBadgeBuild: 'جاري البناء', planProgLabel: 'نسبة الإنجاز',
+          plan1Desc: 'بيئة تطوير ووكيل ذكي محلي (Local-First Agentic IDE) يعمل عبر خادم Python FastAPI وقاعدة بيانات SQLite مع أدوات تنفيذ معزولة وواجهة PWA سريعة.',
+          plan2Desc: 'منصة مساعدة مركبات متكاملة على الطرق تربط السائقين بالمسعفين ومحطات الوقود عبر GPS وتحديد الموقع بأبراج الاتصالات مع دعم الدفع الإلكتروني عبر ShamCash.',
+          plan3Title: 'منصة تعلم Python التفاعلية',
+          plan3Desc: 'تطبيق ويب تعليمي تفاعلي مستوحى من أسلوب Duolingo لتعلم بايثون عبر تمارين تركيب الكود، مسارات مطابقة للمحاضرات الجامعية، ومؤثرات صوتية تفاعلية.',
+          cvTitle: 'السيرة الذاتية (CV)',
+          cvDesc: 'سيرة ذاتية منظمة ومتوافقة مع أنظمة فرز السير الذاتية (ATS) — يمكنك استعراضها هنا أو حفظها مباشرة كملف PDF نظيف بضغطة زر.',
+          cvName: 'أحمد التلا — Ahmed Altalla',
+          cvRole: 'طالب علوم حاسوب ومطوّر برمجيات Full-Stack · </ALTALLA SE>',
+          cvPrintBtn: 'طباعة / حفظ كـ PDF',
+          cvSumTitle: 'الملخص المهني',
+          cvSumText: 'طالب علوم حاسوب ومطوّر برمجيات Full-Stack متخصص في Python وC# وPHP وبناء واجهات الويب الحديثة. أمتلك خبرة عملية في تطوير الأنظمة المعتمدة على قواعد البيانات الآمنة، تطبيقات الويب التي تعمل بدون إنترنت (Offline PWAs)، ومحاكيات الخوارزميات التفاعلية. أسعى لفرصة تدريب أو عمل تركز على تطوير المشاريع البرمجية وحل المشكلات.',
+          cvProjTitle: 'أبرز المشاريع البرمجية',
+          cvP1a: 'تطوير نظام حجوزات متكامل باستخدام PHP PDO Prepared Statements وتشفير كلمات المرور وحماية CSRF.',
+          cvP1b: 'تطبيق أقفال معاملات قاعدة البيانات (Race-Condition Locks) لمنع الحجز المزدوج المتزامن داخل واجهة Monochrome Glass.',
+          cvP2a: 'بناء استوديو تصميم يعمل أوفلاين بالكامل كـ PWA لتوليد وتصدير كاروسيل 4:5 وستوريز 9:16 بصيغة WebP بدون خادم.',
+          cvP3a: 'تطوير منصة مساعدة على الطرق ضمن فريق من 4 مطورين بالاعتماد على GPS وتحديد الموقع بأبراج الاتصالات والدفع عبر ShamCash.',
+          cvP4a: 'تصميم خادم محلي بـ Python FastAPI مع تخزين SQLite وأدوات تنفيذ معزولة وواجهة قيادة PWA.',
+          cvEduTitle: 'التعليم',
+          cvEduDeg: 'علوم الحاسوب وهندسة البرمجيات',
+          cvEduUni: 'جامعة حمص والمعهد التقاني للحاسوب',
+          cvEduCourses: 'المقررات الأساسية: الخوارزميات وهياكل البيانات، قواعد البيانات، تحليل النظم، البرمجة المتقدمة (Python)، والبرمجة غرضية التوجه (C#).',
+          cvSkillsTitle: 'المهارات التقنية',
+          cvLeadTitle: 'القيادة والشهادات',
+          cvL1: 'المشاركة في تنظيم معرض مشاريع التخرج في المعهد التقاني للحاسوب (25 مشروعاً في أقسام البرمجيات والحواسيب والشبكات) وتصميم الهوية البصرية للمعرض.',
+          cvL2: 'تنظيم عرض طلابي تفاعلي في بهو كلية العلوم بجامعة حمص.',
+          cvL3: 'شهادة معتمدة من LinkedIn في التطوير المهني والبرمجي.',
           drawerTagline: 'أحمد التلا — هندسة البرمجيات وتصميم الأنظمة التفاعلية',
           heroSubtitle: 'أحمد التلا — أصمم وأبني مواقع وأنظمة ويب فاخرة، سريعة، وثنائية اللغة بأساليب بصرية متعددة.',
           heroPanel1Title: 'هندسة البرمجيات.',
@@ -4530,7 +5382,7 @@
           stackTitle: 'الأدوات والتقنيات', stk1: 'الواجهات والويب', stk2: 'البرمجة والخلفية', stk3: 'قواعد البيانات والبيئات', stk4: 'التصميم والإنتاج',
           contactTitle: 'لنبنِ مشروعك القادم', contactDesc: 'اختر قناة التواصل المباشرة أو جهّز رسالتك هنا مع نوع الستايل المفضل لإرسالها عبر واتساب أو البريد الإلكتروني فوراً.',
           lblName: 'الاسم', lblStyle: 'ستايل الموقع المفضل', lblMsg: 'تفاصيل الفكرة أو المشروع', btnWA: 'إرسال عبر واتساب', btnMail: 'إرسال بالبريد',
-          footerCopy: 'تم التصميم والتطوير بواسطة المهندس أحمد التلا · 2026',
+          footerCopy: 'تم التصميم والتطوير بواسطة المهندس أحمد التلا · 2027',
           copiedHex: 'تم نسخ اللون: ',
           modalKeyPoints: 'أبرز المميزات والخصائص', modalPalette: 'لوحة الألوان (انقر للنسخ)', modalFonts: 'الخطوط المستخدمة',
           stackDesc: 'مجموعة التقنيات العملية التي أعتمد عليها في الواجهات، الخلفية، الخرائط، والأداء المستقر.',
@@ -4540,7 +5392,36 @@
         },
         en: {
           dir: 'ltr', langBtn: 'AR',
-          navHome: 'Home', navAbout: 'About', navStyles: 'Web Styles', navProjects: 'Projects', navWorkflow: 'Process', navContact: 'Contact',
+          navHome: 'Home', navAbout: 'About', navStyles: 'Web Styles', navProjects: 'Projects', navPlans: 'Plans', navWorkflow: 'Process', navCv: 'CV / Resume', navContact: 'Contact',
+          plansTitle: 'Plans & Active Builds',
+          plansDesc: 'Systems currently in active development on my roadmap — shared transparently as they move toward release.',
+          planBadgeDev: 'In Development', planBadgeGrad: 'Graduation Build', planBadgeBuild: 'In Progress', planProgLabel: 'Progress',
+          plan1Desc: 'Local-first agentic IDE and command center powered by a Python FastAPI daemon, SQLite persistence, sandboxed execution tools, and a fast PWA interface.',
+          plan2Desc: 'Full-stack roadside assistance platform connecting stranded drivers with responders, gas stations, and verified helpers via GPS, cell-tower fallback, and ShamCash payments.',
+          plan3Title: 'Interactive Python Learning Platform',
+          plan3Desc: 'Duolingo-inspired Python learning web app featuring code-assembly exercises, lecture-aligned roadmaps, and procedural Web Audio sound effects.',
+          cvTitle: 'Curriculum Vitae (CV)',
+          cvDesc: 'Clean, ATS-friendly resume ready to review online or export directly as a crisp printable PDF.',
+          cvName: 'Ahmed Altalla',
+          cvRole: 'Computer Science Student & Full-Stack Developer · </ALTALLA SE>',
+          cvPrintBtn: 'Print / Save PDF CV',
+          cvSumTitle: 'Profile Summary',
+          cvSumText: 'Computer Science student and full-stack developer specializing in Python, C#, PHP, and modern web interfaces. Experienced in building resilient database-backed systems, offline-first PWAs, and interactive algorithm visualizers. Seeking a software engineering internship focused on full-stack development and problem-solving.',
+          cvProjTitle: 'Selected Projects',
+          cvP1a: 'Engineered a full-stack reservation platform using native PHP PDO prepared statements, password hashing, and CSRF tokens.',
+          cvP1b: 'Implemented database-level transaction locks to eliminate concurrent double-booking race conditions inside a Monochrome Glass UI.',
+          cvP2a: 'Built a zero-dependency single-file PWA exporting brand-locked 4:5 carousels and 9:16 stories directly to WebP.',
+          cvP3a: 'Collaborating in a 4-person graduation team to connect stranded drivers with responders using GPS, cell-tower fallback, and ShamCash workflows.',
+          cvP4a: 'Architecting a local Python FastAPI daemon with SQLite state persistence, sandboxed command execution tools, and a PWA interface.',
+          cvEduTitle: 'Education',
+          cvEduDeg: 'Computer Science & Software Engineering',
+          cvEduUni: 'Homs University & Technical Computer Institute',
+          cvEduCourses: 'Relevant Coursework: Algorithms & Data Structures, Database Systems, Systems Analysis, Advanced Python, and OOP (C#).',
+          cvSkillsTitle: 'Technical Skills',
+          cvLeadTitle: 'Leadership & Certifications',
+          cvL1: 'Co-Organizer, Graduation Projects Exhibition — Technical Computer Institute (25 projects across Software, Computers & Networks; designed visual identity assets).',
+          cvL2: 'Organizer, Science Faculty Student Showcase — Homs University (Built and ran the interactive HTML exhibit).',
+          cvL3: 'LinkedIn Certification — Verified professional credential.',
           drawerTagline: 'Ahmad Altalla — Software Engineering & Interactive Design Systems',
           heroSubtitle: 'Ahmad Altalla — Engineering refined, fast, bilingual websites and software systems across distinct visual design styles.',
           heroPanel1Title: 'Software Engineering.',
@@ -4573,7 +5454,7 @@
           stackTitle: 'Tools & Stack', stk1: 'Frontend & Web', stk2: 'Backend & Languages', stk3: 'Databases & Dev Tools', stk4: 'Design & Creative',
           contactTitle: "Let's Build Your Next Project", contactDesc: 'Reach out directly or draft your message below with your preferred web style to launch WhatsApp or email instantly.',
           lblName: 'Name', lblStyle: 'Preferred Web Style', lblMsg: 'Project Brief', btnWA: 'Send via WhatsApp', btnMail: 'Send via Email',
-          footerCopy: 'Designed & Developed by Eng. Ahmad Altalla · 2026',
+          footerCopy: 'Designed & Developed by Eng. Ahmad Altalla · 2027',
           copiedHex: 'Copied hex: ',
           modalKeyPoints: 'Key Highlights', modalPalette: 'Color Palette (click to copy)', modalFonts: 'Typography Stack',
           stackDesc: 'Core technologies powering responsive interfaces, backend APIs, maps, and smooth motion.',
@@ -4936,7 +5817,7 @@
       const timelineWrap = document.getElementById('timeline-wrap');
       const timelineFill = document.getElementById('timeline-fill');
       const stepCards = Array.from(document.querySelectorAll('.step-card'));
-      const sectionIds = ['#top', '#about', '#styles', '#projects', '#workflow', '#stack', '#contact'];
+      const sectionIds = ['#top', '#about', '#styles', '#projects', '#plans', '#workflow', '#stack', '#cv', '#contact'];
       const hudDots = Array.from(document.querySelectorAll('.scroll-hud-dot'));
       const navLinks = Array.from(document.querySelectorAll('.nav-link'));
 
